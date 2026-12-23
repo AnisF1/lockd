@@ -3,7 +3,7 @@
     {
       "id": "teknik",
       "label": "Teknik belajar",
-      "hint": "Sebutkan namanya sebelum membalik",
+      "hint": "Sebut namanya dulu, baru balik",
       "tone": "accent",
       "cards": [
         {
@@ -65,41 +65,41 @@
         "skill": "U",
         "title": "Latihan soal",
         "m": "latihan|soal|kuis|quiz|exercise|tryout",
-        "formula": "Kerjakan tanpa contekan → tandai yang ragu → koreksi → catat sebab salah",
+        "formula": "Kerjakan tanpa nyontek → tandai yang ragu → koreksi → catat kenapa salah",
         "hacks": [
-          "Batasi waktu per soal; lewati bila macet, kembali di akhir.",
-          "Tulis langkahnya, bukan hanya jawabannya.",
-          "Setiap salah masuk Error Log dengan aturan baru."
+          "Kasih batas waktu per soal. Kalau mentok, lewati dulu dan balik lagi di akhir.",
+          "Tulis langkahnya, jangan cuma jawabannya.",
+          "Tiap salah, masukkan ke Error Log plus aturan barunya."
         ],
-        "trap": "Membaca pembahasan lalu merasa sudah bisa.",
-        "drill": "Ulangi 3 soal yang salah kemarin tanpa melihat pembahasan."
+        "trap": "Baca pembahasan, terus merasa sudah bisa.",
+        "drill": "Ulangi 3 soal yang kemarin salah tanpa lihat pembahasan."
       },
       {
         "id": "u-video",
         "skill": "U",
         "title": "Belajar dari video",
         "m": "kuliah|video|lecture|rekaman|pertemuan|kelas",
-        "formula": "Tonton 10 menit → jeda → tulis 3 poin tanpa memutar ulang",
+        "formula": "Nonton 10 menit → jeda → tulis 3 poin tanpa diputar ulang",
         "hacks": [
-          "Tekan N untuk catatan bertanda waktu.",
-          "Pakai kecepatan 1,25× untuk bagian yang sudah dikenal.",
-          "Akhiri dengan membuat 3 kartu Ulasan."
+          "Tekan N buat bikin catatan di detik itu.",
+          "Pakai kecepatan 1,25× buat bagian yang sudah kamu tahu.",
+          "Terakhir, bikin 3 kartu Review."
         ],
-        "trap": "Menonton pasif sampai habis tanpa menulis apa pun.",
-        "drill": "Ringkas satu video dalam 5 kalimat tanpa memutar ulang."
+        "trap": "Nonton sampai habis tanpa nulis apa-apa.",
+        "drill": "Rangkum satu video jadi 5 kalimat tanpa diputar ulang."
       },
       {
         "id": "u-baca",
         "skill": "U",
         "title": "Membaca buku & modul",
         "m": "buku|modul|bab|chapter|book",
-        "formula": "Lihat judul & ringkasan → buat pertanyaan → baca untuk menjawab → tutup buku & jawab",
+        "formula": "Lihat judul & ringkasan → bikin pertanyaan → baca buat cari jawabannya → tutup buku & jawab",
         "hacks": [
           "Ubah tiap subjudul jadi pertanyaan.",
           "Tandai maksimal satu kalimat per paragraf.",
-          "Tulis contoh sendiri untuk tiap konsep."
+          "Bikin contoh sendiri buat tiap konsep."
         ],
-        "trap": "Menandai hampir semua kalimat.",
+        "trap": "Hampir semua kalimat ditandai.",
         "drill": "Tulis 5 pertanyaan dari satu bab, jawab besok pagi."
       },
       {
@@ -110,10 +110,10 @@
         "formula": "Tahu asalnya → tulis dari ingatan → pakai di satu soal",
         "hacks": [
           "Tulis arti dan satuan setiap simbol.",
-          "Turunkan ulang minimal sekali.",
-          "Buat kartu: depan kapan dipakai, belakang rumusnya."
+          "Coba turunkan sendiri minimal sekali.",
+          "Bikin kartu: depannya kapan dipakai, belakangnya rumusnya."
         ],
-        "trap": "Hafal rumus tapi tidak tahu kapan memakainya.",
+        "trap": "Hafal rumusnya tapi nggak tahu kapan dipakai.",
         "drill": "Tulis semua rumus satu bab dalam 3 menit."
       }
     ]

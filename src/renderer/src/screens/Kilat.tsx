@@ -171,7 +171,7 @@ export function Kilat({ onNavigate }: { onNavigate: (r: Route) => void }) {
       <header className="flex w-full max-w-xl shrink-0 flex-col gap-3">
         <div className="flex items-center gap-3">
           <h1 className="flex items-center gap-2 text-lg font-semibold">
-            <Zap className="size-5 text-amber-400" /> {t('Kilat')}
+            <Zap className="size-5 text-amber-400" /> {t('Blitz')}
           </h1>
           <label className="relative ml-1 min-w-0 text-sm text-muted">
             <select
@@ -198,9 +198,9 @@ export function Kilat({ onNavigate }: { onNavigate: (r: Route) => void }) {
             </select>
             <ChevronDown className="pointer-events-none absolute top-2 right-2 size-4" />
           </label>
-          <AddMaterial compact start={t('Main Kilat')} sources={sources} onStart={choose} onChanged={reload} />
+          <AddMaterial compact start={t('Main Blitz')} sources={sources} onStart={choose} onChanged={reload} />
           <span className="ml-auto flex shrink-0 items-center gap-4 text-sm font-semibold max-sm:gap-2">
-            <span key={combo} className={cx('angka flex items-center gap-1', combo > 1 ? 'denyut text-orange-400 light:text-orange-700' : 'text-muted')} title={t('Benar beruntun')} data-testid="combo">
+            <span key={combo} className={cx('angka flex items-center gap-1', combo > 1 ? 'denyut text-orange-400 light:text-orange-700' : 'text-muted')} title={t('Benar berturut-turut')} data-testid="combo">
               <Flame className="size-4" /> {combo}
             </span>
             <span className="angka text-muted">{t('{n} XP', { n: xp })}</span>
@@ -217,7 +217,7 @@ export function Kilat({ onNavigate }: { onNavigate: (r: Route) => void }) {
 
       <div className="flex min-h-0 w-full max-w-xl flex-1 flex-col">
         {items.length === 0 ? (
-          <EmptyState icon={<Zap className="size-6" />} title={t('Belum ada kartu')} body={t('Klik "Materi sendiri" untuk menulis kartu atau mengambilnya dari PDF, Word, Excel, atau PowerPoint.')} />
+          <EmptyState icon={<Zap className="size-6" />} title={t('Belum ada kartu')} body={t('Klik "Materi sendiri" buat nulis kartu atau mengambilnya dari PDF, Word, Excel, atau PowerPoint.')} />
         ) : end ? (
           <Summary items={items.filter((x) => x.kind !== 'tips' && first(x))} ans={ans} best={best} xp={xp + end.xp} onAgain={() => start()} onNavigate={onNavigate} />
         ) : (
@@ -228,7 +228,7 @@ export function Kilat({ onNavigate }: { onNavigate: (r: Route) => void }) {
   )
 }
 
-const KIND_LABEL: Record<FeedItem['kind'], string> = { pilih: t('Pilih jawabannya'), benarsalah: t('Benar atau salah?'), ingat: t('Ingat dulu, lalu buka'), ketik: t('Ketik jawabannya'), tips: t('Strategi singkat') }
+const KIND_LABEL: Record<FeedItem['kind'], string> = { pilih: t('Pilih jawabannya'), benarsalah: t('Benar atau salah?'), ingat: t('Ingat dulu, baru buka'), ketik: t('Ketik jawabannya'), tips: t('Strategi singkat') }
 
 function CardView({ it, a, onAnswer, onNext, onDiscard, last }: { it: FeedItem; a: Answer | undefined; onAnswer: (right: boolean, picked?: number | null) => void; onNext: () => void; onDiscard?: () => void; last: boolean }) {
   const [sure, setSure] = useState(false)
@@ -347,7 +347,7 @@ function CardView({ it, a, onAnswer, onNext, onDiscard, last }: { it: FeedItem; 
             </div>
           ) : (
             <Button size="lg" variant="primary" onClick={() => setOpen(true)} data-testid="buka">
-              {t('Buka jawaban')}
+              {t('Lihat jawaban')}
             </Button>
           ))}
         {it.kind === 'ketik' && !a && (
@@ -372,7 +372,7 @@ function CardView({ it, a, onAnswer, onNext, onDiscard, last }: { it: FeedItem; 
             {a && it.kind !== 'pilih' && (
               <span className={cx('flex items-center gap-2 text-sm font-semibold', a.right ? 'text-ok' : 'text-danger')} role="status">
                 {a.right ? <Check className="size-4" /> : <X className="size-4" />}
-                {a.right ? t('Benar!') : t('Belum tepat. Kartu ini muncul lagi nanti.')}
+                {a.right ? t('Benar!') : t('Belum tepat. Kartunya nanti muncul lagi.')}
               </span>
             )}
             <Button size="lg" variant="primary" className="ml-auto" onClick={onNext} autoFocus data-testid="kilat-next">
@@ -399,10 +399,10 @@ function Summary({ items, ans, best, xp, onAgain, onNavigate }: { items: FeedIte
               {right}/{items.length}
             </span>
           </Ring>
-          <p className="text-xl font-semibold">{v === 1 ? t('Sempurna!') : v >= 0.8 ? t('Mantap!') : v >= 0.5 ? t('Bagus, makin dekat') : t('Yang salah hari ini, ingat besok')}</p>
+          <p className="text-xl font-semibold">{v === 1 ? t('Sempurna!') : v >= 0.8 ? t('Mantap!') : v >= 0.5 ? t('Bagus, dikit lagi') : t('Yang salah hari ini, besok jadi ingat')}</p>
           <p className="angka flex gap-4 text-sm text-muted">
             <span>{t('+{n} XP', { n: xp })}</span>
-            <span>{t('Beruntun terbaik {n}', { n: best })}</span>
+            <span>{t('Paling panjang {n}', { n: best })}</span>
           </p>
         </div>
         {wrong.length > 0 && (
@@ -423,7 +423,7 @@ function Summary({ items, ans, best, xp, onAgain, onNavigate }: { items: FeedIte
         {rest && (
           <p className="flex items-start gap-3 rounded-xl bg-warn-soft px-4 py-3 text-sm text-warn">
             <Coffee className="mt-0.5 size-4 shrink-0" />
-            {t('{n} ronde berturut-turut. Istirahat 5 menit membuat ingatan menempel lebih kuat daripada ronde berikutnya.', { n: streakRounds })}
+            {t('Sudah {n} ronde berturut-turut. Istirahat 5 menit dulu, ingatanmu malah lebih nempel daripada main satu ronde lagi.', { n: streakRounds })}
           </p>
         )}
         <div className="flex gap-3">
@@ -431,7 +431,7 @@ function Summary({ items, ans, best, xp, onAgain, onNavigate }: { items: FeedIte
             {t('Cukup dulu')}
           </Button>
           <Button size="lg" variant={rest ? 'secondary' : 'primary'} className="flex-1" onClick={onAgain} data-testid="kilat-again">
-            <RotateCcw className="size-4" /> {t('Ronde lagi')}
+            <RotateCcw className="size-4" /> {t('Main lagi')}
           </Button>
         </div>
       </div>

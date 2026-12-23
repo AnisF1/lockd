@@ -8,7 +8,7 @@
  "text": {
   "greeting": "Siap fokus belajar CPNS?",
   "targetTitle": "Target SKD",
-  "commitment": "Saya berkomitmen belajar CPNS selama {jam} jam",
+  "commitment": "Aku janji belajar CPNS selama {jam} jam",
   "scoreTab": "Skor SKD",
   "placeholders": {
    "errorSource": "Simulasi CAT 2 no. 41",
@@ -137,8 +137,8 @@
   },
   {
    "id": "custom",
-   "label": "Susun sendiri",
-   "description": "Atur sendiri panjang blok dan istirahat",
+   "label": "Atur sendiri",
+   "description": "Panjang blok dan istirahatnya terserah kamu",
    "studyMin": 45,
    "breakMin": 10,
    "cycles": 3,
@@ -167,7 +167,7 @@
     "id": "skd",
     "label": "SKD",
     "icon": "target",
-    "note": "110 soal, 100 menit. Pembagian waktu ini saran, di ujian asli bebas.",
+    "note": "110 soal, 100 menit. Pembagian waktunya cuma saran, di ujian asli bebas.",
     "phases": [
      {
       "label": "TWK (30 soal)",
@@ -230,7 +230,7 @@
   {
    "id": "negara",
    "label": "Pilar negara",
-   "hint": "Jawab lengkap sebelum membalik",
+   "hint": "Jawab lengkap dulu, baru balik",
    "tone": "danger",
    "cards": [
     {

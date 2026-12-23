@@ -24,7 +24,7 @@ export class Customizer {
   ) {}
 
   private guard(): void {
-    if (this.busy()) throw new Error(t('Kustomisasi terkunci selama sesi berjalan'))
+    if (this.busy()) throw new Error(t('Kustomisasi dikunci selama sesi jalan'))
   }
 
   private file(): CustomFile {
@@ -91,7 +91,7 @@ export class Customizer {
   applyPack(id: string): void {
     this.guard()
     const pack = PACKS.find((p) => p.id === id)
-    if (!pack) throw new Error(t('Paket tidak ditemukan'))
+    if (!pack) throw new Error(t('Paket nggak ditemukan'))
     const { profile: _old, ...rest } = this.file()
     if (pack.patch) {
       const profile = pickCustom({ ...pack.patch, theme: { accent: pack.accent } })
@@ -111,16 +111,16 @@ export class Customizer {
   /** Teks JSON hasil ekspor (atau potongan profil.json). Mengganti kustomisasi yang ada. */
   import(text: string): { warnings: string[] } {
     this.guard()
-    if (text.length > 8 * 1024 * 1024) throw new Error(t('Berkas terlalu besar'))
+    if (text.length > 8 * 1024 * 1024) throw new Error(t('File terlalu besar'))
     let raw: unknown
     try {
       raw = JSON.parse(text.replace(/^﻿/, ''))
     } catch {
-      throw new Error(t('Isi berkas bukan JSON yang valid'))
+      throw new Error(t('Isi file bukan JSON yang valid'))
     }
     const body = raw && typeof raw === 'object' && 'profile' in raw ? (raw as { profile: unknown }).profile : raw
     const picked = pickCustom(body)
-    if (!Object.keys(picked).length) throw new Error(t('Berkas ini tidak berisi pengaturan yang bisa dipakai'))
+    if (!Object.keys(picked).length) throw new Error(t('File ini nggak punya pengaturan yang bisa dipakai'))
     const { warnings } = this.check(picked)
     this.write({ ...this.file(), profile: picked })
     this.log('kustomisasi diimpor')
@@ -147,7 +147,7 @@ export class Customizer {
   /** Bahasa app. Berlaku setelah dimuat ulang, karena semua layar dan pesan dibuat saat mulai. */
   setLang(lang: unknown): void {
     this.guard()
-    if (!isLang(lang)) throw new Error(t('Bahasa tidak dikenal'))
+    if (!isLang(lang)) throw new Error(t('Bahasa nggak dikenal'))
     this.write({ ...this.file(), lang })
     this.log(`bahasa: ${lang}`)
   }
@@ -163,14 +163,14 @@ export class Customizer {
 /** Seluruh drive atau folder sistem tidak bisa jadi folder materi: pemindaiannya lama dan isinya bukan materi. */
 export function checkMaterialsFolder(dir: string): void {
   const abs = resolve(dir)
-  if (!existsSync(abs) || !statSync(abs).isDirectory()) throw new Error(t('Folder tidak ditemukan'))
-  if (parse(abs).root.toLowerCase() === abs.toLowerCase()) throw new Error(t('Pilih folder materi, bukan seluruh drive'))
+  if (!existsSync(abs) || !statSync(abs).isDirectory()) throw new Error(t('Folder nggak ditemukan'))
+  if (parse(abs).root.toLowerCase() === abs.toLowerCase()) throw new Error(t('Pilih folder materinya aja, jangan satu drive penuh'))
   const low = abs.toLowerCase()
   for (const v of [process.env.SystemRoot, process.env.ProgramFiles, process.env['ProgramFiles(x86)'], process.env.ProgramData, process.env.APPDATA, process.env.LOCALAPPDATA]) {
     const b = v?.toLowerCase()
-    if (b && (low === b || low.startsWith(b + '\\'))) throw new Error(t('Folder sistem Windows tidak bisa dipakai sebagai folder materi'))
+    if (b && (low === b || low.startsWith(b + '\\'))) throw new Error(t('Folder sistem Windows nggak bisa dijadikan folder materi'))
   }
-  if (process.env.USERPROFILE && low === process.env.USERPROFILE.toLowerCase()) throw new Error(t('Pilih folder yang lebih khusus, misalnya Dokumen\\Materi'))
+  if (process.env.USERPROFILE && low === process.env.USERPROFILE.toLowerCase()) throw new Error(t('Pilih folder yang lebih spesifik, misalnya Dokumen\\Materi'))
 }
 
 /** Folder materi pilihan pengguna, bila masih ada. */

@@ -110,7 +110,7 @@ export function Tasks({ onNavigate }: { onNavigate: (r: Route) => void }) {
       <div className="mx-auto flex max-w-3xl flex-col gap-6 p-4 sm:p-8">
         <div>
           <h1 className="text-title font-semibold tracking-tight">{t('Tugas')}</h1>
-          <p className="text-sm text-muted">{open.length ? t('{n} belum selesai. Pecah yang besar jadi langkah 30 menit.', { n: open.length }) : t('Semua beres. Tulis langkah berikutnya selagi ingat.')}</p>
+          <p className="text-sm text-muted">{open.length ? t('{n} belum selesai. Pecah yang besar jadi langkah 30 menit.', { n: open.length }) : t('Semua beres. Tulis langkah berikutnya mumpung ingat.')}</p>
         </div>
         <section className="kartu p-4">
           <TaskForm initial={EMPTY} submit={t('Tambah')} onSubmit={(v) => void act(call('task:add', v))} />
@@ -121,7 +121,7 @@ export function Tasks({ onNavigate }: { onNavigate: (r: Route) => void }) {
           </p>
         )}
         {tasks.length === 0 ? (
-          <EmptyState icon={<ListTodo className="size-6" />} title={t('Belum ada tugas')} body={t('Contoh yang baik: “Kerjakan 20 soal bab 3”, bukan “Belajar bab 3”.')} />
+          <EmptyState icon={<ListTodo className="size-6" />} title={t('Belum ada tugas')} body={t('Contoh yang bagus: “Kerjakan 20 soal bab 3”, bukan “Belajar bab 3”.')} />
         ) : (
           groups.map(
             (g) =>
@@ -165,7 +165,7 @@ function TaskForm({ initial, submit, onSubmit, onCancel }: { initial: TaskInput;
         if (!onCancel) setV({ ...EMPTY, subject: v.subject })
       }}
     >
-      <input autoFocus={!!onCancel} className={inputCls + ' min-w-52 w-auto! flex-1'} value={v.title} onChange={(e) => setV({ ...v, title: e.target.value })} placeholder={t('Apa yang mau dikerjakan?')} aria-label={t('Judul tugas')} maxLength={200} data-testid="task-title" />
+      <input autoFocus={!!onCancel} className={inputCls + ' min-w-52 w-auto! flex-1'} value={v.title} onChange={(e) => setV({ ...v, title: e.target.value })} placeholder={t('Mau ngerjain apa?')} aria-label={t('Judul tugas')} maxLength={200} data-testid="task-title" />
       <select className={inputCls + ' w-auto! max-w-44'} value={v.subject} onChange={(e) => setV({ ...v, subject: e.target.value })} aria-label={cap(PROFILE.terms.subject)}>
         <option value="">{t('Umum')}</option>
         {SUBJECTS.map((s) => (
@@ -174,7 +174,7 @@ function TaskForm({ initial, submit, onSubmit, onCancel }: { initial: TaskInput;
           </option>
         ))}
       </select>
-      <input type="date" className={inputCls + ' w-auto!'} value={v.due ?? ''} onChange={(e) => setV({ ...v, due: e.target.value || null })} aria-label={t('Tenggat')} />
+      <input type="date" className={inputCls + ' w-auto!'} value={v.due ?? ''} onChange={(e) => setV({ ...v, due: e.target.value || null })} aria-label={t('Deadline')} />
       <Button type="submit" variant="primary" disabled={!v.title.trim()} data-testid="task-add">
         <Plus className="size-4" /> {submit}
       </Button>

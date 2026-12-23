@@ -114,7 +114,7 @@ export function Palette({ idle, onClose, onNavigate, onOpen }: { idle: boolean; 
           <Kbd>Esc</Kbd>
         </div>
         <ul ref={list} id="hasil-palet" role="listbox" aria-label={t('Hasil')} className="min-h-0 flex-1 overflow-y-auto p-2">
-          {items.length === 0 && <li className="px-4 py-8 text-center text-sm text-muted">{t('Tidak ada yang cocok dengan “{q}”.', { q })}</li>}
+          {items.length === 0 && <li className="px-4 py-8 text-center text-sm text-muted">{t('Nggak ada yang cocok sama “{q}”.', { q })}</li>}
           {items.map((it, i) => (
             <li key={it.id} role="presentation">
               {(i === 0 || items[i - 1].group !== it.group) && <p className="px-3 pt-2 pb-1 text-[11px] font-medium text-muted">{it.group}</p>}

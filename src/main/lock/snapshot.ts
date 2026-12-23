@@ -143,7 +143,7 @@ export class SnapshotManager {
       if (!(await this.ports.tasks.exists(this.targets.taskName))) {
         await step(`Task ${this.targets.taskName}`, async () => {
           const t = await this.ports.tasks.create(this.targets.taskName, this.targets.autostartCommand)
-          if (!t.ok) throw new Error(t.error ?? 'tidak diketahui')
+          if (!t.ok) throw new Error(t.error ?? 'nggak diketahui')
         })
       }
     }

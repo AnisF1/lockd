@@ -39,7 +39,7 @@ export function Switcher() {
         </div>
         <div className="shrink-0 text-center">
           <p className="line-clamp-2 text-sm break-words text-zinc-200">{cur?.title}</p>
-          <p className="mt-1 text-[11px] text-zinc-500">{t('Tahan Alt, tekan Tab untuk memilih · lepas Alt untuk pindah · Esc batal')}</p>
+          <p className="mt-1 text-[11px] text-zinc-500">{t('Tahan Alt, tekan Tab buat milih · lepas Alt buat pindah · Esc batal')}</p>
         </div>
       </div>
     </div>

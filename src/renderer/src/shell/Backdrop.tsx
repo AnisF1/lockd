@@ -58,7 +58,7 @@ export function Backdrop() {
                 {ph.tone === 'break' ? <Coffee className="size-5" /> : ph.tone === 'done' ? <Lock className="size-5" /> : <GraduationCap className="size-5" />}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-zinc-400">{ph.tone === 'break' ? t('Sedang istirahat') : ph.tone === 'done' ? t('Sesi selesai') : t('Sedang belajar')}</p>
+                <p className="text-xs text-zinc-400">{ph.tone === 'break' ? t('Lagi istirahat') : ph.tone === 'done' ? t('Sesi selesai') : t('Lagi belajar')}</p>
                 <p className="truncate text-base font-semibold">{ph.label}</p>
               </div>
               {ph.tone !== 'done' && <p className="text-3xl font-semibold tabular">{clock(ph.remainingMs)}</p>}
@@ -106,7 +106,7 @@ export function Backdrop() {
             </div>
           </section>
         )}
-        <p className="mb-auto text-center text-xs leading-relaxed text-zinc-400">{t('Alt + Tab berpindah jendela · Win + ← / → berdampingan · Win + Shift + S screenshot · Win + G Game Bar · Win + I Pengaturan · Win + A Wi-Fi & volume · Ctrl + Alt + Shift + F12 keluar darurat')}</p>
+        <p className="mb-auto text-center text-xs leading-relaxed text-zinc-400">{t('Alt + Tab pindah jendela · Win + ← / → berdampingan · Win + Shift + S screenshot · Win + G Game Bar · Win + I Pengaturan · Win + A Wi-Fi & volume · Ctrl + Alt + Shift + F12 keluar darurat')}</p>
       </div>
       {err && <div className="glass animate-pop absolute top-8 left-1/2 -translate-x-1/2 rounded-xl px-4 py-2 text-sm text-amber-200">{err}</div>}
     </div>

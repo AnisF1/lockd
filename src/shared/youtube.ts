@@ -50,14 +50,14 @@ export function youtubePathVerdict(raw: string): YtPathVerdict {
   const lower = path.toLowerCase()
   if (u.hostname.endsWith('youtu.be')) {
     const id = extractVideoId(raw)
-    return id ? { kind: 'check-video', videoId: id } : { kind: 'block', reason: t('Link YouTube tidak dikenal') }
+    return id ? { kind: 'check-video', videoId: id } : { kind: 'block', reason: t('Link YouTube nggak dikenal') }
   }
   if (lower.startsWith('/shorts') || /^\/(@[^/]+|channel\/[^/]+|c\/[^/]+)\/shorts/.test(lower)) return { kind: 'block', reason: t('YouTube Shorts diblokir') }
   if (path === '/' || lower === '/feed' || lower.startsWith('/feed/')) return { kind: 'redirect', to: YOUTUBE_HOME }
   if (['/gaming', '/trending', '/live', '/premium', '/music', '/kids'].some((p) => lower === p || lower.startsWith(p + '/'))) return { kind: 'block', reason: t('Bagian YouTube ini diblokir') }
   if (lower === '/watch' || lower.startsWith('/embed/') || lower.startsWith('/live/') || lower.startsWith('/v/')) {
     const id = extractVideoId(raw)
-    return id ? { kind: 'check-video', videoId: id } : { kind: 'block', reason: t('Video tidak valid') }
+    return id ? { kind: 'check-video', videoId: id } : { kind: 'block', reason: t('Video nggak valid') }
   }
   const ch = path.match(/^\/(@[^/]+|channel\/(UC[\w-]{22})|c\/[^/]+|user\/[^/]+)/)
   if (ch) return { kind: 'check-channel', ref: ch[2] ?? ch[1] }

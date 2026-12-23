@@ -600,7 +600,7 @@ export class Shell {
         if (isBlockedExplorerLocation(e.path) || isBlockedExplorerLocation(e.url)) {
           await this.d.helper.winop('close', e.hwnd).catch(() => undefined)
           this.d.log(`File Explorer membuka lokasi terlarang (${e.path || e.url}) → ditutup`)
-          this.d.notice(t('Control Panel & pengaturan sistem tidak bisa dibuka selama sesi'), 'warn')
+          this.d.notice(t('Control Panel & pengaturan sistem nggak bisa dibuka selama sesi'), 'warn')
         }
       }
     } catch {
@@ -636,10 +636,10 @@ export class Shell {
 
   async snapLayout(layoutId: string, zoneIndex: number, hwnd?: string | null): Promise<void> {
     const h = this.targetHwnd(hwnd)
-    if (!h) throw new Error(t('Pilih jendela dulu (klik jendelanya), lalu pilih tata letak'))
+    if (!h) throw new Error(t('Klik dulu jendelanya, baru pilih tata letak'))
     const l = SNAP_LAYOUTS.find((x) => x.id === layoutId)
     const zone = l?.zones[zoneIndex]
-    if (!zone) throw new Error(t('Tata letak tidak dikenal'))
+    if (!zone) throw new Error(t('Tata letak nggak dikenal'))
     await this.placeZone(h, zone)
   }
 
@@ -660,7 +660,7 @@ export class Shell {
   async winop(op: 'min' | 'max' | 'restore' | 'close', hwnd: string): Promise<void> {
     const self = [this.d.mainWindow(), ...this.d.browserWindows()].find((w) => w && !w.isDestroyed() && hwndOf(w) === hwnd)
     if (op === 'close') {
-      if (self && self === this.d.mainWindow()) throw new Error(t('Jendela utama {short} tidak bisa ditutup selama sesi', { short: PROFILE.app.short }))
+      if (self && self === this.d.mainWindow()) throw new Error(t('Jendela utama {short} nggak bisa ditutup selama sesi', { short: PROFILE.app.short }))
       if (self) self.close()
       else if (this.items.some((i) => i.hwnd === hwnd)) await this.d.helper.winop('close', hwnd)
     } else await this.d.helper.winop(op, hwnd)
@@ -674,7 +674,7 @@ export class Shell {
     if (!fg || this.chromeHwnds().has(fg.hwnd)) return
     const main = this.d.mainWindow()
     if (main && !main.isDestroyed() && hwndOf(main) === fg.hwnd) {
-      this.d.notice(t('Jendela utama {short} tidak bisa ditutup selama sesi', { short: PROFILE.app.short }), 'warn')
+      this.d.notice(t('Jendela utama {short} nggak bisa ditutup selama sesi', { short: PROFILE.app.short }), 'warn')
       return
     }
     if (!foregroundVerdict(fg, this.ctx()).allow) return

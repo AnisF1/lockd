@@ -20,7 +20,7 @@ const TABS: Array<{ value: Tab; label: string }> = [
   ...(on('errorLog') ? [{ value: 'errors' as const, label: t('Error Log') }] : []),
   ...(on('scores') ? [{ value: 'scores' as const, label: PROFILE.text.scoreTab }] : [])
 ]
-const INTRO = [on('errorLog') && t('Setiap kesalahan jadi satu aturan baru.'), on('scores') && t('Catat skor latihan untuk melihat jarak ke target {score}.', { score: T.score })].filter(Boolean).join(' ')
+const INTRO = [on('errorLog') && t('Tiap kesalahan jadi satu aturan baru.'), on('scores') && t('Catat skor latihanmu buat lihat jaraknya ke target {score}.', { score: T.score })].filter(Boolean).join(' ')
 
 export function Evaluate() {
   const [tab, setTab] = useState<Tab>(TABS[0]?.value ?? 'errors')
@@ -122,7 +122,7 @@ function ErrorLog() {
               </Field>
             </div>
             <div className="grid gap-3 @xl:grid-cols-2">
-              <Field label={t('Jawaban / tulisan saya')}>
+              <Field label={t('Jawaban / tulisanku')}>
                 <input className={inputCls} value={form.mine} onChange={(e) => set('mine', e.target.value)} placeholder={PH.errorMine} data-testid="m-mine" />
               </Field>
               <Field label={t('Yang benar')}>
@@ -131,7 +131,7 @@ function ErrorLog() {
               <Field label={t('Kenapa salah?')}>
                 <input className={inputCls} value={form.why} onChange={(e) => set('why', e.target.value)} placeholder={PH.errorWhy} />
               </Field>
-              <Field label={on('review') ? t('Aturan baru (jadi kartu Ulasan)') : t('Aturan baru')}>
+              <Field label={on('review') ? t('Aturan baru (jadi kartu Review)') : t('Aturan baru')}>
                 <input className={inputCls} value={form.rule} onChange={(e) => set('rule', e.target.value)} placeholder={PH.errorRule} data-testid="m-rule" />
               </Field>
             </div>
@@ -150,7 +150,7 @@ function ErrorLog() {
                   }}
                 >{t('Batal')}</Button>
               )}
-              {on('review') && <span className="text-xs text-muted">{t('Aturan yang kamu tulis muncul di Ulasan dengan pengulangan berjarak.')}</span>}
+              {on('review') && <span className="text-xs text-muted">{t('Aturan yang kamu tulis nanti muncul di Review, makin lama makin jarang.')}</span>}
             </div>
           </form>
         </Card>
@@ -159,7 +159,7 @@ function ErrorLog() {
           title={t('Semua catatan · {length}', { length: list.length })}
           action={
             <div className="flex flex-wrap items-center gap-2">
-              <select className={inputCls + ' h-8! w-36! text-xs'} value={fSkill} onChange={(e) => setFSkill(e.target.value as '' | MistakeSkill)} aria-label={t('Saring {subject}', { subject: T.subject })}>
+              <select className={inputCls + ' h-8! w-36! text-xs'} value={fSkill} onChange={(e) => setFSkill(e.target.value as '' | MistakeSkill)} aria-label={t('Filter {subject}', { subject: T.subject })}>
                 <option value="">{t('Semua {subject}', { subject: T.subject })}</option>
                 {MISTAKE_SKILLS.map((s) => (
                   <option key={s} value={s}>
@@ -189,7 +189,7 @@ function ErrorLog() {
             </div>
           )}
           {shown.length === 0 ? (
-            <EmptyState icon={<ClipboardCheck className="size-6" />} title={list.length ? t('Tidak ada yang cocok') : t('Belum ada catatan')} body={t('Setelah latihan apa pun, catat yang salah di sini.')} />
+            <EmptyState icon={<ClipboardCheck className="size-6" />} title={list.length ? t('Nggak ada yang cocok') : t('Belum ada catatan')} body={t('Habis latihan, catat yang salah di sini.')} />
           ) : (
             <div className="max-h-[60vh] overflow-auto">
               <table className="w-full text-sm">
@@ -197,7 +197,7 @@ function ErrorLog() {
                   <tr>
                     <th className="py-2 pr-3 font-medium">{t('Tgl')}</th>
                     <th className="py-2 pr-3 font-medium">{t('{subject} · kategori', { subject: cap(T.subject) })}</th>
-                    <th className="py-2 pr-3 font-medium">{t('Saya → benar')}</th>
+                    <th className="py-2 pr-3 font-medium">{t('Jawabanku → yang benar')}</th>
                     <th className="py-2 pr-3 font-medium">{t('Aturan')}</th>
                     <th />
                   </tr>
@@ -273,7 +273,7 @@ function ErrorLog() {
               <p className="mt-3 text-xs text-muted">{t('3 teratas = fokus minggu ini.')}</p>
             </>
           ) : (
-            <p className="text-sm text-muted">{t('Statistik muncul setelah ada catatan.')}</p>
+            <p className="text-sm text-muted">{t('Statistiknya muncul setelah ada catatan.')}</p>
           )}
         </Card>
         <Card
@@ -297,7 +297,7 @@ function ErrorLog() {
               )}
             </div>
           ) : (
-            <p className="text-sm text-muted">{t('Aturan yang kamu tulis akan muncul di sini')}{on('review') && t(' dan di Ulasan')}.</p>
+            <p className="text-sm text-muted">{t('Aturan yang kamu tulis nanti muncul di sini')}{on('review') && t(' dan di Review')}.</p>
           )}
         </Card>
       </div>

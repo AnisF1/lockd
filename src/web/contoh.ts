@@ -16,13 +16,13 @@ const CONTOH = {
       ['Kuis statistika bab 4', 'p-value adalah peluang H₀ benar', 'peluang data seekstrem ini bila H₀ benar', 'Definisi dihafal terbalik', 'p-value dihitung dengan menganggap H₀ benar'],
       ['Latihan bab 3 no. 12', 'Elastisitas −0,4 disebut elastis', 'inelastis', 'Lupa memakai nilai mutlak', '|E| < 1 berarti inelastis'],
       ['Kartu istilah', 'Spaced repetition = belajar lama sekaligus', 'mengulang dengan jarak yang makin panjang', 'Tertukar dengan cramming', 'Spaced = jaraknya makin panjang'],
-      ['Tryout 2 no. 27', 'Turunan x² adalah x', '2x', 'Terburu-buru', 'Pangkat turun jadi pengali'],
+      ['Tryout 2 no. 27', 'Turunan x² adalah x', '2x', 'Buru-buru', 'Pangkat turun jadi pengali'],
       ['Latihan bab 3 no. 15', '∫ 2x dx = 2x²', 'x² + C', 'Lupa membagi dan lupa C', 'Integral tak tentu selalu diakhiri + C'],
-      ['Kuis statistika bab 4', 'Korelasi 0,9 berarti sebab-akibat', 'hanya hubungan yang kuat', 'Menyimpulkan terlalu jauh', 'Korelasi bukan sebab-akibat']
+      ['Kuis statistika bab 4', 'Korelasi 0,9 berarti sebab-akibat', 'cuma hubungannya yang kuat', 'Terlalu cepat menyimpulkan', 'Korelasi bukan sebab-akibat']
     ],
     skor: ['Kuis bab 2', 'Tryout 1', 'Tryout 2'],
     kartu: ['Statistika', 'Kesalahan tipe I', 'Menolak H₀ padahal H₀ benar', 'Alarm berbunyi padahal tidak ada kebakaran'],
-    tulisan: ['Kenapa jeda membuat belajar lebih awet', 'Otak memperkuat ingatan saat kita berhenti sebentar, bukan saat kita memaksakan satu jam lagi.\n\nKarena itu jadwal yang pendek tetapi berulang mengalahkan satu malam penuh menjelang ujian.'],
+    tulisan: ['Kenapa jeda bikin belajar lebih awet', 'Otak memperkuat ingatan saat kita berhenti sebentar, bukan saat kita memaksakan satu jam lagi.\n\nKarena itu jadwal yang pendek tetapi berulang mengalahkan satu malam penuh menjelang ujian.'],
     judulCatatan: 'Catatan cepat',
     catatan: 'Besok: ulang rumus elastisitas, lalu 20 soal bab 4.',
     tugas: ['Kerjakan 20 soal bab 3', 'Rangkum materi minggu ini', 'Kirim draf proyek', 'Hafalkan 30 istilah', 'Rapikan catatan']

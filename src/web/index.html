@@ -1,27 +1,15 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'" />
-    <title>Lockd</title>
-    <meta name="description" content="Lock in. Level up. A Windows study app that locks out distraction and turns any subject into a game: quests, streaks, spaced repetition and a fortress that grows with your study time." />
-    <meta property="og:title" content="Lockd: lock in, level up" />
-    <meta property="og:description" content="Locked study sessions, spaced repetition and daily quests, in Indonesian and English. Try it in the browser." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://anisf1.github.io/lockd/" />
-    <meta property="og:image" content="https://anisf1.github.io/lockd/pratinjau.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0b0b11" />
-    <link rel="icon" type="image/png" href="./ikon.png" />
-    <style>
-      html { background: #0b0b11; }
-    </style>
+    <!--kepala-->
+    <link rel="preload" href="./utama/archivo-judul.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./utama/utama.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="./main.ts"></script>
+    <!--halaman:en-->
+    <script type="module" src="./utama/utama.ts"></script>
   </body>
 </html>

@@ -38,11 +38,11 @@ export function CommitmentOverlay({ snap, onEdit }: { snap: SessionSnapshot; onE
   if (count !== null) {
     return (
       <div className="fixed inset-0 z-30 flex flex-col items-center justify-center bg-bg" role="dialog" aria-modal="true" aria-label={t('Hitung mundur kunci')}>
-        <p className="text-sm text-muted">{t('Kunci aktif dalam')}</p>
+        <p className="text-sm text-muted">{t('Dikunci dalam')}</p>
         <p className="animate-in my-4 text-[160px] leading-none font-semibold tabular" key={count} aria-live="assertive">
           {count}
         </p>
-        <p className="mb-8 max-w-md text-center text-sm text-muted">{rapat(t('Tutup aplikasi lain yang masih terbuka. Setelah ini hanya materi {topic} yang bisa dibuka.', { topic: TOPIK }))}</p>
+        <p className="mb-8 max-w-md text-center text-sm text-muted">{rapat(t('Tutup dulu aplikasi lain yang masih terbuka. Habis ini cuma materi {topic} yang bisa dibuka.', { topic: TOPIK }))}</p>
         {count > 0 && (
           <Button onClick={() => setCount(null)} autoFocus>{t('Batal')}</Button>
         )}
@@ -54,8 +54,8 @@ export function CommitmentOverlay({ snap, onEdit }: { snap: SessionSnapshot; onE
     <div className="fixed inset-0 z-30 flex items-center justify-center bg-bg/95 p-8 backdrop-blur" role="dialog" aria-modal="true" aria-labelledby="c2-title">
       <div className="animate-in w-full max-w-2xl">
         <p className="mb-2 text-xs font-semibold tracking-wide text-accent-text uppercase">{t('Konfirmasi 2 dari 2')}</p>
-        <h1 id="c2-title" className="text-title font-semibold">{t('Tulis komitmenmu')}</h1>
-        <p className="mt-2 text-sm text-muted">{t('Ketik kalimat di bawah ini. Huruf besar atau kecil tidak masalah, tapi tidak bisa ditempel.')}</p>
+        <h1 id="c2-title" className="text-title font-semibold">{t('Ketik janjimu')}</h1>
+        <p className="mt-2 text-sm text-muted">{t('Ketik kalimat di bawah ini. Huruf besar kecilnya bebas, tapi nggak bisa di-paste.')}</p>
         <div className="mt-8 rounded-2xl border border-line bg-surface p-6">
           <p className="selectable text-xl font-medium text-accent-text" aria-label={t('Kalimat yang harus diketik')}>
             “{expected}”
@@ -73,8 +73,8 @@ export function CommitmentOverlay({ snap, onEdit }: { snap: SessionSnapshot; onE
             e.preventDefault()
             if (match) setCount(10)
           }}
-          placeholder={t('Ketik kalimat komitmen…')}
-          aria-label={t('Kalimat komitmen')}
+          placeholder={t('Ketik kalimat janjinya…')}
+          aria-label={t('Kalimat janji')}
           data-testid="commitment-input"
         />
         <p className="mt-2 h-5 text-xs text-muted">{text && !match ? t('Belum sama.') : match ? t('Sudah sama. Tekan Enter atau tombol Kunci.') : ''}</p>

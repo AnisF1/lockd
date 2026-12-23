@@ -72,8 +72,8 @@ export function Onboarding() {
         <div className="mb-6 flex items-center gap-4">
           <Logo size={48} />
           <div className="flex-1">
-            <p className="text-xl font-semibold">{[t('Selamat datang di {app}', { app: PROFILE.app.name }), t('Kamu sedang belajar apa?'), t('Buat targetmu'), t('Siap mulai')][step]}</p>
-            <p className="text-sm text-muted">{[`${PROFILE.app.description} ${t('Dua menit untuk menyesuaikan app ini denganmu.')}`, t('Subjek, kartu, dan simulasi ujian disiapkan sesuai pilihanmu.'), t('Mulai kecil. Kebiasaan lebih penting daripada angka besar.'), t('Yang perlu kamu tahu sebelum mulai.')][step]}</p>
+            <p className="text-xl font-semibold">{[t('Selamat datang di {app}', { app: PROFILE.app.name }), t('Kamu lagi belajar apa?'), t('Bikin targetmu'), t('Siap mulai')][step]}</p>
+            <p className="text-sm text-muted">{[`${PROFILE.app.description} ${t('Cuma dua menit buat ngatur app ini sesuai kamu.')}`, t('Pelajaran, kartu, dan simulasi ujiannya disiapkan sesuai pilihanmu.'), t('Mulai dari kecil dulu. Yang penting jadi kebiasaan.'), t('Yang perlu kamu tahu sebelum mulai.')][step]}</p>
           </div>
           <span className="flex gap-1.5" aria-label={t('Langkah {a} dari {b}', { a: step + 1, b: last + 1 })}>
             {[0, 1, 2, 3].map((n) => (
@@ -139,32 +139,32 @@ export function Onboarding() {
                   </Field>
                 )}
               </div>
-              <p className="text-xs text-muted">{t('Semua data disimpan di laptop ini saja. Tidak ada akun dan tidak ada yang dikirim ke mana pun.')}</p>
+              <p className="text-xs text-muted">{t('Semua data cuma disimpan di laptop ini. Nggak pakai akun, dan nggak ada yang dikirim ke mana-mana.')}</p>
             </div>
           )}
           {step === 3 && (
             <ol className="flex flex-col gap-5 text-sm">
-              <Fact n={1} title={t('Belajar santai atau terkunci')}>
-                {t('Timer dan Kilat bisa dipakai kapan saja. “Mulai sesi” mengunci laptop ke app ini sampai waktunya habis, untuk hari saat godaan lebih kuat.')}
+              <Fact n={1} title={t('Belajar santai atau dikunci')}>
+                {t('Timer dan Blitz bisa dipakai kapan aja. “Mulai sesi” mengunci laptop ke app ini sampai waktunya habis, pas buat hari-hari yang banyak godaannya.')}
               </Fact>
               {!IS_WEB && (
                 <Fact n={2} title={t('Selalu ada jalan keluar darurat')}>
-                  {t('Saat terkunci, tekan')} <Kbd>Ctrl</Kbd> <Kbd>Alt</Kbd> <Kbd>Shift</Kbd> <Kbd>F12</Kbd> {t('lalu ketik {kata}. Berkas PEMULIHAN_SISTEM.bat di folder app juga selalu bisa melepas kunci.', { kata: EMERGENCY_WORDS[0] })}
+                  {t('Pas terkunci, tekan')} <Kbd>Ctrl</Kbd> <Kbd>Alt</Kbd> <Kbd>Shift</Kbd> <Kbd>F12</Kbd> {t('lalu ketik {kata}. File PEMULIHAN_SISTEM.bat di folder app juga selalu bisa buka kuncinya.', { kata: EMERGENCY_WORDS[0] })}
                   {exit && (
                     <span className="mt-3 block">
-                      <span className="mb-2 block text-fg">{t('Kalau mau berhenti sebelum waktu habis:')}</span>
+                      <span className="mb-2 block text-fg">{t('Kalau mau berhenti sebelum waktunya habis:')}</span>
                       <Segmented<ExitMode> label={t('Mode keluar')} value={exit} onChange={setExit} options={EXIT_MODES.map((m) => ({ value: m, label: EXIT_TEXT[m].label }))} />
                       <span className="mt-2 block text-xs">{EXIT_TEXT[exit].langkah}.</span>
                     </span>
                   )}
                 </Fact>
               )}
-              <Fact n={IS_WEB ? 2 : 3} title={t('Materimu dibaca dari satu folder')}>
+              <Fact n={IS_WEB ? 2 : 3} title={t('Materimu diambil dari satu folder')}>
                 {IS_WEB ? (
-                  t('Di versi web tersedia beberapa materi contoh. App Windows membaca PDF, video, dan catatan dari folder pilihanmu.')
+                  t('Di versi web ada beberapa materi contoh. App Windows-nya baca PDF, video, dan catatan dari folder pilihanmu.')
                 ) : (
                   <>
-                    {t('App hanya membaca, tidak pernah mengubah isinya.')} <span className="break-all text-fg">{folder ?? root}</span>
+                    {t('App cuma baca, isinya nggak pernah diubah.')} <span className="break-all text-fg">{folder ?? root}</span>
                     <span className="mt-2 block">
                       <Button size="sm" onClick={() => void pick()}>
                         <FolderOpen className="size-4" /> {t('Pilih folder lain')}

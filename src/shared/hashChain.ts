@@ -27,8 +27,8 @@ export function verifyChain(entries: HistoryEntry[]): ChainVerdict {
   let prev = GENESIS_HASH
   let lastId = 0
   for (const e of entries) {
-    if (e.id <= lastId) return { valid: false, brokenAt: e.id, reason: t('Urutan id tidak naik') }
-    if (e.prevHash !== prev) return { valid: false, brokenAt: e.id, reason: t('prev_hash tidak cocok (entri dihapus/disisipkan)') }
+    if (e.id <= lastId) return { valid: false, brokenAt: e.id, reason: t('Urutan id nggak naik') }
+    if (e.prevHash !== prev) return { valid: false, brokenAt: e.id, reason: t('prev_hash nggak cocok (entri dihapus/disisipkan)') }
     const h = computeHash(e.prevHash, e.ts, e.type, e.payload)
     if (h !== e.hash) return { valid: false, brokenAt: e.id, reason: t('Isi entri diubah') }
     prev = e.hash

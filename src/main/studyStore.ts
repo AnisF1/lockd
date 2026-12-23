@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS session_goals (
 `
 
 type Row = Record<string, unknown>
-const BAD_SUBJECT = t('{subjek} tidak valid', { subjek: cap(PROFILE.terms.subject) })
+const BAD_SUBJECT = t('{subjek} nggak valid', { subjek: cap(PROFILE.terms.subject) })
 const OTHER = PROFILE.defaults.otherCategory
 const str = (v: unknown, max = 2000) => String(v ?? '').trim().slice(0, max)
 const sourceName = (v: unknown): string => str(String(v ?? '').replace(/\s+/g, ' '), 100)
@@ -84,9 +84,9 @@ export class StudyStore {
   addMistake(x: MistakeInput, now = Date.now()): number {
     const skill = String(x.skill)
     if (!(MISTAKE_SKILLS as string[]).includes(skill)) throw new Error(BAD_SUBJECT)
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(x.day))) throw new Error(t('Tanggal tidak valid'))
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(x.day))) throw new Error(t('Tanggal nggak valid'))
     const m = { mine: str(x.mine), right: str(x.right), why: str(x.why), rule: str(x.rule) }
-    if (!m.mine && !m.why && !m.rule) throw new Error(t('Isi minimal jawaban saya, alasan, atau aturan'))
+    if (!m.mine && !m.why && !m.rule) throw new Error(t('Isi dulu jawabanmu, alasannya, atau aturannya'))
     const r = this.raw
       .prepare('INSERT INTO mistakes(created_at, day, skill, category, source, mine, right_text, why, rule) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)')
       .run(now, String(x.day), skill, str(x.category, 80) || OTHER, str(x.source, 200), m.mine, m.right, m.why, m.rule)
@@ -125,7 +125,7 @@ export class StudyStore {
       const { min, step } = PROFILE.score
       throw new Error(t('{nilai} harus {min}–{max}, kelipatan {step}', { nilai: cap(PROFILE.terms.score), min, max: maxFor(String(x.skill)), step: num(step) }))
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(x.day))) throw new Error(t('Tanggal tidak valid'))
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(x.day))) throw new Error(t('Tanggal nggak valid'))
     const r = this.raw.prepare('INSERT INTO scores(created_at, day, skill, band, source, note) VALUES(?, ?, ?, ?, ?, ?)').run(now, String(x.day), String(x.skill), band, str(x.source, 200), str(x.note, 500))
     return Number(r.lastInsertRowid)
   }
@@ -138,14 +138,14 @@ export class StudyStore {
   private ownCard(x: OwnCardInput): { topic: string; front: string; back: string; ex: string } {
     const front = str(x?.front, 300)
     const back = str(x?.back, 300)
-    if (!front || !back) throw new Error(t('Isi kedua sisi kartu'))
+    if (!front || !back) throw new Error(t('Isi dua sisi kartunya'))
     return { topic: str(x.topic, 60) || t('Kartu saya'), front, back, ex: str(x.ex, 400) }
   }
 
   addOwnCard(x: OwnCardInput & { source?: string }, now = Date.now()): number {
     const c = this.ownCard(x)
     const { n } = this.raw.prepare('SELECT COUNT(*) AS n FROM own_cards').get() as { n: number }
-    if (Number(n) >= OWN_MAX) throw new Error(t('Sudah ada {n} kartu sendiri. Hapus materi yang tidak dipakai dulu.', { n: OWN_MAX }))
+    if (Number(n) >= OWN_MAX) throw new Error(t('Sudah ada {n} kartu buatanmu. Hapus dulu materi yang nggak dipakai.', { n: OWN_MAX }))
     const r = this.raw.prepare('INSERT INTO own_cards(created_at, topic, front, back, ex, source) VALUES(?, ?, ?, ?, ?, ?)').run(now, c.topic, c.front, c.back, c.ex, sourceName(x.source))
     return Number(r.lastInsertRowid)
   }
@@ -153,7 +153,7 @@ export class StudyStore {
   /** Satu materi sekaligus. Materi bernama sama ditambah isinya; kartu yang sisi depannya sudah ada tidak digandakan. */
   addOwnCards(source: string, list: OwnCardInput[], now = Date.now()): { name: string; added: number; same: number } {
     const name = sourceName(source)
-    if (!name || !Array.isArray(list)) throw new Error(t('Beri nama materinya dulu'))
+    if (!name || !Array.isArray(list)) throw new Error(t('Kasih nama materinya dulu'))
     const seen = new Set((this.raw.prepare('SELECT front FROM own_cards WHERE source = ?').all(name) as Row[]).map((r) => String(r.front).toLowerCase()))
     let [added, same] = [0, 0]
     this.raw.exec('BEGIN')
@@ -225,19 +225,19 @@ export class StudyStore {
     if (PROFILE.features.errorLog) for (const m of this.listMistakes()) {
       if (!m.rule) continue
       const front = m.mine ? `${m.mine}` : m.category
-      const hint = m.mine ? t('{skill} · {category}: apa yang salah dan aturannya?', { skill: subjectLabel(m.skill), category: m.category }) : t('{skill}: sebutkan aturannya', { skill: subjectLabel(m.skill) })
+      const hint = m.mine ? t('{skill} · {category}: apa yang salah dan aturannya?', { skill: subjectLabel(m.skill), category: m.category }) : t('{skill}: apa aturannya?', { skill: subjectLabel(m.skill) })
       const back = [m.right && `✓ ${m.right}`, m.rule].filter(Boolean).join('\n')
       out.push(mk(`m${m.id}`, 'aturan', `${subjectLabel(m.skill)} · ${m.category}`, front, hint, back, m.why))
     }
     for (const r of this.raw.prepare('SELECT * FROM own_cards ORDER BY id').all() as Row[])
-      out.push(mk(`o${Number(r.id)}`, 'milik', String(r.topic), String(r.front), t('Ingat sisi belakangnya'), String(r.back), String(r.ex), String(r.source)))
+      out.push(mk(`o${Number(r.id)}`, 'milik', String(r.topic), String(r.front), t('Ingat isi belakangnya'), String(r.back), String(r.ex), String(r.source)))
     return out
   }
 
   grade(cardId: string, g: Grade, today: string, testDay: string | null, now = Date.now()): SrsState {
     const id = str(cardId, 300)
-    if (![0, 1, 2].includes(g)) throw new Error(t('Nilai tidak valid'))
-    if (!this.allCards().some((c) => c.id === id)) throw new Error(t('Kartu tidak ditemukan'))
+    if (![0, 1, 2].includes(g)) throw new Error(t('Nilai nggak valid'))
+    if (!this.allCards().some((c) => c.id === id)) throw new Error(t('Kartu nggak ditemukan'))
     const prev = this.srsMap().get(id) ?? null
     const next = gradeCard(prev, g, today, testDay)
     this.raw

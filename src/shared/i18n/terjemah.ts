@@ -12,17 +12,18 @@ const POLA: Array<[RegExp, string, RegExp, string]> = [
   [/^Siap fokus belajar (.+)\?$/, 'Ready to focus on $1?', /^Ready to focus on (.+)\?$/, 'Siap fokus belajar $1?'],
   [/^Target belajar (.+)$/, '$1 goal', /^(.+) goal$/, 'Target belajar $1'],
   [/^Target (.+)$/, '$1 target', /^(.+) target$/, 'Target $1'],
-  [/^Saya berkomitmen belajar (.+) selama \{jam\} jam$/, 'I commit to studying $1 for {jam} hours', /^I commit to studying (.+) for \{jam\} hours$/, 'Saya berkomitmen belajar $1 selama {jam} jam']
+  [/^Aku janji belajar (.+) selama \{jam\} jam$/, 'I commit to studying $1 for {jam} hours', /^I commit to studying (.+) for \{jam\} hours$/, 'Aku janji belajar $1 selama {jam} jam']
 ]
 
 export function pembalik(isi: Record<string, string>): Record<string, string> {
   return Object.fromEntries(Object.entries(isi).map(([a, b]) => [b, a]))
 }
 
-/** Fungsi penerjemah satu teks isi ke bahasa tujuan. */
-export function penerjemah(isi: Record<string, string>, lang: Lang): (s: string) => string {
+/** Fungsi penerjemah satu teks isi ke bahasa tujuan. `lama` memperbarui teks bawaan versi lama yang tersimpan di kustomisasi. */
+export function penerjemah(isi: Record<string, string>, lang: Lang, lama: Record<string, string> = {}): (s: string) => string {
   const map = lang === 'en' ? isi : pembalik(isi)
-  return (s) => {
+  return (asal) => {
+    const s = Object.hasOwn(lama, asal) ? lama[asal] : asal.replace(/^Saya berkomitmen belajar (.+) selama \{jam\} jam$/, 'Aku janji belajar $1 selama {jam} jam')
     const hit = Object.hasOwn(map, s) ? map[s] : undefined
     if (hit !== undefined) return hit
     for (const [id, en, reEn, balik] of POLA) {

@@ -136,7 +136,7 @@ export function googleVerdict(u: URL, type: ResourceType): UrlVerdict {
   if (GOOGLE_SEARCH_HOSTS.includes(host)) {
     if (type === 'subFrame') return { action: 'allow' }
     if (!GOOGLE_SEARCH_PATHS.some((p) => (p.endsWith('/') && p !== '/' ? path.startsWith(p) : path === p))) {
-      return { action: 'block', reason: t('Dari Google hanya pencarian web yang diizinkan') }
+      return { action: 'block', reason: t('Dari Google cuma pencarian web yang boleh') }
     }
     if (path === '/search') {
       const q = u.searchParams
@@ -227,15 +227,15 @@ export function evaluateUrl(raw: string, type: ResourceType, allowDomains: strin
   try {
     u = new URL(raw)
   } catch {
-    return { action: 'block', reason: t('URL tidak valid') }
+    return { action: 'block', reason: t('URL nggak valid') }
   }
   const scheme = u.protocol
   // Halaman kosong bawaan browser: dipakai situs untuk popup login (mis. engnovate) dan frame kosong.
   // Tidak memuat apa pun dari jaringan, jadi selalu aman. Dulu memunculkan layar "Halaman diblokir".
   if (raw === 'about:blank' || raw === 'about:srcdoc') return { action: 'allow' }
-  if (scheme === 'data:' || scheme === 'blob:') return type === 'mainFrame' ? { action: 'block', reason: t('Skema tidak diizinkan') } : { action: 'allow' }
+  if (scheme === 'data:' || scheme === 'blob:') return type === 'mainFrame' ? { action: 'block', reason: t('Jenis alamat ini nggak diizinkan') } : { action: 'allow' }
   if (scheme === 'fortress:' || scheme === 'devtools:') return { action: 'allow' }
-  if (scheme !== 'https:' && scheme !== 'http:' && scheme !== 'wss:') return { action: 'block', reason: t('Skema {scheme} diblokir', { scheme }) }
+  if (scheme !== 'https:' && scheme !== 'http:' && scheme !== 'wss:') return { action: 'block', reason: t('Alamat {scheme} diblokir', { scheme }) }
   const host = u.hostname.toLowerCase()
   // Video kursus: pemutar Vimeo hanya sebagai sub-resource, atau sebagai frame di dalam situs belajar.
   if (host === VIMEO_PLAYER && (type === 'other' || (type === 'subFrame' && isStudyEmbedParent(parentUrl)))) return { action: 'allow' }
@@ -267,7 +267,7 @@ export function evaluateUrl(raw: string, type: ResourceType, allowDomains: strin
 
   if (type === 'subFrame') {
     if (SUBFRAME_INFRA.some((s) => hostMatches(host, s.host) && lowerPath.startsWith(s.path))) return { action: 'allow' }
-    return { action: 'block', reason: t('Frame dari {host} tidak ada di allowlist', { host }) }
+    return { action: 'block', reason: t('Frame dari {host} belum diizinkan', { host }) }
   }
-  return { action: 'block', reason: t('{host} tidak ada di allowlist', { host }) }
+  return { action: 'block', reason: t('{host} nggak ada di daftar yang diizinkan', { host }) }
 }

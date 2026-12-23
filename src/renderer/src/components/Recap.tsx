@@ -29,8 +29,8 @@ export function Recap({ d, onClose }: { d: DashData; onClose: () => void }) {
     const xp = g.week.reduce((s, w) => s + w.xp, 0)
     const film = Math.round(total / 110)
     return [
-      { kicker: t('Minggu ini kamu belajar'), big: minutesLabel(total), text: total < 1 ? t('Minggu depan mulai dari 10 menit saja.') : film >= 1 ? t('Setara {n} film panjang, dan yang ini tidak menguap besoknya.', { n: film }) : t('Langkah kecil yang dihitung tetap langkah.') },
-      { kicker: t('Hari paling kuat'), big: bestDay.minutes >= 1 ? new Date(bestDay.day + 'T12:00:00').toLocaleDateString(LOCALE, { weekday: 'long' }) : '–', text: bestDay.minutes >= 1 ? t('{a} fokus. Kamu aktif {b} dari 7 hari.', { a: minutesLabel(bestDay.minutes), b: days }) : t('Belum ada hari belajar minggu ini.') },
+      { kicker: t('Minggu ini kamu belajar'), big: minutesLabel(total), text: total < 1 ? t('Minggu depan mulai dari 10 menit aja.') : film >= 1 ? t('Sama kayak nonton {n} film panjang, bedanya yang ini besok masih kepakai.', { n: film }) : t('Langkah kecil tetap langkah.') },
+      { kicker: t('Hari paling rajin'), big: bestDay.minutes >= 1 ? new Date(bestDay.day + 'T12:00:00').toLocaleDateString(LOCALE, { weekday: 'long' }) : '–', text: bestDay.minutes >= 1 ? t('{a} fokus. Kamu aktif {b} dari 7 hari.', { a: minutesLabel(bestDay.minutes), b: days }) : t('Minggu ini belum ada hari belajar.') },
       { kicker: t('Paling banyak dipelajari'), big: subj && subj[1] >= 1 ? subjectLabel(subj[0]) : '–', text: subj && subj[1] >= 1 ? t('{a}, dan {b} kartu diulang.', { a: minutesLabel(subj[1]), b: cards }) : t('{n} kartu diulang.', { n: cards }) },
       { kicker: t('Level {n}', { n: g.level }), big: g.title, text: t('+{a} XP minggu ini. Streak {b} hari.', { a: xp.toLocaleString(LOCALE), b: g.streak.current }) }
     ]
@@ -81,7 +81,7 @@ export function Recap({ d, onClose }: { d: DashData; onClose: () => void }) {
       <Button variant="ghost" className="text-white! hover:bg-white/10!" onClick={() => go(-1)} disabled={i === 0} aria-label={t('Sebelumnya')}>
         <ChevronLeft className="size-6" />
       </Button>
-      <div ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('Kilas balik minggu ini')} className="relative flex aspect-[9/14] h-full max-h-[680px] flex-col overflow-hidden rounded-[28px]! text-white outline-none!" style={{ background: 'linear-gradient(160deg, var(--brand-600), var(--brand-900) 60%, #0b0b11)' }} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} data-testid="recap">
+      <div ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('Rekap minggu ini')} className="relative flex aspect-[9/14] h-full max-h-[680px] flex-col overflow-hidden rounded-[28px]! text-white outline-none!" style={{ background: 'linear-gradient(160deg, var(--brand-600), var(--brand-900) 60%, #0b0b11)' }} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} data-testid="recap">
         <div className="flex gap-1.5 px-5 pt-5">
           {slides.map((x, n) => (
             <button key={x.kicker} onClick={() => setI(n)} aria-label={t('Layar {n}', { n: n + 1 })} className={cx('h-1 flex-1 rounded-full', n <= i ? 'bg-white' : 'bg-white/30')} />

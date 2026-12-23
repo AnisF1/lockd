@@ -153,7 +153,7 @@ export class EmergencyFlow {
     if (this.stage !== 1) throw new Error(t('Bukan tahap 1'))
     const words = countWords(text)
     if (words < this.rules.reasonWords) {
-      this.message = t('Alasan minimal {emergencyReasonMinWords} kata (sekarang {words}).', { emergencyReasonMinWords: this.rules.reasonWords, words })
+      this.message = t('Alasannya minimal {emergencyReasonMinWords} kata (sekarang baru {words}).', { emergencyReasonMinWords: this.rules.reasonWords, words })
       return this.status()
     }
     this.reason = text.trim()
@@ -165,7 +165,7 @@ export class EmergencyFlow {
   typingError(): EmergencyStatus {
     if (this.stage !== 2) throw new Error(t('Bukan tahap 2'))
     this.paragraphIndex = pickRandom(PARAGRAPHS, this.paragraphIndex, this.rnd)
-    this.message = t('Ada karakter yang salah. Paragraf baru, mulai dari awal.')
+    this.message = t('Ada huruf yang salah. Paragrafnya diganti, mulai lagi dari awal.')
     return this.status()
   }
 
@@ -198,7 +198,7 @@ export class EmergencyFlow {
 
   /** Data untuk dicatat ke riwayat. Hanya bisa dipanggil setelah hitung mundur habis. */
   finish(): EmergencyRecord {
-    if (!this.canFinish()) throw new Error(t('Hitung mundur belum selesai'))
+    if (!this.canFinish()) throw new Error(t('Hitung mundurnya belum selesai'))
     const out: EmergencyRecord = { mode: this.rules.mode }
     if (this.reason) out.reason = this.reason
     if (this.essay) Object.assign(out, { essay: this.essay, prompt: PROMPTS[this.promptIndex ?? 0] })

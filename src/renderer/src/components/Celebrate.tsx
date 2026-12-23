@@ -75,8 +75,8 @@ export function Celebrations() {
     const items: Item[] = [
       ...(e.levelUp ? [{ id: ++n.current, kind: 'level' as const, title: t('Naik ke level {n}!', { n: e.levelUp }), body: e.title, tone: 'accent' }] : []),
       ...(e.badges.length > 2
-        ? [{ id: ++n.current, kind: 'badge' as const, title: t('{n} lencana baru', { n: e.badges.length }), body: e.badges.slice(0, 3).map((b) => b.name).join(', '), icon: 'trophy', tone: 'warn' }]
-        : e.badges.map((b) => ({ id: ++n.current, kind: 'badge' as const, title: t('Lencana baru: {nama}', { nama: b.name }), body: b.desc, icon: b.icon, tone: b.tone })))
+        ? [{ id: ++n.current, kind: 'badge' as const, title: t('{n} badge baru', { n: e.badges.length }), body: e.badges.slice(0, 3).map((b) => b.name).join(', '), icon: 'trophy', tone: 'warn' }]
+        : e.badges.map((b) => ({ id: ++n.current, kind: 'badge' as const, title: t('Badge baru: {nama}', { nama: b.name }), body: b.desc, icon: b.icon, tone: b.tone })))
     ]
     if (items.length) setQueue((q) => [...q, ...items].slice(0, 6))
   })

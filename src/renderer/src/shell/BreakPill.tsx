@@ -76,7 +76,7 @@ export function BreakPill() {
             onClick={() => show('penuh')}
             className="flex min-w-0 flex-1 items-center gap-2 rounded-xl px-1.5 py-1 hover:bg-white/10"
             title={t('Tampilkan penanda istirahat')}
-            aria-label={t('Istirahat, sisa {remaining}. Klik untuk menampilkan', { remaining: clock(remaining) })}
+            aria-label={t('Istirahat, sisa {remaining}. Klik buat menampilkan', { remaining: clock(remaining) })}
           >
             <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-emerald-400/15 text-emerald-300">
               <Coffee className="size-3.5" />
@@ -100,15 +100,15 @@ export function BreakPill() {
             {warn ? <AlertTriangle className="size-4" /> : <Coffee className="size-4" />}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold">{warn ? t('Simpan pekerjaanmu, sebentar lagi terkunci') : t('Istirahat · komputer bebas dipakai')}</p>
-            <p className="truncate text-xs text-zinc-400" title={t('Setelah istirahat habis, {short} mengunci lagi otomatis.', { short: PROFILE.app.short })}>{t('Setelah ini, {short} terkunci lagi.', { short: PROFILE.app.short })}</p>
+            <p className="text-sm font-semibold">{warn ? t('Simpan pekerjaanmu, sebentar lagi dikunci') : t('Istirahat · laptop bebas dipakai')}</p>
+            <p className="truncate text-xs text-zinc-400" title={t('Begitu istirahat habis, {short} otomatis ngunci lagi.', { short: PROFILE.app.short })}>{t('Habis ini {short} ngunci lagi.', { short: PROFILE.app.short })}</p>
           </div>
           <span className={cx('font-semibold tabular', remaining >= 36_000_000 ? 'text-lg' : 'text-2xl', warn ? 'text-amber-300' : 'text-white')}>{clock(remaining)}</span>
           <span className="-mr-1.5 flex">
             <PillButton label={prefs.breakNotif ? t('Matikan notifikasi istirahat') : t('Nyalakan notifikasi istirahat')} onClick={() => setPrefs({ breakNotif: !prefs.breakNotif })} testid="pill-notif">
               {prefs.breakNotif ? <Bell className="size-4" /> : <BellOff className="size-4" />}
             </PillButton>
-            <PillButton label={t('Ciutkan jadi sisa waktu saja')} onClick={() => show('ringkas')} testid="pill-compact">
+            <PillButton label={t('Kecilkan jadi sisa waktu aja')} onClick={() => show('ringkas')} testid="pill-compact">
               <ChevronUp className="size-4" />
             </PillButton>
             <PillButton label={t('Sembunyikan penanda istirahat')} onClick={() => show('sembunyi')} testid="pill-hide">
@@ -122,7 +122,7 @@ export function BreakPill() {
             value={minutes}
             onChange={(e) => setMinutes(minuteDigits(e.target.value))}
             inputMode="numeric"
-            aria-label={t('Menit tunda istirahat')}
+            aria-label={t('Berapa menit istirahat ditunda')}
             className="h-7 w-16 rounded-lg border border-white/10 bg-white/5 px-2 text-center text-sm tabular outline-none focus:border-brand-400"
           />
           <span className="text-xs text-zinc-400">{t('mnt')}</span>
@@ -130,7 +130,7 @@ export function BreakPill() {
             disabled={!canPostpone}
             onClick={postpone}
             className="ml-auto flex h-7 items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand-600 px-3 text-xs font-medium hover:bg-brand-500 disabled:bg-white/10 disabled:text-zinc-500"
-            title={t('Kembali belajar sekarang, istirahat dipindah ke nanti')}
+            title={t('Balik belajar sekarang, istirahatnya dipindah ke nanti')}
           >
             <Undo2 className="size-3.5" />{' '}{t('Belajar lagi')}</button>
         </div>

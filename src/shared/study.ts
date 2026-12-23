@@ -207,7 +207,7 @@ export function mistakePatterns(list: readonly Mistake[], sinceDay?: string): Ar
 }
 
 export function mistakesCsv(list: readonly Mistake[]): string {
-  const rows = [['tanggal', PROFILE.terms.subject, 'kategori', 'sumber', t('jawaban saya'), t('yang benar'), 'kenapa', 'aturan'], ...list.map((e) => [e.day, subjectLabel(e.skill), e.category, e.source, e.mine, e.right, e.why, e.rule])]
+  const rows = [['tanggal', PROFILE.terms.subject, 'kategori', 'sumber', t('jawabanku'), t('yang benar'), 'kenapa', 'aturan'], ...list.map((e) => [e.day, subjectLabel(e.skill), e.category, e.source, e.mine, e.right, e.why, e.rule])]
   return '﻿' + rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n')
 }
 

@@ -56,7 +56,7 @@ const TITLES: Array<[number, string]> = [
   [8, t('Pemburu ilmu')],
   [12, t('Arsitek menara')],
   [17, t('Ksatria fokus')],
-  [23, t('Ahli siasat')],
+  [23, t('Ahli strategi')],
   [30, t('Panglima baja')],
   [40, t('Penguasa benteng')],
   [55, t('Legenda hidup')]
@@ -169,14 +169,14 @@ export function questPool(goalMin: number): { focus: QuestDef[]; other: QuestDef
     focus: [...new Set(mins)].map((m) => ({ id: `fokus${m}`, label: t('Belajar fokus {n} menit', { n: m }), icon: 'clock', target: m, value: (d) => d.minutes, route: 'timer' })),
     other: [
       { id: 'kartu15', label: t('Ulang {n} kartu', { n: 15 }), icon: 'cards', target: 15, value: (d) => d.cards, route: 'review', need: 'review' },
-      { id: 'kilat1', label: t('Selesaikan 1 ronde Kilat'), icon: 'zap', target: 1, value: (d) => d.rounds, route: 'kilat', need: 'review' },
-      { id: 'kilat2', label: t('Selesaikan 2 ronde Kilat'), icon: 'zap', target: 2, value: (d) => d.rounds, route: 'kilat', need: 'review' },
-      { id: 'kombo5', label: t('Jawab benar {n}× beruntun di Kilat', { n: 5 }), icon: 'flame', target: 5, value: (d) => d.combo, route: 'kilat', need: 'review' },
+      { id: 'kilat1', label: t('Selesaikan 1 ronde Blitz'), icon: 'zap', target: 1, value: (d) => d.rounds, route: 'kilat', need: 'review' },
+      { id: 'kilat2', label: t('Selesaikan 2 ronde Blitz'), icon: 'zap', target: 2, value: (d) => d.rounds, route: 'kilat', need: 'review' },
+      { id: 'kombo5', label: t('Jawab benar {n}× berturut-turut di Blitz', { n: 5 }), icon: 'flame', target: 5, value: (d) => d.combo, route: 'kilat', need: 'review' },
       { id: 'catatan1', label: t('Tulis 1 catatan'), icon: 'pen', target: 1, value: (d) => d.notes, route: 'notes', need: 'notes' },
       { id: 'tugas2', label: t('Selesaikan 2 tugas'), icon: 'check', target: 2, value: (d) => d.tasks, route: 'tasks' },
       { id: 'salah1', label: t('Catat 1 kesalahan dan aturannya'), icon: 'bug', target: 1, value: (d) => d.mistakes, route: 'evaluate', need: 'errorLog' },
       { id: 'materi1', label: t('Buka 1 materi'), icon: 'book', target: 1, value: (d) => d.materials, route: 'library', need: 'library' },
-      { id: 'subjek2', label: t('Belajar 2 bidang berbeda'), icon: 'layers', target: 2, value: (d) => d.subjects, route: 'timer' },
+      { id: 'subjek2', label: t('Belajar 2 pelajaran yang beda'), icon: 'layers', target: 2, value: (d) => d.subjects, route: 'timer' },
       { id: 'sesi1', label: t('Selesaikan 1 sesi terkunci'), icon: 'shield', target: 1, value: (d) => d.sessions, route: 'planner' }
     ]
   }
@@ -266,14 +266,14 @@ export const BADGES: BadgeDef[] = [
   B('api100', t('Api abadi'), t('Streak 100 hari'), 'flame', 'danger', 100, (s) => s.streakBest),
   B('kartu100', t('Pemanasan otak'), t('Ulang 100 kartu'), 'brain', 'sky', 100, (s) => s.cards),
   B('kartu1000', t('Ingatan gajah'), t('Ulang 1.000 kartu'), 'brain', 'sky', 1000, (s) => s.cards),
-  B('kuasai25', t('Terkunci di kepala'), t('25 kartu sampai kotak terakhir'), 'graduation', 'sky', 25, (s) => s.mastered),
-  B('kilat10', t('Secepat kilat'), t('10 ronde Kilat'), 'zap', 'pink', 10, (s) => s.rounds),
-  B('kombo10', t('Tak terhentikan'), t('10 jawaban benar beruntun di Kilat'), 'zap', 'pink', 10, (s) => s.combo),
+  B('kuasai25', t('Nempel di kepala'), t('25 kartu masuk kotak terakhir'), 'graduation', 'sky', 25, (s) => s.mastered),
+  B('kilat10', t('Secepat kilat'), t('10 ronde Blitz'), 'zap', 'pink', 10, (s) => s.rounds),
+  B('kombo10', t('Tak terhentikan'), t('10 jawaban benar berturut-turut di Blitz'), 'zap', 'pink', 10, (s) => s.combo),
   B('salah10', t('Bangkit lebih kuat'), t('Catat 10 kesalahan'), 'lightbulb', 'ok', 10, (s) => s.mistakes),
-  B('catat10', t('Pena emas'), t('Mencatat di 10 hari berbeda'), 'pen', 'sky', 10, (s) => s.notes),
+  B('catat10', t('Pena emas'), t('Nulis catatan di 10 hari yang beda'), 'pen', 'sky', 10, (s) => s.notes),
   B('tugas25', t('Sapu bersih'), t('Selesaikan 25 tugas'), 'list', 'ok', 25, (s) => s.tasks),
   B('materi20', t('Kutu buku'), t('Buka materi 20 kali'), 'book', 'accent', 20, (s) => s.materials),
-  B('nilai5', t('Cermin jujur'), t('Catat 5 hasil latihan'), 'chart', 'accent', 5, (s) => s.scores),
+  B('nilai5', t('Jujur sama diri sendiri'), t('Catat 5 hasil latihan'), 'chart', 'accent', 5, (s) => s.scores),
   B('misi30', t('Pemburu misi'), t('Ambil hadiah 30 misi'), 'clipboard', 'pink', 30, (s) => s.quests),
   B('level10', t('Klub dua digit'), t('Capai level 10'), 'trophy', 'warn', 10, (s) => s.level)
 ]

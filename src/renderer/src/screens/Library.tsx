@@ -192,7 +192,7 @@ export function Library({ openRel, active }: { openRel: { rel: string; n: number
               <Search className="pointer-events-none absolute top-3 left-3 size-4 text-muted" />
               <input ref={searchRef} className={inputCls + ' pr-10 pl-9'} placeholder={t('Cari materi atau isi video…')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('Cari materi')} />
               {!q && (
-                <span className="pointer-events-none absolute top-2.5 right-3" title={t('Tekan / untuk mencari')} data-audit-ignore>
+                <span className="pointer-events-none absolute top-2.5 right-3" title={t('Tekan / buat mencari')} data-audit-ignore>
                   <Kbd>/</Kbd>
                 </span>
               )}
@@ -209,7 +209,7 @@ export function Library({ openRel, active }: { openRel: { rel: string; n: number
           </div>
           <div className="flex items-center justify-between gap-2">
             <Segmented
-              label={t('Filter tipe')}
+              label={t('Filter jenis')}
               value={filter}
               onChange={setFilter}
               options={[
@@ -224,7 +224,7 @@ export function Library({ openRel, active }: { openRel: { rel: string; n: number
               aria-pressed={favOnly}
               onClick={() => setFavOnly((f) => !f)}
               className={cx('flex size-9 items-center justify-center rounded-xl border border-line', favOnly ? 'bg-warn-soft text-warn' : 'text-muted hover:text-fg')}
-              title={t('Hanya favorit')}
+              title={t('Favorit aja')}
             >
               <Star className="size-4" />
             </button>
@@ -234,10 +234,10 @@ export function Library({ openRel, active }: { openRel: { rel: string; n: number
           {error ? (
             <ErrorState error={error} onRetry={load} />
           ) : !tree ? (
-            <LoadingState label={t('Memindai folder materi…')} />
+            <LoadingState label={t('Mencari isi folder materi…')} />
           ) : searching ? (
             results.length === 0 && hits.length === 0 ? (
-              <EmptyState icon={<Search className="size-6" />} title={t('Tidak ada hasil')} body={t('Coba kata kunci lain atau ubah filter.')} />
+              <EmptyState icon={<Search className="size-6" />} title={t('Nggak ada hasil')} body={t('Coba kata lain atau ganti filternya.')} />
             ) : (
               <>
                 {results.length > 0 && (
@@ -254,7 +254,7 @@ export function Library({ openRel, active }: { openRel: { rel: string; n: number
           ) : tree.children?.length ? (
             <Children nodes={tree.children} depth={0} expanded={expanded} setExpanded={setExpanded} prog={prog} current={current?.rel ?? null} onOpen={open} />
           ) : (
-            <EmptyState title={t('Folder materi kosong')} body={t('Tidak ada PDF, video, audio, atau teks yang ditemukan di folder root.')} />
+            <EmptyState title={t('Folder materi kosong')} body={t('Nggak ada PDF, video, audio, atau teks di folder ini.')} />
           )}
         </div>
         {tree && (
@@ -274,7 +274,7 @@ export function Library({ openRel, active }: { openRel: { rel: string; n: number
             onReload={() => open(current.rel, current.startAt)}
           />
         ) : (
-          <EmptyState icon={<FileText className="size-6" />} title={t('Pilih materi')} body={t('Pilih PDF, video, audio, atau teks dari daftar di kiri. Posisi terakhir akan diingat.')} />
+          <EmptyState icon={<FileText className="size-6" />} title={t('Pilih materi')} body={t('Pilih PDF, video, audio, atau teks dari daftar di kiri. Posisi terakhirmu nanti diingat.')} />
         )}
       </section>
     </div>
@@ -297,7 +297,7 @@ function TranscriptHits({ hits, q, onOpen }: { hits: TranscriptHit[]; q: string;
   return (
     <section className="mt-4" aria-label={t('Hasil di dalam video')}>
       <p className="flex items-center gap-1.5 px-2 pb-2 text-[11px] font-medium tracking-wide text-muted uppercase">
-        <ListVideo className="size-3.5" />{' '}{t('Diucapkan di dalam video · {length}', { length: hits.length })}</p>
+        <ListVideo className="size-3.5" />{' '}{t('Diucapkan di video · {length}', { length: hits.length })}</p>
       <ul className="space-y-1">
         {hits.map((h, i) => (
           <li key={i}>

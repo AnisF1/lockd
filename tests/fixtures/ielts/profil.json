@@ -316,7 +316,7 @@
     {
       "id": "custom",
       "label": "Custom",
-      "description": "Atur sendiri panjang blok dan istirahat",
+      "description": "Panjang blok dan istirahatnya terserah kamu",
       "studyMin": 45,
       "breakMin": 10,
       "cycles": 3,
@@ -694,7 +694,7 @@
     {
       "id": "google",
       "name": "Google / Gmail",
-      "desc": "Sekali login di sini, Gemini, Meet, Translate, Docs & Drive ikut masuk.",
+      "desc": "Login sekali di sini, Gemini, Meet, Translate, Docs & Drive ikut login.",
       "url": "https://accounts.google.com/ServiceLogin?service=mail&continue=https%3A%2F%2Fmail.google.com%2Fmail%2F",
       "color": "#ea4335",
       "probe": [

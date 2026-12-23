@@ -55,15 +55,15 @@ export function Dashboard({ snap, onPlan, onOpen, onNavigate }: { snap: SessionS
             <div className="flex items-center gap-3 rounded-2xl border border-red-500/40 bg-danger-soft px-6 py-4 text-danger" role="alert">
               <ShieldAlert className="size-5 shrink-0" />
               <div>
-                <p className="font-semibold">{t('Riwayat dimanipulasi')}</p>
-                <p className="text-sm">{t('Rantai hash riwayat pernah rusak ({alasan}). Peringatan ini permanen.', { alasan: tampered.reason ?? t('tidak diketahui') })}</p>
+                <p className="font-semibold">{t('Riwayat pernah diutak-atik')}</p>
+                <p className="text-sm">{t('Rantai hash riwayat pernah rusak ({alasan}). Peringatan ini permanen.', { alasan: tampered.reason ?? t('nggak diketahui') })}</p>
               </div>
             </div>
           )}
           <div className="flex items-end justify-between gap-4">
             <div className="min-w-0">
               <p className="text-sm text-muted">{new Date().toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-              <h1 className="truncate text-title font-semibold tracking-tight">{running ? t('Sesi sedang berjalan') : greeting(prefs.name)}</h1>
+              <h1 className="truncate text-title font-semibold tracking-tight">{running ? t('Sesi lagi jalan') : greeting(prefs.name)}</h1>
               {!running && <p className="truncate text-sm text-muted">{PROFILE.text.greeting}</p>}
             </div>
             <Button variant={edit ? 'primary' : 'ghost'} onClick={() => setEdit((e) => !e)} data-testid="edit-widgets" aria-pressed={edit}>
@@ -94,7 +94,7 @@ function Grid({ items, edit, save, setItems, props, onAdd }: { items: WidgetItem
   const shown = useMemo(() => items.filter((i) => widgetDef(i.id) && widgetOn(widgetDef(i.id)!)), [items])
   useFlip(host, shown.map((i) => `${i.id}:${i.size}`).join(' '))
   if (!shown.length)
-    return <EmptyState icon={<LayoutGrid className="size-6" />} title={t('Belum ada widget')} body={t('Pilih widget yang kamu mau lihat setiap kali membuka app.')} action={<Button variant="primary" onClick={onAdd}>{t('Tambah widget')}</Button>} />
+    return <EmptyState icon={<LayoutGrid className="size-6" />} title={t('Belum ada widget')} body={t('Pilih widget yang mau kamu lihat tiap buka app.')} action={<Button variant="primary" onClick={onAdd}>{t('Tambah widget')}</Button>} />
 
   const move = (e: React.PointerEvent) => {
     if (!drag) return
@@ -189,7 +189,7 @@ function Gallery({ items, save, onClose }: { items: WidgetItem[]; save: (n: Widg
         </button>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">
-        <p className="text-xs text-muted">{t('Seret kartu untuk memindahkannya. Perubahan langsung tersimpan.')}</p>
+        <p className="text-xs text-muted">{t('Geser kartunya buat memindahkan. Perubahannya langsung tersimpan.')}</p>
         <h3 className="mt-5 mb-2 text-xs font-semibold text-muted">{t('Susunan siap pakai')}</h3>
         <div className="grid grid-cols-2 gap-2">
           {LAYOUT_PRESETS.map((p) => (

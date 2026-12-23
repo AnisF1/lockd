@@ -51,12 +51,12 @@ const office = (id: string, name: string, desc: string, exe: string, color: stri
 })
 
 const BUILTIN_APPS: CatalogApp[] = [
-  office('word', 'Word', t('Menulis esai & catatan'), 'WINWORD.EXE', '#2b579a'),
+  office('word', 'Word', t('Nulis esai & catatan'), 'WINWORD.EXE', '#2b579a'),
   office('excel', 'Excel', t('Tabel & data'), 'EXCEL.EXE', '#217346'),
   office('powerpoint', 'PowerPoint', t('Slide & kartu belajar'), 'POWERPNT.EXE', '#d24726'),
   office('onenote', 'OneNote', t('Buku catatan'), 'ONENOTE.EXE', '#7719aa'),
   office('outlook', 'Outlook', 'Email', 'OUTLOOK.EXE', '#0078d4', ['olk.exe']),
-  office('access', 'Access', t('Basis data'), 'MSACCESS.EXE', '#a4373a'),
+  office('access', 'Access', t('Database'), 'MSACCESS.EXE', '#a4373a'),
   {
     id: 'notepad',
     name: 'Notepad',

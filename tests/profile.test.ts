@@ -54,7 +54,7 @@ describe('normalisasi', () => {
   it('teks diturunkan dari topik bila tidak diisi', () => {
     const e = normalizeProfile({ app: { topic: 'catur' } })
     expect(e.text.greeting).toBe('Siap fokus belajar catur?')
-    expect(e.text.commitment).toBe('Saya berkomitmen belajar catur selama {jam} jam')
+    expect(e.text.commitment).toBe('Aku janji belajar catur selama {jam} jam')
     expect(e.web.youtubeHome).toBe('catur')
   })
   it('bentuk yang salah tidak merusak app', () => {

@@ -12,7 +12,7 @@ import { AddByName, IconPick, Lines, Num, Rows, Text, Toggle } from './customize
 
 const TABS = [
   { id: 'umum', label: T('Umum') },
-  { id: 'subjek', label: T('Subjek') },
+  { id: 'subjek', label: T('Pelajaran') },
   { id: 'fitur', label: T('Fitur') },
   { id: 'sesi', label: T('Sesi & ujian') },
   { id: 'nilai', label: T('Nilai') },
@@ -23,20 +23,20 @@ const TABS = [
 
 /** Sakelar di tab Fitur. */
 const FEATURES: Array<{ id: FeatureId; label: string; desc: string }> = [
-  { id: 'library', label: T('Materi'), desc: T('Pustaka PDF, video, audio, teks, dan HTML dari folder materimu') },
-  { id: 'review', label: T('Ulasan'), desc: T('Kartu dengan pengulangan berjarak (kotak Leitner)') },
+  { id: 'library', label: T('Materi'), desc: T('PDF, video, audio, teks, dan HTML dari folder materimu') },
+  { id: 'review', label: T('Review'), desc: T('Kartu yang makin kamu ingat makin jarang muncul (kotak Leitner)') },
   { id: 'errorLog', label: T('Error Log'), desc: T('Catat kesalahan, lihat polanya, jadikan aturan') },
   { id: 'scores', label: T('Skor'), desc: T('Riwayat nilai, grafik perkembangan, dan target') },
   { id: 'timer', label: T('Timer'), desc: T('Simulasi ujian dan Pomodoro') },
   { id: 'notes', label: T('Catatan'), desc: T('Catatan per materi dan catatan bebas') },
-  { id: 'writing', label: T('Latihan menulis'), desc: T('Editor dengan target kata dan waktu menulis (di Catatan)') },
+  { id: 'writing', label: T('Latihan menulis'), desc: T('Editor dengan target kata dan timer menulis (di Catatan)') },
   { id: 'transcripts', label: T('Transkrip'), desc: T('Teks video/audio yang bisa dicari dan diklik') },
   { id: 'strategies', label: T('Strategi'), desc: T('Kartu strategi yang muncul di samping materi yang cocok') },
-  { id: 'goals', label: T('Target sesi'), desc: T('Checklist target yang dicentang selama sesi') },
-  { id: 'countdown', label: T('Hitung mundur'), desc: T('Tanggal ujian dan jadwal ulasan yang dipadatkan') },
+  { id: 'goals', label: T('Target sesi'), desc: T('Daftar target yang dicentang selama sesi') },
+  { id: 'countdown', label: T('Hitung mundur'), desc: T('Tanggal ujian dan jadwal review yang dirapatkan') },
   { id: 'accounts', label: T('Akun online'), desc: T('Login sekali untuk situs belajarmu') },
-  { id: 'activity', label: T('Aktivitas'), desc: T('Peta panas 12 minggu dan waktu per subjek di Dashboard') },
-  { id: 'browser', label: T('Browser internal'), desc: T('Browser bertab yang hanya membuka situs yang diizinkan') }
+  { id: 'activity', label: T('Aktivitas'), desc: T('Peta aktivitas 12 minggu dan waktu per pelajaran di Dashboard') },
+  { id: 'browser', label: T('Browser bawaan'), desc: T('Browser dengan tab yang cuma bisa buka situs yang diizinkan') }
 ]
 type TabId = (typeof TABS)[number]['id']
 
@@ -59,7 +59,7 @@ const PH_LABEL: Record<keyof Placeholders, string> = {
   errorWhy: T('Error Log: kenapa salah'),
   errorRule: T('Error Log: aturan'),
   scoreSource: T('Skor: sumber'),
-  scoreEmpty: T('Skor: teks saat masih kosong'),
+  scoreEmpty: T('Skor: teks pas masih kosong'),
   scoreRawHint: T('Skor: keterangan jawaban benar'),
   goal: T('Target sesi'),
   cardFront: T('Kartu: depan'),
@@ -121,7 +121,7 @@ export function Customize({ locked, onBack }: { locked: boolean; onBack: () => v
       setState({ ...state, profile: d, customized: [...new Set([...state.customized, ...changed.map(String)])], warnings: r.warnings })
       setSaved(true)
       if (apply) await call('custom:apply')
-      else setMsg(r.warnings.length ? { text: T('Tersimpan, tapi periksa: {join}.', { join: r.warnings.join('; ') }), tone: 'warn' } : { text: T('Tersimpan. Muat ulang app untuk memakainya.'), tone: 'ok' })
+      else setMsg(r.warnings.length ? { text: T('Tersimpan, tapi cek dulu: {join}.', { join: r.warnings.join('; ') }), tone: 'warn' } : { text: T('Tersimpan. Muat ulang app biar berlaku.'), tone: 'ok' })
     })
   const reset = (keys: string[] | null) =>
     run(async () => {
@@ -139,13 +139,13 @@ export function Customize({ locked, onBack }: { locked: boolean; onBack: () => v
             <button className="mb-3 inline-flex items-center gap-1.5 text-xs text-muted hover:text-fg" onClick={onBack} data-testid="customize-back">
               <ArrowLeft className="size-3.5" />{' '}{T('Pengaturan')}</button>
             <h1 className="text-title font-semibold">{T('Kustomisasi')}</h1>
-            <p className="mt-1 text-sm text-muted">{T('Sesuaikan app dengan yang kamu pelajari. Riwayat, catatan, dan progres kartu tetap ada saat kamu mengubah ini.')}</p>
+            <p className="mt-1 text-sm text-muted">{T('Atur app ini sesuai yang kamu pelajari. Riwayat, catatan, dan progres kartumu tetap aman.')}</p>
           </div>
           {(locked || state.locked) && (
             <div className="flex items-center gap-3 rounded-2xl bg-accent-soft px-6 py-4 text-sm text-accent-text">
-              <Lock className="size-4" />{' '}{T('Kustomisasi terkunci selama sesi berjalan.')}</div>
+              <Lock className="size-4" />{' '}{T('Kustomisasi dikunci selama sesi jalan.')}</div>
           )}
-          {state.error && <p className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{T('Kustomisasi tersimpan tidak bisa dipakai, jadi app memakai bawaan: {error}', { error: state.error })}</p>}
+          {state.error && <p className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{T('Kustomisasi yang tersimpan nggak bisa dipakai, jadi app pakai setelan bawaan: {error}', { error: state.error })}</p>}
           <div role="tablist" aria-label={T('Bagian kustomisasi')} className="flex flex-wrap gap-1 rounded-xl border border-line bg-surface-2 p-1">
             {TABS.map((t) => (
               <button
@@ -180,7 +180,7 @@ export function Customize({ locked, onBack }: { locked: boolean; onBack: () => v
       {(changed.length > 0 || saved || msg) && (
         <div className="flex flex-wrap items-center gap-3 border-t border-line bg-surface px-8 py-4">
           <p className={cx('min-w-0 flex-1 text-sm', msg?.tone === 'danger' ? 'text-danger' : msg?.tone === 'warn' ? 'text-warn' : msg?.tone === 'ok' ? 'text-ok' : 'text-muted')} role="status">
-            {msg?.text ?? (changed.length ? T('{length} bagian diubah, belum disimpan.', { length: changed.length }) : T('Tersimpan. Muat ulang app untuk memakainya.'))}
+            {msg?.text ?? (changed.length ? T('{length} bagian diubah, belum disimpan.', { length: changed.length }) : T('Tersimpan. Muat ulang app biar berlaku.'))}
           </p>
           {changed.length > 0 && (
             <>
@@ -228,19 +228,19 @@ function General({ d, patch }: P) {
           size="sm"
           className="mt-4"
           onClick={() => {
-            patch('text', { greeting: T('Siap fokus belajar {topic}?', { topic: app.topic }), targetTitle: T('Target {topic}', { topic: app.topic }), commitment: T('Saya berkomitmen belajar {topic} selama {jam} jam', { topic: app.topic }) })
+            patch('text', { greeting: T('Siap fokus belajar {topic}?', { topic: app.topic }), targetTitle: T('Target {topic}', { topic: app.topic }), commitment: T('Aku janji belajar {topic} selama {jam} jam', { topic: app.topic }) })
             patch('web', { youtubeHome: app.topic })
           }}
         >{T('Samakan semua teks dengan “{topic}”', { topic: app.topic })}</Button>
       </Card>
-      <Card title={T('Warna aksen')}>
-        <p className="mb-4 text-xs text-muted">{T('Langsung berlaku, tanpa muat ulang.')}</p>
+      <Card title={T('Warna utama')}>
+        <p className="mb-4 text-xs text-muted">{T('Langsung berubah, nggak perlu muat ulang.')}</p>
         <AccentPicker />
       </Card>
       <Card title={T('Istilah')}>
         <p className="mb-4 text-xs text-muted">{T('Kata yang dipakai di semua layar, misalnya “mata kuliah”, “bab”, “poin”, “IPK”, “tryout”.')}</p>
         <div className="grid gap-4 @xl:grid-cols-4">
-          <Field label={T('Sebutan subjek')}>
+          <Field label={T('Sebutan pelajaran')}>
             <Text value={terms.subject} onChange={(subject) => patch('terms', { subject })} />
           </Field>
           <Field label={T('Sebutan nilai')}>
@@ -259,7 +259,7 @@ function General({ d, patch }: P) {
           <Field label={T('Sapaan di Dashboard')}>
             <Text value={text.greeting} onChange={(greeting) => patch('text', { greeting })} />
           </Field>
-          <Field label={T('Kalimat komitmen')} hint={T('{jam} diganti durasi sesi. Kalimat ini diketik sebelum layar dikunci, jadi pakai huruf yang ada di keyboard.')}>
+          <Field label={T('Kalimat janji')} hint={T('{jam} nanti diganti lama sesi. Kalimat ini diketik sebelum layar dikunci, jadi pakai huruf yang ada di keyboard aja.')}>
             <Text value={text.commitment} onChange={(commitment) => patch('text', { commitment })} />
           </Field>
           <div className="grid gap-4 @xl:grid-cols-3">
@@ -357,7 +357,7 @@ function Subjects({ d, setD, patch }: { d: Profile; setD: (f: (p: Profile | null
                       <Field label={T('{score} tertinggi khusus {label}', { score: cap(d.terms.score), label: s.label })} hint={T('Kosong = ikut skala umum ({max}).', { max: d.score.max })}>
                         <Num value={s.scoreMax ?? null} allowEmpty onChange={(scoreMax) => set({ scoreMax })} />
                       </Field>
-                      <Field label={T('Jumlah soal')} hint={s.raw?.table?.length ? T('Memakai tabel konversi dari profil.') : T('Diisi = {score} dihitung otomatis dari jumlah jawaban benar.', { score: d.terms.score })}>
+                      <Field label={T('Jumlah soal')} hint={s.raw?.table?.length ? T('Pakai tabel konversi dari profil.') : T('Kalau diisi, {score} dihitung otomatis dari jumlah jawaban benar.', { score: d.terms.score })}>
                         <Num value={s.raw?.total ?? null} allowEmpty min={1} onChange={(n) => set({ raw: n ? { ...s.raw, total: n } : null })} />
                       </Field>
                     </div>
@@ -430,7 +430,7 @@ function Features({ d, patch, disabled }: { d: Profile; patch: Patch; disabled: 
       if (pending) await call('settings:cancel', pending.id)
       else {
         const r = await call<SettingsUpdateResult>('settings:update', 'browserEnabled', v)
-        setNote(r.applied ? T('Browser internal langsung berubah.') : T('Menyalakan browser melonggarkan aturan, jadi baru berlaku {effectiveAt}.', { effectiveAt: dateTime(r.effectiveAt!) }))
+        setNote(r.applied ? T('Browser bawaan langsung berubah.') : T('Menyalakan browser artinya melonggarkan aturan, jadi baru berlaku {effectiveAt}.', { effectiveAt: dateTime(r.effectiveAt!) }))
       }
       window.dispatchEvent(new Event('fortress:settings-changed'))
       load()
@@ -440,7 +440,7 @@ function Features({ d, patch, disabled }: { d: Profile; patch: Patch; disabled: 
   }
   return (
     <Card title={T('Fitur')}>
-      <p className="mb-4 text-xs text-muted">{T('Yang dimatikan hilang dari menu dan Dashboard. Datanya tidak dihapus, jadi bisa dinyalakan lagi kapan saja.')}</p>
+      <p className="mb-4 text-xs text-muted">{T('Yang dimatikan hilang dari menu dan Dashboard. Datanya nggak dihapus, jadi bisa dinyalakan lagi kapan aja.')}</p>
       <ul className="grid gap-2 @2xl:grid-cols-2">
         {FEATURES.map((f) => {
           const isB = f.id === 'browser'
@@ -451,7 +451,7 @@ function Features({ d, patch, disabled }: { d: Profile; patch: Patch; disabled: 
                 <p className="flex items-center gap-2 text-sm font-medium">
                   {f.id === 'strategies' ? d.strategies.label : f.label} {isB && <Badge>{T('langsung berlaku')}</Badge>}
                 </p>
-                <p className="text-xs text-muted">{isB && (note ?? (pending ? T('Menyala {effectiveAt}. Klik untuk membatalkan.', { effectiveAt: dateTime(pending.effectiveAt) }) : null)) ? (note ?? T('Menyala {effectiveAt}. Klik untuk membatalkan.', { effectiveAt: dateTime(pending!.effectiveAt) })) : f.desc}</p>
+                <p className="text-xs text-muted">{isB && (note ?? (pending ? T('Nyala {effectiveAt}. Klik buat membatalkan.', { effectiveAt: dateTime(pending.effectiveAt) }) : null)) ? (note ?? T('Nyala {effectiveAt}. Klik buat membatalkan.', { effectiveAt: dateTime(pending!.effectiveAt) })) : f.desc}</p>
               </div>
               <Toggle checked={val} disabled={disabled || (isB && !s)} label={f.label} testId={`feat-${f.id}`} onChange={(v) => (isB ? void browser(v) : patch('features', { [f.id]: v }))} />
             </li>
@@ -484,7 +484,7 @@ function Sessions({ d, set, patch }: P) {
                 </Field>
               </div>
               {p.id === 'exam' ? (
-                <p className="self-end text-xs text-muted @xl:col-span-3">{T('Memakai urutan ujian di bawah. Muncul hanya bila urutannya diisi.')}</p>
+                <p className="self-end text-xs text-muted @xl:col-span-3">{T('Pakai urutan ujian di bawah. Cuma muncul kalau urutannya diisi.')}</p>
               ) : (
                 <>
                   <Field label={T('Belajar (menit)')}>
@@ -512,7 +512,7 @@ function Sessions({ d, set, patch }: P) {
         <Rows
           items={d.examDay.blocks}
           onChange={(blocks) => set('examDay', { blocks })}
-          empty={T('Belum diisi. Isi untuk memunculkan preset simulasi hari ujian.')}
+          empty={T('Belum diisi. Isi kalau mau ada preset simulasi hari ujian.')}
           addLabel={T('Tambah blok')}
           make={() => ({ subject: d.subjects[0].id, minutes: 30 })}
           render={(b, upd) => (
@@ -527,7 +527,7 @@ function Sessions({ d, set, patch }: P) {
         <Rows
           items={d.timers.exams}
           onChange={(exams) => patch('timers', { exams })}
-          empty={T('Belum ada simulasi. Timer hanya menampilkan Pomodoro.')}
+          empty={T('Belum ada simulasi, jadi Timer cuma berisi Pomodoro.')}
           addLabel={T('Tambah simulasi')}
           make={() => ({ id: `ujian-${Date.now().toString(36)}`, label: T('Simulasi baru'), icon: 'file', note: T('Kerjakan tanpa jeda.'), phases: [{ label: T('Mengerjakan'), minutes: 60 }] })}
           render={(e, upd) => (
@@ -610,7 +610,7 @@ function Scores({ d, patch }: P) {
         <Field label={T('Terendah')}>
           <Num value={s.min} onChange={(n) => patch('score', { min: n ?? 0 })} />
         </Field>
-        <Field label={T('Tertinggi')} hint={T('Tiap {subject} bisa punya batas sendiri di tab Subjek.', { subject: d.terms.subject })}>
+        <Field label={T('Tertinggi')} hint={T('Tiap {subject} bisa punya batas sendiri di tab Pelajaran.', { subject: d.terms.subject })}>
           <Num value={s.max} onChange={(n) => patch('score', { max: n ?? 100 })} />
         </Field>
         <Field label={T('Kelipatan')} hint={T('Contoh: 1, 0,5, atau 0,01.')}>
@@ -643,7 +643,7 @@ function Cards({ d, set, patch }: P) {
         <Rows
           items={d.decks}
           onChange={(v) => set('decks', v)}
-          empty={T('Belum ada dek. “Kartu saya” dan aturan dari Error Log tetap tersedia di Ulasan.')}
+          empty={T('Belum ada dek. “Kartu saya” dan aturan dari Error Log tetap ada di Review.')}
           render={(x, upd) => <DeckEditor deck={x} onChange={upd} />}
         />
         <div className="mt-4">
@@ -651,13 +651,13 @@ function Cards({ d, set, patch }: P) {
             placeholder={T('Nama dek baru, misalnya Rumus Fisika')}
             label={T('Tambah dek')}
             taken={d.decks.flatMap((x) => [x.id, x.label])}
-            onAdd={(name) => set('decks', [...d.decks, { id: name.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || `dek-${d.decks.length + 1}`, label: name, hint: T('Ingat jawabannya dulu, lalu balik kartu'), tone: 'accent', cards: [] }])}
+            onAdd={(name) => set('decks', [...d.decks, { id: name.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || `dek-${d.decks.length + 1}`, label: name, hint: T('Ingat dulu jawabannya, baru balik kartunya'), tone: 'accent', cards: [] }])}
           />
         </div>
       </Card>
       <Card title={T('Jadwal pengulangan')}>
         <div className="grid gap-4 @xl:grid-cols-[2fr_1fr]">
-          <Field label={T('Jarak antar-ulasan (hari)')} hint={T('Mulai dari 0. Setiap ingat, kartu naik ke jarak berikutnya; lupa = kembali ke awal.')}>
+          <Field label={T('Jarak antar review (hari)')} hint={T('Mulai dari 0. Kalau ingat, kartunya naik ke jarak berikutnya. Kalau lupa, balik ke awal.')}>
             <Intervals value={d.srs.intervals} onChange={(intervals) => patch('srs', { intervals })} />
           </Field>
           <Field label={T('Kartu baru per hari')}>
@@ -674,7 +674,7 @@ function Cards({ d, set, patch }: P) {
         <Rows
           items={d.strategies.items}
           onChange={(items) => patch('strategies', { items })}
-          empty={T('Belum ada. Tambahkan rumus atau langkah yang ingin muncul saat kamu membuka materi tertentu.')}
+          empty={T('Belum ada. Tambahkan rumus atau langkah yang mau kamu munculkan pas buka materi tertentu.')}
           addLabel={T('Tambah kartu')}
           max={300}
           make={(): StrategyDef => ({ id: `s-${Date.now().toString(36)}`, skill: d.subjects[0].short, title: T('Judul'), m: T('kata kunci'), formula: '', hacks: [], trap: '', drill: '' })}
@@ -694,7 +694,7 @@ function Cards({ d, set, patch }: P) {
                     ))}
                   </select>
                 </Field>
-                <Field label={T('Muncul bila nama materi memuat')} hint={T('Pisahkan beberapa kata dengan |, misalnya turunan|diferensial.')}>
+                <Field label={T('Muncul kalau nama materinya berisi')} hint={T('Pisahkan beberapa kata pakai |, misalnya turunan|diferensial.')}>
                   <Text value={x.m} onChange={(m) => upd({ m })} />
                 </Field>
                 <Field label={T('Rumus / inti')}>
@@ -725,7 +725,7 @@ function Cards({ d, set, patch }: P) {
         <Rows
           items={d.writing.tasks}
           onChange={(tasks) => patch('writing', { tasks })}
-          empty={T('Tanpa jenis tulisan, latihan menulis disembunyikan.')}
+          empty={T('Kalau jenis tulisannya kosong, latihan menulis disembunyikan.')}
           addLabel={T('Tambah jenis tulisan')}
           max={8}
           make={() => ({ id: `t${Date.now().toString(36)}`, label: T('Esai (300)'), words: 300 })}
@@ -774,11 +774,11 @@ function DeckEditor({ deck, onChange }: { deck: DeckDef; onChange: (p: Partial<D
         </div>
       ) : (
         <div className="flex flex-col gap-2">
-          <p className="text-xs text-muted">{T('Satu kartu per baris: depan | belakang | contoh | topik. Contoh dan topik boleh kosong. Bisa juga tempel langsung dari Excel atau Anki.')}</p>
+          <p className="text-xs text-muted">{T('Satu kartu per baris: depan | belakang | contoh | topik. Contoh dan topik boleh kosong. Bisa juga langsung paste dari Excel atau Anki.')}</p>
           <textarea className={cx(inputCls, 'h-64 resize-y py-2 font-mono text-xs leading-relaxed')} value={text} onChange={(e) => setText(e.target.value)} aria-label={T('Kartu {label}', { label: deck.label })} spellCheck={false} placeholder={T('Hukum Newton II | F = m · a | benda 2 kg, a 3 → 6 N | Dinamika')} />
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs text-muted">{T('{length} kartu terbaca', { length: parsed!.cards.length })}</span>
-            {parsed!.bad.length > 0 && <span className="text-xs text-warn">{T('Baris tanpa dua sisi dilewati: {join}', { join: parsed!.bad.slice(0, 8).join(', ') })}</span>}
+            <span className="text-xs text-muted">{T('{length} kartu kebaca', { length: parsed!.cards.length })}</span>
+            {parsed!.bad.length > 0 && <span className="text-xs text-warn">{T('Baris yang nggak punya dua sisi dilewati: {join}', { join: parsed!.bad.slice(0, 8).join(', ') })}</span>}
             <span className="flex-1" />
             <Button type="button" size="sm" variant="ghost" onClick={() => setText(null)}>{T('Batal')}</Button>
             <Button
@@ -806,18 +806,18 @@ function Intervals({ value, onChange }: { value: number[]; onChange: (v: number[
     if (next.length >= 3) onChange(next)
     else setT(value.join(', '))
   }
-  return <input className={inputCls} value={t} onChange={(e) => setT(e.target.value)} onBlur={commit} aria-label={T('Jarak antar-ulasan')} />
+  return <input className={inputCls} value={t} onChange={(e) => setT(e.target.value)} onBlur={commit} aria-label={T('Jarak antar review')} />
 }
 
 function Web({ d, set, patch }: P) {
   return (
     <>
-      <Card title={T('Tautan cepat di halaman awal browser')}>
+      <Card title={T('Link cepat di halaman awal browser')}>
         <Rows
           items={d.web.quickLinks}
           onChange={(quickLinks) => patch('web', { quickLinks })}
-          empty={T('Belum ada tautan cepat.')}
-          addLabel={T('Tambah tautan')}
+          empty={T('Belum ada link cepat.')}
+          addLabel={T('Tambah link')}
           make={() => ({ name: T('Situs'), url: 'https://', desc: '' })}
           render={(l, upd) => (
             <div className="grid gap-3 @xl:grid-cols-[1fr_2fr_1.5fr]">
@@ -827,10 +827,10 @@ function Web({ d, set, patch }: P) {
             </div>
           )}
         />
-        <p className="mt-4 text-xs text-muted">{T('Situsnya juga harus ada di “Domain yang diizinkan” (Pengaturan). Menambah domain melonggarkan aturan, jadi menunggu cooldown.')}</p>
+        <p className="mt-4 text-xs text-muted">{T('Situsnya juga harus masuk “Domain yang diizinkan” (Pengaturan). Menambah domain itu melonggarkan aturan, jadi harus nunggu dulu.')}</p>
       </Card>
       <Card title="YouTube">
-        <Field label={T('Pencarian pengganti beranda YouTube')} hint={T('Beranda YouTube diganti hasil pencarian ini, supaya tidak ada feed rekomendasi.')}>
+        <Field label={T('Pencarian pengganti beranda YouTube')} hint={T('Beranda YouTube diganti hasil pencarian ini, biar nggak ada feed rekomendasi.')}>
           <Text value={d.web.youtubeHome} onChange={(youtubeHome) => patch('web', { youtubeHome })} />
         </Field>
       </Card>
@@ -838,7 +838,7 @@ function Web({ d, set, patch }: P) {
         <Rows
           items={d.accounts}
           onChange={(v) => set('accounts', v)}
-          empty={T('Belum ada akun. Tambahkan situs yang perlu login supaya bisa dibuka sekaligus.')}
+          empty={T('Belum ada akun. Tambahkan situs yang perlu login biar bisa dibuka sekaligus.')}
           addLabel={T('Tambah akun')}
           max={12}
           make={() => ({ id: `akun-${Date.now().toString(36)}`, name: T('Situs'), desc: T('Login sekali untuk semua sesi'), url: 'https://', color: '#64748b' })}
@@ -873,13 +873,13 @@ function Advanced({ state, onMessage, reload, onSaved, onReset }: { state: Custo
       const r = await call<{ warnings: string[] }>('custom:import', body)
       onSaved()
       setText('')
-      return r.warnings.length ? T('Diimpor, tapi periksa: {join}.', { join: r.warnings.join('; ') }) : T('Diimpor. Muat ulang app untuk memakainya.')
+      return r.warnings.length ? T('Sudah diimpor, tapi cek dulu: {join}.', { join: r.warnings.join('; ') }) : T('Sudah diimpor. Muat ulang app biar berlaku.')
     })
   return (
     <>
       {!IS_WEB && (
         <Card title={T('Folder materi')}>
-          <p className="selectable mb-4 text-sm break-all">{state.materialsRoot ?? T('Folder bawaan: folder tempat app ini berada.')}</p>
+          <p className="selectable mb-4 text-sm break-all">{state.materialsRoot ?? T('Folder bawaan: folder tempat app ini ada.')}</p>
           <div className="flex flex-wrap gap-3">
             <Button
               type="button"
@@ -887,7 +887,7 @@ function Advanced({ state, onMessage, reload, onSaved, onReset }: { state: Custo
                 act(async () => {
                   const f = await call<string | null>('custom:folder', 'choose')
                   if (f) onSaved()
-                  return f ? T('Folder materi: {f}. Muat ulang app untuk memakainya.', { f }) : null
+                  return f ? T('Folder materi: {f}. Muat ulang app biar berlaku.', { f }) : null
                 })
               }
             >
@@ -900,34 +900,34 @@ function Advanced({ state, onMessage, reload, onSaved, onReset }: { state: Custo
                   act(async () => {
                     await call('custom:folder', 'default')
                     onSaved()
-                    return T('Kembali ke folder bawaan. Muat ulang app untuk memakainya.')
+                    return T('Balik ke folder bawaan. Muat ulang app biar berlaku.')
                   })
                 }
               >{T('Pakai folder bawaan')}</Button>
             )}
           </div>
-          <p className="mt-4 text-xs text-muted">{T('App hanya membaca folder ini. Subtitle .srt/.vtt dengan nama yang sama seperti videonya otomatis jadi transkrip.')}</p>
+          <p className="mt-4 text-xs text-muted">{T('App cuma baca folder ini. Subtitle .srt/.vtt yang namanya sama dengan videonya otomatis jadi transkrip.')}</p>
         </Card>
       )}
-      <Card title={T('Cadangkan & bagikan')}>
+      <Card title={T('Backup & bagikan')}>
         <div className="flex flex-col gap-4">
           <Button type="button" className="self-start" onClick={() => act(async () => T('Tersimpan di {x}', { x: await call<string>('custom:export') }))} data-testid="customize-export">
             <Download className="size-4" />{' '}{T('Ekspor kustomisasi (JSON)')}</Button>
-          <Field label={T('Impor: tempel isi JSON, atau pilih berkasnya')} hint={T('Mengganti kustomisasi yang ada. Aturan kunci dan daftar situs/app tidak ikut berubah.')}>
+          <Field label={T('Impor: tempel isi JSON, atau pilih filenya')} hint={T('Kustomisasi yang sekarang bakal diganti. Aturan kunci dan daftar situs/app nggak ikut berubah.')}>
             <textarea className={cx(inputCls, 'h-28 resize-y py-2 font-mono text-xs')} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} data-testid="customize-import-text" />
           </Field>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="button" disabled={!text.trim()} onClick={() => imp(text)} data-testid="customize-import">
               <Upload className="size-4" />{' '}{T('Impor')}</Button>
             <label className="relative flex h-10 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-medium text-muted focus-within:ring-2 focus-within:ring-accent hover:bg-surface-2 hover:text-fg">
-              <FileUp className="size-4" /> {T('Pilih berkas…')}
-              <input type="file" accept=".json,application/json" className="absolute inset-0 cursor-pointer opacity-0" aria-label={T('Berkas kustomisasi')} onChange={(e) => void e.target.files?.[0]?.text().then(imp)} />
+              <FileUp className="size-4" /> {T('Pilih file…')}
+              <input type="file" accept=".json,application/json" className="absolute inset-0 cursor-pointer opacity-0" aria-label={T('File kustomisasi')} onChange={(e) => void e.target.files?.[0]?.text().then(imp)} />
             </label>
           </div>
         </div>
       </Card>
       {state.warnings.length > 0 && (
-        <Card title={T('Perlu diperiksa')}>
+        <Card title={T('Perlu dicek')}>
           <ul className="list-disc space-y-1 pl-5 text-sm text-warn">
             {state.warnings.map((w) => (
               <li key={w}>{w}</li>

@@ -28,7 +28,7 @@ export function TimeUpModal({ snap }: { snap: SessionSnapshot }) {
           <PartyPopper className="size-8" />
         </div>
         <h1 id="tu-title" className="text-title font-semibold">{t('Waktu belajar habis')}</h1>
-        <p className="mt-2 text-sm text-muted">{t('{extended} Mau keluar atau lanjut belajar?', { extended: extended ? t('Perpanjangan selesai.') : t('Sesi selesai dan tercatat.') })}</p>
+        <p className="mt-2 text-sm text-muted">{t('{extended} Mau keluar atau lanjut belajar?', { extended: extended ? t('Waktu tambahannya habis.') : t('Sesi selesai dan sudah dicatat.') })}</p>
         <Button
           size="lg"
           variant="primary"
@@ -66,7 +66,7 @@ export function TimeUpModal({ snap }: { snap: SessionSnapshot }) {
             <Play className="size-4" /> {t('Lanjut belajar')}
           </Button>
         </form>
-        <p className="mt-2 h-4 text-xs text-muted" aria-live="polite">{n >= 60 ? t('Sama dengan {lama}', { lama: minutesLabel(n) }) : t('Bebas berapa menit pun, tanpa batas.')}</p>
+        <p className="mt-2 h-4 text-xs text-muted" aria-live="polite">{n >= 60 ? t('Sama dengan {lama}', { lama: minutesLabel(n) }) : t('Bebas berapa menit aja, nggak ada batasnya.')}</p>
         {result && <p className="mt-4 text-sm text-danger">{result}</p>}
       </div>
     </Modal>

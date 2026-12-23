@@ -56,7 +56,7 @@ export function useEmergencyCapture() {
 
 const stageName = (s: ExitStage, mode: ExitMode) => [t('Alasan'), t('Ketik ulang'), PROFILE.emergency.essay.stage, t('Tunggu {waitMinutes} menit', { waitMinutes: exitRules(mode).waitMinutes })][s - 1]
 /** "Tahap 2 — Hitung mundur": nomornya mengikuti mode; mode satu langkah tidak memakai nomor. */
-const stageTitle = (st: EmStatus, title: string) => (st.stages.length > 1 ? t('Tahap {n} — {title}', { n: st.stages.indexOf(st.stage as ExitStage) + 1, title }) : title)
+const stageTitle = (st: EmStatus, title: string) => (st.stages.length > 1 ? t('Tahap {n}: {title}', { n: st.stages.indexOf(st.stage as ExitStage) + 1, title }) : title)
 
 export function EmergencyOverlay({ onClose }: { onClose: () => void }) {
   const [st, setSt] = useState<EmStatus | null>(null)
@@ -92,16 +92,16 @@ export function EmergencyOverlay({ onClose }: { onClose: () => void }) {
           </ol>
         )}
         <Button variant="ghost" size="sm" className="ml-auto shrink-0 whitespace-nowrap" onClick={cancel}>
-          {rules.violation ? <X className="size-4" /> : <ArrowLeft className="size-4" />} {rules.violation ? t('Batalkan (ulang dari tahap 1)') : t('Kembali belajar')}
+          {rules.violation ? <X className="size-4" /> : <ArrowLeft className="size-4" />} {rules.violation ? t('Batalkan (ulang dari tahap 1)') : t('Balik belajar')}
         </Button>
       </header>
       <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-auto px-8 py-8">
         <p className={cx('mb-6 rounded-xl px-4 py-3 text-sm', rules.violation ? 'bg-danger-soft text-danger' : 'bg-ok-soft text-ok')}>
           {!rules.violation
-            ? t('Tidak ada hukuman: streak tetap aman dan menit yang sudah kamu jalani tersimpan. Di Riwayat tercatat sebagai keluar lebih awal.')
+            ? t('Nggak ada hukuman: streak aman dan menit yang sudah kamu jalani tetap tersimpan. Di Riwayat dicatat sebagai keluar lebih awal.')
             : rules.longerNext
-              ? t('Keluar darurat dicatat permanen sebagai pelanggaran: streak menjadi 0 dan sesi berikutnya wajib lebih lama. Gagal di tahap mana pun = ulang dari tahap 1.')
-              : t('Keluar darurat dicatat permanen sebagai pelanggaran dan streak menjadi 0. Lama sesi berikutnya tidak berubah.')}
+              ? t('Keluar darurat dicatat permanen sebagai pelanggaran: streak jadi 0 dan sesi berikutnya wajib lebih lama. Gagal di tahap mana pun berarti ulang dari tahap 1.')
+              : t('Keluar darurat dicatat permanen sebagai pelanggaran dan streak jadi 0. Lama sesi berikutnya nggak berubah.')}
         </p>
         {st.message && (
           <p className="mb-4 rounded-xl bg-warn-soft px-4 py-3 text-sm text-warn" role="alert">
@@ -125,7 +125,7 @@ function StageReason({ st, onStatus }: { st: EmStatus; onStatus: (s: EmStatus) =
   return (
     <div className="flex flex-1 flex-col gap-4">
       <h2 className="text-xl font-semibold">{stageTitle(st, t('Tulis alasan daruratmu'))}</h2>
-      <p className="text-sm text-muted">{t('Minimal {reasonMinWords} kata. Jelaskan apa yang terjadi dan kenapa tidak bisa menunggu sampai sesi selesai.', { reasonMinWords: st.reasonMinWords })}</p>
+      <p className="text-sm text-muted">{t('Minimal {reasonMinWords} kata. Ceritakan apa yang terjadi dan kenapa nggak bisa nunggu sampai sesi selesai.', { reasonMinWords: st.reasonMinWords })}</p>
       <textarea {...noPasteProps} autoFocus className={areaCls + ' min-h-64'} value={text} onChange={(e) => setText(e.target.value)} aria-label={t('Alasan darurat')} data-testid="em-reason" />
       <div className="flex items-center justify-between">
         <span className={cx('text-sm tabular', words >= st.reasonMinWords ? 'text-ok' : 'text-muted')}>{t('{words} / {reasonMinWords} kata', { words, reasonMinWords: st.reasonMinWords })}</span>
@@ -160,9 +160,9 @@ function StageTyping({ st, onStatus }: { st: EmStatus; onStatus: (s: EmStatus) =
   const progress = target ? text.length / target.length : 0
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <h2 className="text-xl font-semibold">{stageTitle(st, t('Ketik ulang paragraf ini tanpa satu pun kesalahan'))}</h2>
-      <p className="text-sm text-muted">{t('Satu karakter salah (termasuk spasi, huruf besar, tanda baca) = paragraf baru dari awal. Paste dan autocorrect dimatikan.')}</p>
-      <div className="rounded-2xl border border-line bg-surface p-6 text-base leading-8" aria-label={t('Paragraf target')} data-testid="em-target">
+      <h2 className="text-xl font-semibold">{stageTitle(st, t('Ketik ulang paragraf ini tanpa salah satu huruf pun'))}</h2>
+      <p className="text-sm text-muted">{t('Salah satu huruf aja (termasuk spasi, huruf besar, dan tanda baca), paragrafnya diganti dan mulai dari awal. Paste dan autocorrect dimatikan.')}</p>
+      <div className="rounded-2xl border border-line bg-surface p-6 text-base leading-8" aria-label={t('Paragraf yang harus diketik')} data-testid="em-target">
         <span className="text-ok">{target.slice(0, text.length)}</span>
         <span className="rounded bg-accent-soft text-accent-text">{target.slice(text.length, text.length + 1)}</span>
         <span className="text-muted">{target.slice(text.length + 1)}</span>
@@ -189,7 +189,7 @@ function StageEssay({ st, onStatus }: { st: EmStatus; onStatus: (s: EmStatus) =>
     <div className="flex flex-1 flex-col gap-4">
       <h2 className="text-xl font-semibold">{stageTitle(st, PROFILE.emergency.essay.title)}</h2>
       <div className="rounded-2xl border border-line bg-surface p-6 text-base leading-7">{st.prompt}</div>
-      <p className="text-sm text-muted">{t('Minimal {essayMinWords} kata dan {waktu} di editor. Pisahkan paragraf dengan baris kosong. Paragraf yang sama persis dengan esai darurat sebelumnya ditolak.', { essayMinWords: st.essayMinWords, waktu: st.essayMinMs < 60_000 ? t('{n} detik', { n: Math.round(st.essayMinMs / 1000) }) : t('{n} menit', { n: Math.round(st.essayMinMs / 60_000) }) })}</p>
+      <p className="text-sm text-muted">{t('Minimal {essayMinWords} kata dan {waktu} di editor. Pisahkan paragraf pakai baris kosong. Paragraf yang sama persis dengan esai darurat sebelumnya ditolak.', { essayMinWords: st.essayMinWords, waktu: st.essayMinMs < 60_000 ? t('{n} detik', { n: Math.round(st.essayMinMs / 1000) }) : t('{n} menit', { n: Math.round(st.essayMinMs / 60_000) }) })}</p>
       <textarea {...noPasteProps} autoFocus className={areaCls + ' min-h-72'} value={text} onChange={(e) => setText(e.target.value)} aria-label={t('Esai {stage}', { stage: PROFILE.emergency.essay.stage })} data-testid="em-essay" />
       <div className="flex items-center gap-6">
         <span className={cx('text-sm tabular', wordsOk ? 'text-ok' : 'text-muted')}>{t('{words} / {essayMinWords} kata', { words, essayMinWords: st.essayMinWords })}</span>
@@ -212,11 +212,11 @@ function StageWait({ st, onDone, refresh }: { st: EmStatus; onDone: () => void; 
   const done = st.countdownRemainingMs <= 0
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-      <h2 className="text-xl font-semibold">{stageTitle(st, rules.violation ? t('Hitung mundur') : t('Ambil napas dulu'))}</h2>
+      <h2 className="text-xl font-semibold">{stageTitle(st, rules.violation ? t('Hitung mundur') : t('Tarik napas dulu'))}</h2>
       <p className="max-w-md text-sm text-muted">
         {rules.violation
-          ? t('Hitung mundur ini memakai jam monotonic: tidak bisa dipercepat dengan mengubah jam laptop. Kalau app ditutup atau di-restart, hitungan mulai lagi dari awal.')
-          : t('Keinginan berhenti sering lewat sendiri dalam semenit. Kalau setelah hitungan ini kamu tetap mau berhenti, silakan keluar.')}
+          ? t('Hitung mundur ini nggak bisa dipercepat dengan mengubah jam laptop. Kalau app ditutup atau di-restart, hitungannya mulai lagi dari awal.')
+          : t('Rasa pengin berhenti biasanya hilang sendiri dalam semenit. Kalau setelah hitungan ini masih mau berhenti, silakan keluar.')}
       </p>
       <p className="text-[120px] leading-none font-semibold tabular" data-testid="em-countdown">
         {clock(st.countdownRemainingMs)}
@@ -232,7 +232,7 @@ function StageWait({ st, onDone, refresh }: { st: EmStatus; onDone: () => void; 
           await call('em:finish')
           onDone()
         }}
-      >{rules.violation ? t('Keluar darurat & lepas kunci') : t('Keluar & lepas kunci')}</Button>
+      >{rules.violation ? t('Keluar darurat & buka kunci') : t('Keluar & buka kunci')}</Button>
     </div>
   )
 }

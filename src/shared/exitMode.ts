@@ -51,21 +51,21 @@ const n = (mode: 'ketat' | 'sangat') => ({ kata: EXIT_RULES[mode].reasonWords, m
 /** Penjelasan untuk Pengaturan, layar selamat datang, dan konfirmasi rencana. */
 export const EXIT_TEXT: Record<ExitMode, { label: string; cocok: string; cara: string; langkah: string }> = {
   santai: {
-    label: t('Tidak ketat'),
-    cocok: t('Baru mulai membangun kebiasaan, atau harimu sulit ditebak.'),
-    cara: t('Tombol Keluar di kanan atas, atau pintasan darurat'),
+    label: t('Santai'),
+    cocok: t('Baru mau bangun kebiasaan, atau jadwalmu susah ditebak.'),
+    cara: t('Tombol Keluar di kanan atas, atau shortcut darurat'),
     langkah: t('Tunggu {menit} menit', { menit: waitSantai })
   },
   ketat: {
     label: t('Ketat'),
-    cocok: t('Belajar rutin, saat kamu ingin berpikir dua kali sebelum berhenti.'),
-    cara: t('Hanya pintasan darurat'),
+    cocok: t('Belajar rutin, dan kamu mau mikir dua kali sebelum berhenti.'),
+    cara: t('Cuma shortcut darurat'),
     langkah: t('Tulis alasan {kata} kata, lalu tunggu {menit} menit', n('ketat'))
   },
   sangat: {
     label: t('Sangat ketat'),
-    cocok: t('Menjelang ujian, atau kalau kamu sering menyerah di tengah jalan.'),
-    cara: t('Hanya pintasan darurat'),
+    cocok: t('Menjelang ujian, atau kalau kamu sering nyerah di tengah jalan.'),
+    cara: t('Cuma shortcut darurat'),
     langkah: t('Tulis alasan {kata} kata, ketik ulang satu paragraf, tulis esai {esai} kata, lalu tunggu {menit} menit', { ...n('sangat'), esai: EMERGENCY_ESSAY_MIN_WORDS })
   }
 }

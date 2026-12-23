@@ -29,7 +29,7 @@ export function AccountsSummary({ onManage }: { onManage: () => void }) {
     <Card
       title={
         <span className="flex items-center gap-2">
-          <LogIn className="size-4" />{' '}{t('Masuk ke akunmu')}</span>
+          <LogIn className="size-4" />{' '}{t('Login ke akunmu')}</span>
       }
       action={
         <Badge tone={ready ? 'accent' : 'neutral'}>
@@ -37,7 +37,7 @@ export function AccountsSummary({ onManage }: { onManage: () => void }) {
         </Badge>
       }
     >
-      <p className="text-sm text-muted">{t('Login sekali di browser {short}, lalu akunmu tetap masuk di setiap sesi berikutnya — tak perlu diulang.', { short: PROFILE.app.short })}</p>
+      <p className="text-sm text-muted">{t('Login sekali di browser {short}, habis itu akunmu tetap login di sesi-sesi berikutnya.', { short: PROFILE.app.short })}</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <Button
           variant="primary"
@@ -64,17 +64,17 @@ export function AccountsCard() {
           <LogIn className="size-4" />{' '}{t('Akun online (login sekali)')}</span>
       }
       action={
-        <Button size="sm" variant="ghost" onClick={refresh} aria-label={t('Segarkan status login')} disabled={busy}>
-          <RefreshCw className={cx('size-4', busy && 'animate-spin')} />{' '}{t('Segarkan')}</Button>
+        <Button size="sm" variant="ghost" onClick={refresh} aria-label={t('Cek ulang status login')} disabled={busy}>
+          <RefreshCw className={cx('size-4', busy && 'animate-spin')} />{' '}{t('Cek ulang')}</Button>
       }
     >
       <p className="text-sm text-muted">
-        {t('Browser {short} mengingat akunmu. Login sekali di sini, lalu akunmu tetap masuk di setiap sesi terkunci berikutnya.', { short: PROFILE.app.short })}</p>
+        {t('Browser {short} ingat akunmu. Login sekali di sini, habis itu tetap login di sesi berikutnya.', { short: PROFILE.app.short })}</p>
 
       <div className="mt-4 flex flex-col gap-2">
         {!list ? (
           <div className="py-6">
-            <Spinner label={t('Memeriksa status login…')} />
+            <Spinner label={t('Mengecek status login…')} />
           </div>
         ) : (
           list.map((a) => (
@@ -87,7 +87,7 @@ export function AccountsCard() {
                     <Badge tone="ok">
                       <CheckCircle2 className="size-3" />{' '}{t('Sepertinya sudah login')}</Badge>
                   ) : (
-                    <Badge tone="neutral">{t('Belum terdeteksi')}</Badge>
+                    <Badge tone="neutral">{t('Belum kelihatan login')}</Badge>
                   )}
                 </p>
                 <p className="text-xs text-muted">{a.desc}</p>
@@ -123,7 +123,7 @@ export function AccountsCard() {
       <div className="mt-4 flex items-start gap-2 rounded-xl bg-accent-soft px-4 py-3 text-xs text-accent-text">
         <ShieldCheck className="mt-0.5 size-4 shrink-0" />
         <p>
-          {t('Kamu yang mengetik email & sandi di halaman resmi tiap situs — {short} tidak pernah menyimpan atau mengirim kredensialmu. Status di atas hanya perkiraan dari cookie di browser {short2}. Login tidak bisa diimpor dari Chrome/Edge karena browser itu mengenkripsi cookienya secara khusus.', { short: PROFILE.app.short, short2: PROFILE.app.short })}
+          {t('Email dan password kamu ketik sendiri di halaman resmi tiap situs. {short} nggak pernah menyimpan atau mengirimnya. Status di atas cuma perkiraan dari cookie di browser {short2}. Login dari Chrome/Edge nggak bisa diimpor karena cookienya dienkripsi.', { short: PROFILE.app.short, short2: PROFILE.app.short })}
         </p>
       </div>
     </Card>

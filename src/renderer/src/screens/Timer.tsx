@@ -60,7 +60,7 @@ export function TimerScreen() {
 
         {ask && (
           <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-warn-soft px-5 py-3 text-sm text-warn" role="alert">
-            <span className="flex-1">{t('Timer sedang dipakai. Ganti dan mulai dari awal?')}</span>
+            <span className="flex-1">{t('Timer lagi jalan. Ganti dan mulai dari awal?')}</span>
             <Button size="sm" onClick={() => setAsk(null)}>
               {t('Jangan')}
             </Button>
@@ -86,7 +86,7 @@ export function TimerScreen() {
                 <span className={cx('tabular leading-[72px] font-semibold', shown.length > 7 ? 'text-[40px]' : shown.length > 5 ? 'text-[52px]' : 'text-[64px]')} data-testid="timer-clock">
                   {shown}
                 </span>
-                <span className="text-sm text-muted">{ended ? t('Selesai. Kerja bagus!') : s.mode === 'pomodoro' ? t('Ronde ke-{n}', { n: s.rounds + 1 }) : s.mode === 'exam' ? t('Bagian {a} dari {b}', { a: s.idx + 1, b: s.phases.length }) : t('Berhenti kapan saja')}</span>
+                <span className="text-sm text-muted">{ended ? t('Selesai. Kerja bagus!') : s.mode === 'pomodoro' ? t('Ronde ke-{n}', { n: s.rounds + 1 }) : s.mode === 'exam' ? t('Bagian {a} dari {b}', { a: s.idx + 1, b: s.phases.length }) : t('Bisa berhenti kapan aja')}</span>
               </Ring>
               <div className="flex flex-wrap justify-center gap-3">
                 <Button variant="primary" size="lg" className="min-w-36" onClick={timer.toggle} data-testid="timer-toggle">
@@ -115,7 +115,7 @@ export function TimerScreen() {
               )}
               {exam && (
                 <p className="max-w-xl text-center text-xs text-muted">
-                  {exam.note} {t('Total {a} · berjalan {b}', { a: clock(total), b: clock(done) })}
+                  {exam.note} {t('Total {a} · sudah {b}', { a: clock(total), b: clock(done) })}
                 </p>
               )}
             </div>
@@ -169,8 +169,8 @@ export function TimerScreen() {
                 </div>
               </Card>
             )}
-            <Card title={t('Sedang belajar')}>
-              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Sedang belajar')}>
+            <Card title={t('Lagi belajar')}>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Lagi belajar')}>
                 {SUBJECTS.map((x) => (
                   <button key={x.id} role="radio" aria-checked={s.subject === x.id} onClick={() => timer.subject(x.id)} className={cx('flex h-9 max-w-full items-center gap-2 rounded-xl border px-3 text-sm', s.subject === x.id ? 'border-accent bg-accent-soft font-medium' : 'border-line text-muted hover:text-fg')}>
                     <span className="size-2.5 shrink-0 rounded-full" style={{ background: subjectBar(x.id) }} />

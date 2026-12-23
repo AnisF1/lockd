@@ -145,7 +145,7 @@ export function registerIpc(c: IpcContext): void {
     await lib.refresh(Infinity)
     if (!lib.find(rel)) await lib.refresh()
     const node = lib.find(rel)
-    if (!node) throw new Error(t('Materi tidak ditemukan'))
+    if (!node) throw new Error(t('Materi nggak ditemukan'))
     const abs = lib.resolveSafe(rel)
     const prog = db.saveProgress(rel, { openedAt: Date.now() })
     c.game.bumpOnce('material', rel)
@@ -193,7 +193,7 @@ export function registerIpc(c: IpcContext): void {
   })
   handle('lib:text', (rel: string) => {
     const abs = ExternalFiles.isExternal(String(rel)) ? c.external.open(String(rel)).abs : c.library().resolveSafe(rel)
-    if (statSync(abs).size > 4 * 1024 * 1024) throw new Error(t('Berkas terlalu besar untuk ditampilkan'))
+    if (statSync(abs).size > 4 * 1024 * 1024) throw new Error(t('File terlalu besar untuk ditampilkan'))
     return readFileSync(abs, 'utf8')
   })
   handle('lib:transcode', (rel: string, confirmed: boolean) => {
@@ -251,7 +251,7 @@ export function registerIpc(c: IpcContext): void {
   })
   handle('shell:activate', (hwnd: string) => c.shell.activate(String(hwnd)))
   handle('shell:winop', (op: 'min' | 'max' | 'restore' | 'close', hwnd: string) => {
-    if (!['min', 'max', 'restore', 'close'].includes(op)) throw new Error(t('Operasi tidak dikenal'))
+    if (!['min', 'max', 'restore', 'close'].includes(op)) throw new Error(t('Operasi nggak dikenal'))
     return c.shell.winop(op, String(hwnd))
   })
   handle('shell:snap', (layout: string, zone: number, hwnd?: string) => c.shell.snapLayout(String(layout), Number(zone), hwnd ? String(hwnd) : null))
@@ -275,7 +275,7 @@ export function registerIpc(c: IpcContext): void {
   // Hanya file di folder unduhan Lockd yang bisa dibuka dari sini.
   handle('downloads:open', async (p: string) => {
     const abs = resolvePath(String(p))
-    if (!abs.toLowerCase().startsWith(resolvePath(c.downloadsDir).toLowerCase() + sep)) throw new Error(t('Bukan file unduhan {short}', { short: PROFILE.app.short }))
+    if (!abs.toLowerCase().startsWith(resolvePath(c.downloadsDir).toLowerCase() + sep)) throw new Error(t('Bukan file download {short}', { short: PROFILE.app.short }))
     const err = await eShell.openPath(abs)
     if (err) throw new Error(err)
   })
@@ -375,7 +375,7 @@ export function registerIpc(c: IpcContext): void {
   handle('feed:answer', (id: string, g: number) => {
     const grade = (Number(g) === 2 ? 2 : Number(g) === 1 ? 1 : 0) as Grade
     const card = c.study.allCards().find((x) => x.id === String(id))
-    if (!card) throw new Error(t('Kartu tidak ditemukan'))
+    if (!card) throw new Error(t('Kartu nggak ditemukan'))
     // Kartu yang belum waktunya hanya latihan: benar tidak memajukan jadwal, salah tetap memundurkannya.
     if (!card.due || card.due <= today() || grade === 0) c.study.grade(card.id, grade, today(), testDay())
     return { xp: c.game.card(grade > 0) }
@@ -401,7 +401,7 @@ export function registerIpc(c: IpcContext): void {
   handle('task:del', (id: number) => c.game.deleteTask(Number(id)))
   handle('recap:save', (dataUrl: string) => {
     const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl).slice(0, 12_000_000))
-    if (!m) throw new Error(t('Gambar tidak bisa disimpan'))
+    if (!m) throw new Error(t('Gambar nggak bisa disimpan'))
     if (!existsSync(c.downloadsDir)) mkdirSync(c.downloadsDir, { recursive: true })
     const file = join(c.downloadsDir, `${BUILD_PROFILE.app.slug}-${today()}.png`)
     writeFileSync(file, Buffer.from(m[1], 'base64'))
@@ -426,7 +426,7 @@ export function registerIpc(c: IpcContext): void {
   })
   handle('session:goal', (idx: number, done: boolean) => {
     const snap = svc.snapshot()
-    if (!snap.sessionId || !snap.plan?.goals?.[Number(idx)]) throw new Error(t('Tidak ada target sesi'))
+    if (!snap.sessionId || !snap.plan?.goals?.[Number(idx)]) throw new Error(t('Nggak ada target sesi'))
     const list = c.study.setGoal(snap.sessionId, Number(idx), !!done)
     return list
   })

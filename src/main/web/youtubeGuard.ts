@@ -59,9 +59,9 @@ export class YouTubeGuard {
       } catch {}
     }
     let verdict: VideoVerdict
-    if (!channelId && !handle) verdict = { allowed: false, channelId: null, reason: t('Channel video tidak bisa diverifikasi') }
-    else if (channelAllowed(this.channels(), { id: channelId, handle })) verdict = { allowed: true, channelId, reason: t('Channel ada di allowlist') }
-    else verdict = { allowed: false, channelId, reason: t('Channel {channelId} tidak ada di allowlist', { channelId: channelId ?? handle }) }
+    if (!channelId && !handle) verdict = { allowed: false, channelId: null, reason: t('Channel videonya nggak bisa dicek') }
+    else if (channelAllowed(this.channels(), { id: channelId, handle })) verdict = { allowed: true, channelId, reason: t('Channel ini diizinkan') }
+    else verdict = { allowed: false, channelId, reason: t('Channel {channelId} belum diizinkan', { channelId: channelId ?? handle }) }
     // Hanya cache hasil yang pasti (gagal jaringan boleh dicoba lagi).
     if (channelId || handle) this.cache.set(videoId, verdict)
     this.log(`yt: ${videoId} → ${verdict.allowed ? 'BOLEH' : 'BLOKIR'} (${verdict.reason})`)
@@ -71,7 +71,7 @@ export class YouTubeGuard {
   checkChannelRef(ref: string): VideoVerdict {
     const isId = /^UC[\w-]{22}$/.test(ref)
     const ok = channelAllowed(this.channels(), isId ? { id: ref } : { handle: ref.replace(/^c\/|^user\//, '') })
-    return { allowed: ok, channelId: isId ? ref : null, reason: ok ? t('Channel ada di allowlist') : t('Halaman channel {ref} tidak ada di allowlist', { ref }) }
+    return { allowed: ok, channelId: isId ? ref : null, reason: ok ? t('Channel ini diizinkan') : t('Halaman channel {ref} belum diizinkan', { ref }) }
   }
 }
 

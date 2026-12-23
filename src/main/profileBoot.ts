@@ -6,7 +6,7 @@ import base from '../../profil.json'
 import content from '../../konten.json'
 import { initI18n, isLang, t, type Lang } from '../shared/i18n'
 import { EN } from '../shared/i18n/en'
-import { ISI } from '../shared/i18n/isi'
+import { ISI, LAMA } from '../shared/i18n/isi'
 import '../shared/packs' // mengisi kamus isi dengan terjemahan paket belajar
 import daruratEn from '../shared/i18n/darurat-en.json'
 import { kunciKartu, penerjemah, terjemahkan } from '../shared/i18n/terjemah'
@@ -51,7 +51,7 @@ let ACTIVE_LANG: Lang = 'id'
 
 /** Isi profil dalam bahasa yang dipilih. */
 function berbahasa(p: Profile): Profile {
-  const out = terjemahkan(p, penerjemah(ISI, ACTIVE_LANG))
+  const out = terjemahkan(p, penerjemah(ISI, ACTIVE_LANG, LAMA))
   if (ACTIVE_LANG === 'en') out.emergency = { ...out.emergency, ...daruratEn, word: out.emergency.word === 'DARURAT' ? 'EMERGENCY' : out.emergency.word }
   return out
 }

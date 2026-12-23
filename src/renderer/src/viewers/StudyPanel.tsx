@@ -172,7 +172,7 @@ function NotesTab({ rel, title, isMedia }: { rel: string; title: string; isMedia
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between gap-2 px-4 py-2">
         {isMedia ? (
-          <Button size="sm" onClick={() => append(`[${clock(nowRef.current * 1000)}] `)} title={t('Sisipkan waktu video saat ini (tombol N)')}>
+          <Button size="sm" onClick={() => append(`[${clock(nowRef.current * 1000)}] `)} title={t('Masukkan waktu video sekarang (tombol N)')}>
             <Clock3 className="size-3.5" />{' '}{t('Tandai {now}', { now: clock(now * 1000) })}</Button>
         ) : (
           <span className="text-xs text-muted">{t('Catatan untuk materi ini')}</span>
@@ -184,7 +184,7 @@ function NotesTab({ rel, title, isMedia }: { rel: string; title: string; isMedia
         className="mx-4 min-h-40 flex-1 resize-none rounded-xl border border-line bg-surface-2 p-3 text-sm leading-6 outline-none focus:border-accent"
         value={text}
         onChange={(e) => change(e.target.value)}
-        placeholder={isMedia ? t('Tekan N saat video berjalan untuk mencatat di detik itu.\n{note}', { note: PROFILE.text.placeholders.note }) : PROFILE.text.placeholders.note}
+        placeholder={isMedia ? t('Tekan N pas video jalan buat nyatat di detik itu.\n{note}', { note: PROFILE.text.placeholders.note }) : PROFILE.text.placeholders.note}
         aria-label={t('Isi catatan')}
         spellCheck={false}
       />
@@ -259,7 +259,7 @@ function TranscriptTab({ rel }: { rel: string }) {
           <Search className="pointer-events-none absolute top-2.5 left-2.5 size-3.5 text-muted" />
           <input className={inputCls + ' h-9 pl-8 text-xs'} placeholder={t('Cari di transkrip…')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('Cari di transkrip')} />
         </div>
-        <Button size="sm" variant={follow ? 'secondary' : 'ghost'} aria-pressed={follow} onClick={() => setFollow((f) => !f)} title={t('Gulir otomatis mengikuti video')}>{t('Ikuti')}</Button>
+        <Button size="sm" variant={follow ? 'secondary' : 'ghost'} aria-pressed={follow} onClick={() => setFollow((f) => !f)} title={t('Gulir otomatis ngikutin video')}>{t('Ikuti')}</Button>
       </div>
       <div
         ref={list}
@@ -267,7 +267,7 @@ function TranscriptTab({ rel }: { rel: string }) {
         onWheel={() => (userScroll.current = Date.now())}
         aria-label={t('Transkrip video')}
       >
-        {shown.length === 0 && <p className="p-3 text-xs text-muted">{t('Tidak ada kalimat yang cocok.')}</p>}
+        {shown.length === 0 && <p className="p-3 text-xs text-muted">{t('Nggak ada kalimat yang cocok.')}</p>}
         {shown.map(({ s, i }) => (
           <div key={i} data-seg={i} className={cx('group flex items-start gap-2 rounded-lg px-2 py-1.5', i === cur ? 'bg-accent-soft' : 'hover:bg-surface-2')}>
             <button onClick={() => seekMedia(rel, s[0])} className="shrink-0 pt-0.5 font-mono text-[11px] text-accent-text tabular hover:underline" title={t('Putar dari sini')}>
@@ -287,7 +287,7 @@ function TranscriptTab({ rel }: { rel: string }) {
           </div>
         ))}
       </div>
-      <p className="border-t border-line px-4 py-2 text-[11px] text-muted">{t('Transkrip otomatis; ejaan nama/angka bisa keliru. Klik kalimat untuk memutar dari situ.')}</p>
+      <p className="border-t border-line px-4 py-2 text-[11px] text-muted">{t('Transkrip otomatis, jadi ejaan nama atau angka bisa salah. Klik kalimatnya buat muter dari situ.')}</p>
     </div>
   )
 }

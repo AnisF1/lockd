@@ -65,7 +65,7 @@ export function bytes(n: number): string {
 export const VIOLATION_LABEL: Record<string, string> = {
   emergency: t('Keluar darurat'),
   abnormal_exit: t('App dimatikan paksa'),
-  reboot: t('Reboot / matikan laptop'),
-  recovery_script: t('PEMULIHAN_SISTEM.bat saat sesi'),
-  database: t('Data belajar sempat rusak')
+  reboot: t('Laptop dimatikan atau di-restart'),
+  recovery_script: t('PEMULIHAN_SISTEM.bat pas sesi'),
+  database: t('Data belajarmu sempat rusak')
 }

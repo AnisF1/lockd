@@ -46,7 +46,7 @@ export function Planner({ snap, initial, onPlanned, onCancel }: { snap: SessionS
   if (snap.locked) {
     return (
       <div className="p-8">
-        <Card>{t('Sesi sedang berjalan. Planner bisa dipakai lagi setelah sesi selesai.')}</Card>
+        <Card>{t('Sesi lagi jalan. Kamu bisa bikin rencana lagi setelah sesinya selesai.')}</Card>
       </div>
     )
   }
@@ -56,7 +56,7 @@ export function Planner({ snap, initial, onPlanned, onCancel }: { snap: SessionS
       <div className="mx-auto flex max-w-5xl flex-col gap-6 p-4 sm:p-8">
         <div>
           <h1 className="text-title font-semibold">{t('Rencanakan sesi')}</h1>
-          <p className="mt-1 text-sm text-muted">{t('Pilih pola belajar, lalu atur target {subject} untuk setiap blok.', { subject: PROFILE.terms.subject })}</p>
+          <p className="mt-1 text-sm text-muted">{t('Pilih pola belajar, lalu tentukan {subject} di tiap blok.', { subject: PROFILE.terms.subject })}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-4 @4xl:grid-cols-4" role="radiogroup" aria-label="Preset">
@@ -84,7 +84,7 @@ export function Planner({ snap, initial, onPlanned, onCancel }: { snap: SessionS
 
         <Card title={t('Pengaturan blok')}>
           {input.preset === 'exam' ? (
-            <p className="text-sm text-muted">{t('Urutan tetap seperti hari ujian: {join}, dengan istirahat di antaranya.', { join: PROFILE.examDay.blocks.map((b) => `${subjectLabel(b.subject)} ${b.minutes}`).join(' · ') })}</p>
+            <p className="text-sm text-muted">{t('Urutannya tetap kayak hari ujian: {join}, dengan istirahat di sela-selanya.', { join: PROFILE.examDay.blocks.map((b) => `${subjectLabel(b.subject)} ${b.minutes}`).join(' · ') })}</p>
           ) : (
             <div className="flex flex-wrap items-center gap-8">
               <Labeled label={t('Panjang blok belajar')}>
@@ -93,8 +93,8 @@ export function Planner({ snap, initial, onPlanned, onCancel }: { snap: SessionS
               <Labeled label={t('Panjang istirahat')}>
                 <Stepper label={t('istirahat')} value={input.breakMin} onChange={(v) => setLength({ breakMin: v })} min={0} max={MAX_MINUTES} step={5} suffix={t('menit')} />
               </Labeled>
-              <Labeled label={t('Jumlah siklus')}>
-                <Stepper label={t('siklus')} value={input.cycles} onChange={(v) => set({ cycles: v })} min={1} max={MAX_CYCLES} suffix={t('blok')} />
+              <Labeled label={t('Jumlah ronde')}>
+                <Stepper label={t('ronde')} value={input.cycles} onChange={(v) => set({ cycles: v })} min={1} max={MAX_CYCLES} suffix={t('blok')} />
               </Labeled>
             </div>
           )}
@@ -141,7 +141,7 @@ export function Planner({ snap, initial, onPlanned, onCancel }: { snap: SessionS
           <Timeline plan={plan} compact />
           {tooShort && (
             <div className="mt-4 flex items-center justify-between gap-4 rounded-xl bg-warn-soft px-4 py-3 text-sm text-warn">
-              <span>{t('Minimum sesi saat ini')}{' '}<strong>{minutesLabel(required)}</strong>{t('{required}. Rencana ini masih kurang {required2}.', { required: snap.penalized ? t(' (termasuk penalti)') : '', required2: minutesLabel(required - total) })}</span>
+              <span>{t('Minimum sesi sekarang')}{' '}<strong>{minutesLabel(required)}</strong>{t('{required}. Rencanamu masih kurang {required2}.', { required: snap.penalized ? t(' (termasuk penalti)') : '', required2: minutesLabel(required - total) })}</span>
               {input.preset !== 'exam' && (
                 <Button size="sm" onClick={autoFit}>{t('Sesuaikan otomatis')}</Button>
               )}
@@ -149,10 +149,10 @@ export function Planner({ snap, initial, onPlanned, onCancel }: { snap: SessionS
           )}
           {total > LONG_MINUTES && (
             <p className="mt-4 rounded-xl bg-warn-soft px-4 py-3 text-sm text-warn" role="status" data-testid="plan-long">
-              {t('Sesi ini {lama}. Laptop terkunci selama itu, kecuali saat istirahat. Pastikan angkanya sudah benar.', { lama: minutesLabel(total) })}
+              {t('Sesi ini {lama}. Selama itu laptopmu dikunci, kecuali pas istirahat. Pastikan angkanya sudah benar.', { lama: minutesLabel(total) })}
             </p>
           )}
-          {snap.isDev && <Badge tone="warn" className="mt-4">{t('Build dev: total {total} menit berjalan {total2} detik', { total, total2: total })}</Badge>}
+          {snap.isDev && <Badge tone="warn" className="mt-4">{t('Build dev: total {total} menit cuma jalan {total2} detik', { total, total2: total })}</Badge>}
           {error && <p className="mt-4 text-sm text-danger">{error}</p>}
         </Card>
 

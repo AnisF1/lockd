@@ -257,7 +257,7 @@ export class SessionService extends EventEmitter {
   }
 
   async start(commitment: string): Promise<SessionSnapshot> {
-    if (this.ctx.state !== 'confirmed' || !this.ctx.plan) throw new Error(t('Sesi belum dikonfirmasi'))
+    if (this.ctx.state !== 'confirmed' || !this.ctx.plan) throw new Error(t('Sesinya belum dikonfirmasi'))
     const expected = this.expectedCommitment()
     const plan = this.ctx.plan
     const minutes = planMinutes(plan)

@@ -90,7 +90,7 @@ export async function startSession(page) {
   await page.getByRole('radio').filter({ hasText: PROFILE.presets.find((p) => p.id === 'custom').label }).first().click()
   await page.getByLabel('Tambah blok belajar').click()
   await page.getByLabel('Tambah blok belajar').click()
-  await page.getByLabel('Kurangi siklus').click()
+  await page.getByLabel('Kurangi ronde').click()
   // penalti bisa menaikkan minimum sesi → tambah blok belajar sampai rencana memenuhi minimum
   for (let i = 0; i < 40 && !(await page.getByTestId('plan-next').isEnabled()); i++) await page.getByLabel('Tambah blok belajar').click()
   await page.getByTestId('plan-next').click()

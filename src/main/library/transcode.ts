@@ -62,7 +62,7 @@ export class Transcoder extends EventEmitter {
   request(rel: string, abs: string, size: number, mtime: number, confirmed: boolean): TranscodeStatus {
     const cur = this.get(rel, size, mtime)
     if (cur.state === 'done' || cur.state === 'running' || cur.state === 'queued') return cur
-    if (!this.available) return this.set({ rel, state: 'error', progress: 0, error: t('ffmpeg tidak tersedia') })
+    if (!this.available) return this.set({ rel, state: 'error', progress: 0, error: t('ffmpeg nggak tersedia') })
     const projected = this.cacheBytes() + size
     if (projected > TRANSCODE_CONFIRM_BYTES && !confirmed) return this.set({ rel, state: 'needs-confirm', progress: 0, cacheBytes: projected })
     this.queue.push({ rel, abs, size, mtime })

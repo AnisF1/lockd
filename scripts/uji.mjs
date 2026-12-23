@@ -1,6 +1,6 @@
 // Semua pemeriksaan app dalam ±1–2 menit, TANPA mengunci laptop: npm run uji [-- --cepat | --potret]
 //   tahap 1 (bersamaan): tipe, unit test, build dev
-//   tahap 2 (bersamaan sebanyak yang kuat): uji semua fitur dan demo web dalam dua bahasa, audit tampilan di 4 ukuran jendela, dua bahasa, dua tema
+//   tahap 2 (bersamaan sebanyak yang kuat): uji semua fitur, halaman web, dan demo web dalam dua bahasa, audit tampilan di 4 ukuran jendela, dua bahasa, dua tema
 // --cepat: tanpa audit tampilan · --potret: tambah foto semua layar ke demo/potret dan demo/potret-en
 import { spawn } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -53,7 +53,8 @@ const cek = (nama, ...a) => () => run(nama, [quiet, 'scripts/demo/cek-app.mjs', 
 const audit = (nama, ...a) => () => run(nama, [quiet, 'scripts/demo/audit-ui.mjs', ...a], { summary: /total temuan \d+/g })
 const potret = (nama, ...a) => () => run(nama, [quiet, 'scripts/demo/potret.mjs', ...a], { summary: /\d+ potret/g })
 const web = (nama, ...a) => () => run(nama, [quiet, 'scripts/demo/cek-web.mjs', ...a], { summary: /\d+\/\d+ lulus/g })
-const antre = [cek('fitur-id'), cek('fitur-en', '--bahasa=en'), web('web-id'), web('web-en', '--bahasa=en')]
+const halaman = (nama, ...a) => () => run(nama, [quiet, 'scripts/demo/cek-halaman.mjs', ...a], { summary: /\d+\/\d+ lulus/g })
+const antre = [cek('fitur-id'), cek('fitur-en', '--bahasa=en'), web('web-id'), web('web-en', '--bahasa=en'), halaman('halaman-id'), halaman('halaman-en', '--bahasa=en')]
 if (!args.includes('--cepat'))
   antre.push(
     audit('tampilan-id-1', '--sizes=1366x768'),

@@ -48,7 +48,7 @@ export const SETTING_LABELS: Record<string, string> = {
   youtubeChannels: t('Channel YouTube'),
   allowApps: t('Exe tambahan'),
   disabledApps: t('App yang boleh dipakai'),
-  browserEnabled: t('Browser internal'),
+  browserEnabled: t('Browser bawaan'),
   theme: t('Tema'),
   testDate: t('Tanggal {exam}', { exam: PROFILE.terms.exam }),
   targetBand: t('Target {score}', { score: PROFILE.terms.score })
@@ -91,18 +91,18 @@ export function validateSettingValue<K extends keyof Settings>(key: K, v: unknow
       return n as Settings[K]
     }
     case 'exitMode':
-      if (!isExitMode(v)) throw new Error(t('Nilai tidak valid'))
+      if (!isExitMode(v)) throw new Error(t('Nilai nggak valid'))
       return v as Settings[K]
     case 'theme':
-      if (v !== 'dark' && v !== 'light') throw new Error(t('Tema tidak valid'))
+      if (v !== 'dark' && v !== 'light') throw new Error(t('Tema nggak valid'))
       return v as Settings[K]
     case 'browserEnabled':
-      if (typeof v !== 'boolean') throw new Error(t('Nilai tidak valid'))
+      if (typeof v !== 'boolean') throw new Error(t('Nilai nggak valid'))
       return v as Settings[K]
     case 'testDate': {
       if (v === null || v === '') return null as Settings[K]
       const d = String(v)
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(new Date(d + 'T00:00:00').getTime())) throw new Error(t('Tanggal {exam} tidak valid', { exam: PROFILE.terms.exam }))
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(new Date(d + 'T00:00:00').getTime())) throw new Error(t('Tanggal {exam} nggak valid', { exam: PROFILE.terms.exam }))
       return d as Settings[K]
     }
     case 'targetBand': {
@@ -118,24 +118,24 @@ export function validateSettingValue<K extends keyof Settings>(key: K, v: unknow
       if (!Array.isArray(v)) throw new Error(t('Harus berupa daftar'))
       const re = key === 'allowDomains' ? /^[a-z0-9.-]+\.[a-z]{2,}$/ : /^[a-z0-9 ._-]+\.exe$/
       const out = [...new Set(v.map((x) => String(x).trim().toLowerCase()).filter(Boolean))]
-      for (const x of out) if (!re.test(x)) throw new Error(t('Nilai tidak valid: {x}', { x }))
+      for (const x of out) if (!re.test(x)) throw new Error(t('Nilai nggak valid: {x}', { x }))
       return out as Settings[K]
     }
     case 'disabledApps': {
       if (!Array.isArray(v)) throw new Error(t('Harus berupa daftar'))
       const ids = new Set(APP_CATALOG.map((a) => a.id))
       const out = [...new Set(v.map((x) => String(x)))]
-      for (const x of out) if (!ids.has(x)) throw new Error(t('App tidak dikenal: {x}', { x }))
+      for (const x of out) if (!ids.has(x)) throw new Error(t('App nggak dikenal: {x}', { x }))
       return out as Settings[K]
     }
     case 'youtubeChannels': {
       if (!Array.isArray(v)) throw new Error(t('Harus berupa daftar'))
       const out = v.map((c) => ({ id: String(c.id).trim(), handle: String(c.handle ?? '').trim().toLowerCase(), name: String(c.name ?? '').trim() }))
-      for (const c of out) if (!/^UC[\w-]{22}$/.test(c.id)) throw new Error(t('Channel ID tidak valid: {id}', { id: c.id }))
+      for (const c of out) if (!/^UC[\w-]{22}$/.test(c.id)) throw new Error(t('Channel ID nggak valid: {id}', { id: c.id }))
       return out as Settings[K]
     }
   }
-  throw new Error(t('Pengaturan tidak dikenal'))
+  throw new Error(t('Pengaturan nggak dikenal'))
 }
 
 // ------------------------------------------------------------------ app yang dimatikan: antrean per app

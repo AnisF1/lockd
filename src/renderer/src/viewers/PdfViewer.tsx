@@ -92,7 +92,7 @@ export function PdfViewer({ url, initialPage, onPage }: { url: string; initialPa
     return () => window.removeEventListener('keydown', h)
   }, [fitScale])
 
-  if (error) return <ErrorState error={t('PDF tidak bisa dibuka: {error}', { error })} />
+  if (error) return <ErrorState error={t('PDF nggak bisa dibuka: {error}', { error })} />
   if (!doc || !baseSize) return <LoadingState label={t('Membuka PDF…')} />
 
   return (

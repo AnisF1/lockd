@@ -550,8 +550,8 @@ export function BrowserApp() {
           </button>
           <button
             className={cx('h-8 min-w-13 px-1 text-xs font-medium tabular hover:bg-surface-2 disabled:opacity-40', (tab.zoom ?? 1) !== 1 ? 'text-accent-text' : 'text-muted')}
-            title={T('Kembali ke 100% (Ctrl 0)')}
-            aria-label={T('Zoom {zoom}%, klik untuk kembali ke 100%', { zoom: Math.round((tab.zoom ?? 1) * 100) })}
+            title={T('Balik ke 100% (Ctrl 0)')}
+            aria-label={T('Zoom {zoom}%, klik buat balik ke 100%', { zoom: Math.round((tab.zoom ?? 1) * 100) })}
             disabled={!tab.start}
             onClick={() => zoomBy(0)}
             data-testid="zoom-level"
@@ -568,7 +568,7 @@ export function BrowserApp() {
             <Plus className="size-3.5" />
           </button>
         </div>
-        <Button size="sm" variant="ghost" aria-label={T('Unduhan')} onClick={() => setShowDl((s) => !s)} className="relative">
+        <Button size="sm" variant="ghost" aria-label={T('Download')} onClick={() => setShowDl((s) => !s)} className="relative">
           <Download className="size-4" />
           {activeDl > 0 && <span className="absolute top-1 right-1 size-2 rounded-full bg-accent" />}
         </Button>
@@ -593,8 +593,8 @@ export function BrowserApp() {
             )}
             {t.crashed && !t.blocked && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bg/95 p-8 text-center" role="alert">
-                <p className="text-xl font-semibold">{T('Halaman berhenti bekerja')}</p>
-                <p className="max-w-lg text-sm text-muted">{T('{crashReason} dan sudah dimuat ulang sekali, tapi berhenti lagi. Tab lain tidak terpengaruh. Kalau terus terjadi, tutup tab yang tidak dipakai.', { crashReason: t.crashReason === 'oom' ? T('Halaman ini kehabisan memori') : T('Halaman ini mengalami error') })}</p>
+                <p className="text-xl font-semibold">{T('Halaman ini berhenti jalan')}</p>
+                <p className="max-w-lg text-sm text-muted">{T('{crashReason} dan sudah dimuat ulang sekali, tapi berhenti lagi. Tab lain nggak kena. Kalau terus begini, tutup tab yang nggak dipakai.', { crashReason: t.crashReason === 'oom' ? T('Halaman ini kehabisan memori') : T('Halaman ini error') })}</p>
                 <Button className="mt-4" onClick={() => (patch(t.id, { crashed: false }), views.current.get(t.id)?.reload())}>
                   <RotateCw className="size-4" />{' '}{T('Muat ulang halaman')}</Button>
               </div>
@@ -607,7 +607,7 @@ export function BrowserApp() {
                 <p className="text-xl font-semibold">{T('Halaman diblokir')}</p>
                 <p className="max-w-lg text-sm text-muted">{t.blocked.reason}</p>
                 <p className="max-w-lg truncate font-mono text-xs text-muted">{t.blocked.url}</p>
-                <Button className="mt-4" onClick={() => patch(t.id, { blocked: null })}>{T('Kembali ke halaman sebelumnya')}</Button>
+                <Button className="mt-4" onClick={() => patch(t.id, { blocked: null })}>{T('Balik ke halaman sebelumnya')}</Button>
               </div>
             )}
           </div>
@@ -621,7 +621,7 @@ function DownloadsPanel({ items, onClose }: { items: DownloadItem[]; onClose: ()
   return (
     <div className="animate-in absolute top-12 right-2 z-30 w-96 rounded-2xl border border-line bg-surface p-4 shadow-2xl">
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-sm font-semibold">{T('Unduhan')}</p>
+        <p className="text-sm font-semibold">{T('Download')}</p>
         <div className="flex gap-1">
           <Button size="sm" variant="ghost" onClick={() => call('downloads:folder')}>
             <FolderOpen className="size-3.5" />{' '}{T('Folder')}</Button>
@@ -631,7 +631,7 @@ function DownloadsPanel({ items, onClose }: { items: DownloadItem[]; onClose: ()
         </div>
       </div>
       {items.length === 0 ? (
-        <p className="py-6 text-center text-xs text-muted">{T('Belum ada unduhan. Hanya dokumen, gambar, dan audio/video belajar yang bisa diunduh.')}</p>
+        <p className="py-6 text-center text-xs text-muted">{T('Belum ada download. Yang bisa di-download cuma dokumen, gambar, dan audio/video belajar.')}</p>
       ) : (
         <ul className="flex max-h-80 flex-col gap-1 overflow-auto">
           {items.map((d) => (
@@ -646,7 +646,7 @@ function DownloadsPanel({ items, onClose }: { items: DownloadItem[]; onClose: ()
                   {d.state === 'progressing'
                     ? d.total ? T('{a} dari {b}', { a: bytes(d.received), b: bytes(d.total) }) : bytes(d.received)
                     : d.state === 'completed'
-                      ? T('Selesai · {received} · klik untuk membuka', { received: bytes(d.received) })
+                      ? T('Selesai · {received} · klik buat buka', { received: bytes(d.received) })
                       : d.state === 'blocked'
                         ? (d.reason ?? T('Diblokir'))
                         : d.state === 'cancelled'
@@ -680,7 +680,7 @@ function StartPage({ links, domains, googleAllowed, onGo }: { links: QuickLink[]
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={googleAllowed ? T('Cari di Google (hasil web saja, SafeSearch)…') : rapat(T('Cari video {topic} di YouTube…', { topic: TOPIK }))}
+            placeholder={googleAllowed ? T('Cari di Google (hasil web aja, SafeSearch)…') : rapat(T('Cari video {topic} di YouTube…', { topic: TOPIK }))}
             className="h-12 w-full rounded-full border border-line bg-surface pr-5 pl-12 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/30"
             aria-label={T('Cari')}
           />
@@ -704,7 +704,7 @@ function StartPage({ links, domains, googleAllowed, onGo }: { links: QuickLink[]
               <Badge key={d}>{d === 'google.com' ? T('google.com (terbatas)') : d}</Badge>
             ))}
           </div>
-          <p className="mt-3 text-xs text-muted">{rapat(T('Google: hanya pencarian web (SafeSearch), Gmail tanpa Chat/Meet, Akun, Docs, Drive, Translate, Classroom, dan Keep. YouTube: hanya channel {topic} di allowlist.', { topic: TOPIK }))}</p>
+          <p className="mt-3 text-xs text-muted">{rapat(T('Google: cuma pencarian web (SafeSearch), Gmail tanpa Chat/Meet, Akun, Docs, Drive, Translate, Classroom, dan Keep. YouTube: cuma channel {topic} yang diizinkan.', { topic: TOPIK }))}</p>
         </details>
       </div>
     </div>

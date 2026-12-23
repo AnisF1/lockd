@@ -49,7 +49,7 @@ export function foregroundVerdict(w: WinInfo, ctx: FgCtx): FgVerdict {
     return { allow: false, reason: 'app UWP sedang dibuka', shell: false, pending: true }
   if (['startmenuexperiencehost.exe', 'searchhost.exe', 'shellexperiencehost.exe', 'searchapp.exe', 'searchui.exe', 'widgets.exe', 'lockapp.exe'].includes(exe))
     return { allow: false, reason: `shell Windows (${exe})`, shell: true }
-  return { allow: false, reason: t('{exe} tidak diizinkan', { exe: exe || 'proses tak dikenal' }), shell: false }
+  return { allow: false, reason: t('{exe} nggak diizinkan', { exe: exe || 'proses tak dikenal' }), shell: false }
 }
 
 /**

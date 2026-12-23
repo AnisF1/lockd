@@ -9,12 +9,12 @@ import { clock } from '../lib/format'
 import { setPrefs, useUi } from '../lib/prefs'
 
 const TIPS = [
-  t('Berdiri dan regangkan punggung: tarik kedua tangan ke atas selama 15 detik.'),
-  t('Minum segelas air. Otak bekerja lebih baik saat terhidrasi.'),
-  t('Lihat benda yang jauh selama 20 detik untuk mengistirahatkan mata.'),
+  t('Berdiri, terus regangkan punggung: tarik kedua tangan ke atas 15 detik.'),
+  t('Minum segelas air dulu. Kurang minum bikin susah fokus.'),
+  t('Lihat benda yang jauh selama 20 detik biar matamu istirahat.'),
   t('Putar bahu ke belakang 10 kali, lalu ke depan 10 kali.'),
   t('Tarik napas 4 detik, tahan 4 detik, buang 6 detik. Ulangi 5 kali.'),
-  t('Jalan kaki sebentar di sekitar ruangan.')
+  t('Jalan kaki sebentar keliling ruangan.')
 ]
 
 /** Fase istirahat: kunci dijeda, komputer bebas. Saat habis, app mengunci lagi. */
@@ -30,7 +30,7 @@ export function BreakOverlay({ snap }: { snap: SessionSnapshot }) {
   if (!useUi().prefs.breakScreen) return null
   return (
     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-bg/97 p-8 text-center" role="region" aria-label={t('Istirahat')} data-testid="break-screen">
-      <Button size="sm" variant="ghost" className="absolute top-4 right-4" onClick={() => setPrefs({ breakScreen: false })} title={t('Dimunculkan lagi lewat tombol Istirahat di bilah atas')} data-testid="break-hide">
+      <Button size="sm" variant="ghost" className="absolute top-4 right-4" onClick={() => setPrefs({ breakScreen: false })} title={t('Munculkan lagi lewat tombol Istirahat di bar atas')} data-testid="break-hide">
         <EyeOff className="size-4" /> {t('Sembunyikan')}
       </Button>
       <div className="mb-6 rounded-2xl bg-warn-soft p-4 text-warn">
@@ -43,7 +43,7 @@ export function BreakOverlay({ snap }: { snap: SessionSnapshot }) {
       </p>
       <div className="mt-8 flex max-w-xl items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-left text-sm">
         <MonitorSmartphone className="mt-0.5 size-5 shrink-0 text-ok" />
-        <p className="text-muted">{t('Selama istirahat')}{' '}<span className="font-medium text-fg">{t('seluruh komputer bebas dipakai')}</span>{t('. Saat waktunya habis, {short} mengunci lagi dan app di luar daftar ditutup, jadi simpan pekerjaanmu sebelum itu.', { short: PROFILE.app.short })}
+        <p className="text-muted">{t('Selama istirahat')}{' '}<span className="font-medium text-fg">{t('laptop bebas dipakai')}</span>{t('. Begitu waktunya habis, {short} ngunci lagi dan app di luar daftar ditutup, jadi simpan dulu pekerjaanmu.', { short: PROFILE.app.short })}
         </p>
       </div>
       {next && <p className="mt-6 text-sm text-muted">{t('Setelah ini: {skill} · {minutes} menit', { skill: subjectLabel(next.skill), minutes: next.minutes })}</p>}

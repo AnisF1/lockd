@@ -160,7 +160,7 @@ export class HelperClient extends EventEmitter {
 
   request(cmd: string, arg = '', timeoutMs = 5000): Promise<Record<string, unknown>> {
     if (!this.keep) this.spawn() // selama sesi, restart() yang mengatur jeda coba-ulangnya
-    if (!this.child) return Promise.reject(new Error('helper tidak berjalan'))
+    if (!this.child) return Promise.reject(new Error('helper nggak jalan'))
     this.armRest()
     const id = ++this.seq
     return new Promise((resolve, reject) => {

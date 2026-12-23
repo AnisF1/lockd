@@ -128,7 +128,7 @@ export function ErrorState({ error, onRetry }: { error: string; onRetry?: () => 
       <div className="mb-2 rounded-2xl bg-danger-soft p-4 text-danger">
         <AlertTriangle className="size-6" />
       </div>
-      <p className="text-base font-semibold">{t('Terjadi kesalahan')}</p>
+      <p className="text-base font-semibold">{t('Ada yang error')}</p>
       <p className="max-w-md text-sm text-muted">{error}</p>
       {onRetry && (
         <Button className="mt-4" onClick={onRetry}>{t('Coba lagi')}</Button>
@@ -263,7 +263,7 @@ export function Stepper({ value, onChange, min, max, step = 1, suffix, label, di
         </Button>
       </div>
       <p className={cx('text-xs', note ? 'text-warn' : 'text-muted')} aria-live="polite">
-        {note ?? (free ? (value >= 60 ? t('Sama dengan {lama}', { lama: minutesLabel(value) }) : t('Ketik berapa pun, tanpa batas')) : t('Ketik atau pakai −/+ · {min}–{max}{suffix}', { min, max, suffix: suffix ? ` ${suffix}` : '' }))}
+        {note ?? (free ? (value >= 60 ? t('Sama dengan {lama}', { lama: minutesLabel(value) }) : t('Ketik berapa aja, nggak ada batasnya')) : t('Ketik atau pakai −/+ · {min}–{max}{suffix}', { min, max, suffix: suffix ? ` ${suffix}` : '' }))}
       </p>
     </div>
   )

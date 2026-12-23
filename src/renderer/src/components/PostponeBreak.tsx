@@ -42,7 +42,7 @@ export function PostponeBreak({ snap, compact, onDone }: { snap: SessionSnapshot
           value={minutes}
           onChange={(e) => setMinutes(minuteDigits(e.target.value))}
           inputMode="numeric"
-          aria-label={t('Menit tunda istirahat')}
+          aria-label={t('Berapa menit istirahat ditunda')}
           className="h-8 w-16 rounded-lg border border-line bg-surface-2 px-2 text-center text-sm tabular outline-none focus:border-accent"
         />
         <span className="text-sm text-muted">{t('menit')}</span>

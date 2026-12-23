@@ -11,8 +11,8 @@ import { dateTime, minutesLabel, VIOLATION_LABEL } from '../lib/format'
 const TYPE_LABEL: Record<string, { label: string; tone: 'neutral' | 'accent' | 'ok' | 'warn' | 'danger' }> = {
   session_started: { label: T('Sesi dimulai'), tone: 'accent' },
   session_completed: { label: T('Sesi selesai'), tone: 'ok' },
-  session_extended: { label: T('Perpanjangan'), tone: 'accent' },
-  session_exited: { label: T('Keluar normal'), tone: 'neutral' },
+  session_extended: { label: T('Tambah waktu'), tone: 'accent' },
+  session_exited: { label: T('Keluar biasa'), tone: 'neutral' },
   violation: { label: T('Pelanggaran'), tone: 'danger' },
   incident: { label: T('Insiden'), tone: 'warn' },
   settings_changed: { label: T('Pengaturan'), tone: 'neutral' },
@@ -34,7 +34,7 @@ export function History() {
     load()
   }, [load])
   if (error) return <ErrorState error={error} onRetry={load} />
-  if (!data) return <LoadingState label={T('Memverifikasi rantai hash…')} />
+  if (!data) return <LoadingState label={T('Mengecek rantai hash…')} />
   const entries = data.entries.filter((e) => filter === 'all' || (filter === 'violation' ? e.type === 'violation' : e.type.startsWith('session')))
   return (
     <div className="h-full overflow-auto">
@@ -42,7 +42,7 @@ export function History() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-title font-semibold">{T('Riwayat')}</h1>
-            <p className="mt-1 text-sm text-muted">{T('Append-only. Setiap entri menyimpan hash SHA-256 entri sebelumnya.')}</p>
+            <p className="mt-1 text-sm text-muted">{T('Cuma bisa ditambah, nggak bisa diubah. Tiap catatan menyimpan hash SHA-256 catatan sebelumnya.')}</p>
           </div>
           <Segmented
             label={T('Filter riwayat')}
@@ -51,7 +51,7 @@ export function History() {
             options={[
               { value: 'all', label: T('Semua') },
               { value: 'session', label: T('Sesi') },
-              { value: 'violation', label: T('Pelanggaran saja') }
+              { value: 'violation', label: T('Pelanggaran aja') }
             ]}
           />
         </div>
@@ -59,19 +59,19 @@ export function History() {
           <div className="flex items-center gap-3 rounded-2xl border border-red-500/40 bg-danger-soft px-6 py-4 text-danger" role="alert">
             <ShieldAlert className="size-5" />
             <div>
-              <p className="font-semibold">{T('Riwayat dimanipulasi')}</p>
+              <p className="font-semibold">{T('Riwayat pernah diutak-atik')}</p>
               <p className="text-sm">{data.valid ? T('Rantai pernah rusak sebelumnya (peringatan permanen).') : T('Rantai rusak di entri #{brokenAt}: {reason}', { brokenAt: data.brokenAt, reason: data.reason })}</p>
             </div>
           </div>
         ) : (
           <div className="flex items-center gap-3 rounded-2xl bg-ok-soft px-6 py-4 text-ok">
             <ShieldCheck className="size-5" />
-            <p className="text-sm">{T('Rantai hash utuh · {length} entri terverifikasi', { length: data.entries.length })}</p>
+            <p className="text-sm">{T('Rantai hash utuh · {length} entri sudah dicek', { length: data.entries.length })}</p>
           </div>
         )}
         <Card>
           {entries.length === 0 ? (
-            <EmptyState title={T('Belum ada riwayat')} body={T('Sesi, perpanjangan, dan pelanggaran akan tercatat di sini.')} />
+            <EmptyState title={T('Belum ada riwayat')} body={T('Sesi, tambahan waktu, dan pelanggaran nanti dicatat di sini.')} />
           ) : (
             <>
               <ol className="flex flex-col">
@@ -90,7 +90,7 @@ export function History() {
 
 function settingSummary(p: Record<string, unknown>): string {
   const name = SETTING_LABELS[String(p.key)] ?? String(p.key ?? '')
-  if (p.status === 'pending') return typeof p.effectiveAt === 'number' ? T('{name} · dilonggarkan, menunggu sampai {waktu}', { name, waktu: dateTime(p.effectiveAt) }) : T('{name} · dilonggarkan, menunggu', { name })
+  if (p.status === 'pending') return typeof p.effectiveAt === 'number' ? T('{name} · dilonggarkan, nunggu sampai {waktu}', { name, waktu: dateTime(p.effectiveAt) }) : T('{name} · dilonggarkan, lagi nunggu', { name })
   if (p.kind === 'tighten') return T('{name} · diperketat (langsung berlaku)', { name })
   if (p.kind === 'loosen') return T('{name} · dilonggarkan (sudah berlaku)', { name })
   return T('{name} · diubah', { name })

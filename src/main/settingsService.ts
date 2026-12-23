@@ -86,7 +86,7 @@ export class SettingsService {
 
   update<K extends keyof Settings>(key: K, raw: unknown): SettingsUpdateResult {
     // Tanggal tes & target band tidak memengaruhi penguncian, jadi boleh diubah saat sesi berjalan.
-    if (this.isLocked() && key !== 'testDate' && key !== 'targetBand' && key !== 'theme') throw new Error(t('Pengaturan terkunci selama sesi berjalan'))
+    if (this.isLocked() && key !== 'testDate' && key !== 'targetBand' && key !== 'theme') throw new Error(t('Pengaturan dikunci selama sesi jalan'))
     const value = validateSettingValue(key, raw)
     if (key === 'disabledApps') return this.updateDisabledApps(value as string[])
     const cur = this.db.getSettings()

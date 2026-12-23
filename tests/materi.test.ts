@@ -101,7 +101,7 @@ describe('berkas → kartu', () => {
   it('berkas yang tidak bisa dibaca dijelaskan alasannya', async () => {
     expect(whyUnreadable('a.PDF')).toBeNull()
     expect(whyUnreadable('Tugas.doc')).toMatch(/\.docx/)
-    expect(whyUnreadable('foto.jpg')).toMatch(/Gambar/)
+    expect(whyUnreadable('foto.jpg')).toMatch(/gambar/)
     expect(whyUnreadable('film.mp4')).toMatch(/\.mp4/)
     await expect(fileBlocks('rusak.docx', new Uint8Array(400))).rejects.toThrow(/rusak/)
     const cut = read('biologi.docx')

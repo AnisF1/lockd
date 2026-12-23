@@ -8,34 +8,34 @@ const ID = [
     rel: 'Mulai di sini.txt',
     isi: `SELAMAT DATANG DI DEMO WEB
 
-Ini Lockd yang berjalan di browser. Kodenya sama dengan versi Windows, dan isinya data contoh, jadi semua boleh diklik.
+Ini Lockd yang jalan di browser. Kodenya sama kayak versi Windows, dan isinya cuma data contoh, jadi klik aja semuanya.
 
-Yang menarik untuk dicoba
-1. Dashboard: tekan "Atur widget", lalu seret kartunya.
-2. Kilat: satu ronde kartu, sekitar dua menit.
-3. Mulai sesi: buat rencana, ketik kalimat komitmen, dan lihat sesinya berjalan. Di demo, satu menit berjalan satu detik.
-4. Progres: buka "Kilas balik minggu ini".
+Yang seru buat dicoba
+1. Dashboard: tekan "Atur widget", terus seret kartunya.
+2. Blitz: satu ronde kartu, sekitar dua menit.
+3. Mulai sesi: bikin rencana, ketik kalimat janjinya, terus lihat sesinya jalan. Di demo ini, satu menit cuma satu detik.
+4. Progres: buka "Rekap minggu ini".
 5. Pengaturan > Kustomisasi: ganti paket belajar, misalnya ke Ekonomi atau Bahasa Jepang.
 
-Yang hanya ada di versi Windows
-- Laptop benar-benar terkunci selama sesi.
-- Browser dengan daftar situs yang diizinkan.
+Yang cuma ada di versi Windows
+- Laptopnya benar-benar dikunci selama sesi.
+- Browser yang cuma bisa buka situs yang diizinkan.
 - PDF, video, dan audio dari foldermu sendiri.
 
-Semua yang kamu ubah hanya tersimpan di browser ini.`
+Semua yang kamu ubah cuma tersimpan di browser ini.`
   },
   {
     rel: 'Teknik belajar/Pengulangan berjarak.txt',
     isi: `PENGULANGAN BERJARAK
 
-Ingatan yang baru dibentuk cepat pudar. Setiap kali kita berhasil mengingatnya kembali, pudarnya melambat. Karena itu lima kali mengulang dalam lima minggu lebih awet daripada lima kali mengulang dalam satu malam.
+Ingatan baru gampang hilang. Tapi tiap kali kamu berhasil mengingatnya lagi, hilangnya jadi lebih lambat. Makanya, lima kali ngulang dalam lima minggu lebih awet daripada lima kali ngulang dalam semalam.
 
-Cara memakainya
-1. Ubah materi menjadi pertanyaan, bukan ringkasan.
+Cara pakainya
+1. Ubah materinya jadi pertanyaan, bukan rangkuman.
 2. Jawab dulu dari ingatan, baru lihat jawabannya.
 3. Yang benar diulang lebih jarang, yang salah diulang besok.
 
-Di app ini, layar Ulasan menjalankan langkah ketiga dengan kotak Leitner: 1, 2, 4, 7, 14, lalu 30 hari.`
+Di app ini, langkah ketiga diurus layar Review pakai kotak Leitner: 1, 2, 4, 7, 14, terus 30 hari.`
   },
   {
     rel: 'Ekonomi/Elastisitas permintaan.txt',
@@ -62,15 +62,15 @@ Permintaan elastis: harga naik, penerimaan total turun.`
     isi: `MEMBACA P-VALUE
 
 Definisi
-p-value adalah peluang mendapat data seekstrem ini, atau lebih, bila hipotesis nol benar.
+p-value adalah peluang dapat data seekstrem ini, atau lebih, kalau hipotesis nol benar.
 
-Yang sering keliru
+Yang sering salah
 - p-value BUKAN peluang bahwa hipotesis nol benar.
-- p kecil tidak berarti pengaruhnya besar. Lihat juga ukuran efeknya.
-- p besar tidak membuktikan hipotesis nol. Bisa jadi datanya kurang.
+- p kecil belum tentu pengaruhnya besar. Lihat juga ukuran efeknya.
+- p besar nggak membuktikan hipotesis nol. Bisa jadi datanya kurang.
 
 Kebiasaan yang baik
-Laporkan ukuran efek dan selang kepercayaan, bukan hanya "signifikan" atau "tidak signifikan".`
+Laporkan ukuran efek dan selang kepercayaannya, jangan cuma "signifikan" atau "tidak signifikan".`
   }
 ]
 

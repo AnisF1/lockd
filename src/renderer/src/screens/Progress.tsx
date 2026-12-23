@@ -32,10 +32,10 @@ export function Progress({ snap, onNavigate }: { snap: SessionSnapshot; onNaviga
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-title font-semibold tracking-tight">{t('Progres')}</h1>
-            <p className="text-sm text-muted">{t('Semua angka di sini dihitung dari belajar sungguhan, bukan dari lama app dibuka.')}</p>
+            <p className="text-sm text-muted">{t('Semua angka di sini dihitung dari belajar beneran, bukan dari lama app dibuka.')}</p>
           </div>
           <Button variant="primary" onClick={() => setRecap(true)} data-testid="open-recap">
-            <Share2 className="size-4" /> {t('Kilas balik minggu ini')}
+            <Share2 className="size-4" /> {t('Rekap minggu ini')}
           </Button>
         </div>
 
@@ -45,7 +45,7 @@ export function Progress({ snap, onNavigate }: { snap: SessionSnapshot; onNaviga
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6 pt-14 text-white">
               <p className="text-xs opacity-80">{t('Bentengku · tahap {a} dari {b}', { a: f.stage + 1, b: 10 })}</p>
               <p className="text-xl font-semibold">{f.name}</p>
-              <p className="mt-1 text-sm opacity-90">{f.next ? t('{a} jam belajar. {b} jam lagi, benteng ini tumbuh.', { a: num(f.hours.toFixed(1)), b: num(Math.max(0.1, f.next - f.hours).toFixed(1)) }) : t('{a} jam belajar. Benteng ini sudah di tahap tertinggi.', { a: num(f.hours.toFixed(1)) })}</p>
+              <p className="mt-1 text-sm opacity-90">{f.next ? t('{a} jam belajar. {b} jam lagi, bentengmu naik tahap.', { a: num(f.hours.toFixed(1)), b: num(Math.max(0.1, f.next - f.hours).toFixed(1)) }) : t('{a} jam belajar. Bentengmu sudah di tahap paling tinggi.', { a: num(f.hours.toFixed(1)) })}</p>
             </div>
           </section>
           <Card className="@4xl:col-span-2">
@@ -68,8 +68,8 @@ export function Progress({ snap, onNavigate }: { snap: SessionSnapshot; onNaviga
 
         <div className="grid grid-cols-2 gap-4 @3xl:grid-cols-4">
           <Tile icon={<Flame className="size-4 text-orange-400" />} label={t('Streak')} value={t('{n} hari', { n: g.streak.current })} sub={t('Terbaik {n} hari', { n: g.life.streakBest })} extra={g.streak.freezes ? <span className="flex items-center gap-1 text-sky-400 light:text-sky-700"><Snowflake className="size-3.5" /> {t('{n} pelindung', { n: g.streak.freezes })}</span> : null} />
-          <Tile icon={<Clock className="size-4" />} label={t('Total belajar')} value={t('{n} jam', { n: formatHours(d.stats.totalMinutes) })} sub={t('Hari terbanyak {n}', { n: minutesLabel(g.life.bestDay) })} />
-          <Tile icon={<Brain className="size-4" />} label={t('Kartu diulang')} value={g.life.cards.toLocaleString(LOCALE)} sub={t('{n} ronde Kilat', { n: g.life.rounds })} />
+          <Tile icon={<Clock className="size-4" />} label={t('Total belajar')} value={t('{n} jam', { n: formatHours(d.stats.totalMinutes) })} sub={t('Paling lama sehari {n}', { n: minutesLabel(g.life.bestDay) })} />
+          <Tile icon={<Brain className="size-4" />} label={t('Kartu diulang')} value={g.life.cards.toLocaleString(LOCALE)} sub={t('{n} ronde Blitz', { n: g.life.rounds })} />
           <Tile icon={<ShieldCheck className="size-4" />} label={t('Sesi terkunci')} value={g.life.sessions} sub={d.stats.violations ? t('{n} pelanggaran', { n: d.stats.violations }) : t('Tanpa pelanggaran')} />
         </div>
 
@@ -86,7 +86,7 @@ export function Progress({ snap, onNavigate }: { snap: SessionSnapshot; onNaviga
           <SubjectBars d={d} />
         </Card>
 
-        <Card title={t('Lencana')} action={<span className="angka text-sm text-muted">{t('{a} dari {b}', { a: got.length, b: g.badges.length })}</span>}>
+        <Card title={t('Badge')} action={<span className="angka text-sm text-muted">{t('{a} dari {b}', { a: got.length, b: g.badges.length })}</span>}>
           <ul className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @4xl:grid-cols-3">
             {badges.map((b) => {
               const Icon = profileIcon(b.icon)
@@ -106,14 +106,14 @@ export function Progress({ snap, onNavigate }: { snap: SessionSnapshot; onNaviga
           </ul>
         </Card>
 
-        <Card title={<span className="flex items-center gap-2"><Info className="size-4" /> {t('Dari mana XP datang')}</span>}>
+        <Card title={<span className="flex items-center gap-2"><Info className="size-4" /> {t('XP-mu dari mana aja')}</span>}>
           <ul className="grid gap-x-8 gap-y-2 text-sm @2xl:grid-cols-2">
             {[
               [Clock, t('Tiap menit fokus'), XP_PER_MINUTE],
               [ShieldCheck, t('Sesi terkunci selesai'), XP_PER_SESSION],
-              [Zap, t('Satu ronde Kilat'), XP_RULES.round.xp],
-              [Brain, t('Tiap kartu, dobel bila benar'), XP_RULES.card.xp],
-              [BookOpen, t('Mencatat kesalahan atau nilai'), XP_RULES.mistake.xp],
+              [Zap, t('Satu ronde Blitz'), XP_RULES.round.xp],
+              [Brain, t('Tiap kartu, dobel kalau benar'), XP_RULES.card.xp],
+              [BookOpen, t('Catat kesalahan atau nilai'), XP_RULES.mistake.xp],
               [Flame, t('Tiap misi harian'), XP_PER_QUEST]
             ].map(([I, label, v]) => {
               const Icon = I as typeof Clock
@@ -126,7 +126,7 @@ export function Progress({ snap, onNavigate }: { snap: SessionSnapshot; onNaviga
               )
             })}
           </ul>
-          <p className="mt-4 text-xs text-muted">{t('Peti harian berisi {a}–{b} XP. XP kartu, catatan, dan tugas dibatasi per hari, jadi cara tercepat naik level tetap belajar.', { a: CHEST_MIN, b: CHEST_MAX })}</p>
+          <p className="mt-4 text-xs text-muted">{t('Peti harian isinya {a}–{b} XP. XP dari kartu, catatan, dan tugas ada batas hariannya, jadi cara paling cepat naik level ya tetap belajar.', { a: CHEST_MIN, b: CHEST_MAX })}</p>
         </Card>
       </div>
       {recap && <Recap d={d} onClose={() => setRecap(false)} />}

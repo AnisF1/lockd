@@ -22,8 +22,8 @@ export function ConfirmPlanOverlay({ snap, onEdit }: { snap: SessionSnapshot; on
     <div className="fixed inset-0 z-30 flex overflow-y-auto bg-bg/95 p-8 backdrop-blur" role="dialog" aria-modal="true" aria-labelledby="c1-title">
       <div className="animate-in m-auto w-full max-w-3xl">
         <p className="mb-2 text-xs font-semibold tracking-wide text-accent-text uppercase">{t('Konfirmasi 1 dari 2')}</p>
-        <h1 id="c1-title" className="text-title font-semibold">{t('Periksa rencana belajarmu')}</h1>
-        <p className="mt-2 text-sm text-muted">{rapat(t('Setelah dikunci, laptop hanya bisa dipakai untuk belajar {topic} sampai waktu habis.', { topic: TOPIK }))}</p>
+        <h1 id="c1-title" className="text-title font-semibold">{t('Cek dulu rencana belajarmu')}</h1>
+        <p className="mt-2 text-sm text-muted">{rapat(t('Setelah dikunci, laptop cuma bisa dipakai buat belajar {topic} sampai waktunya habis.', { topic: TOPIK }))}</p>
         <div className="mt-8 grid grid-cols-3 gap-4">
           <Stat label={t('Dimulai')} value={timeOnly(start)} />
           <Stat label={t('Berakhir')} value={endLabel(start, end)} />
@@ -48,7 +48,7 @@ export function ConfirmPlanOverlay({ snap, onEdit }: { snap: SessionSnapshot; on
           <ExitIcon className="mt-0.5 size-4 shrink-0 text-accent-text" />
           <p>
             <span className="font-semibold">{t('Mode keluar: {mode}', { mode: EXIT_TEXT[snap.exitMode].label })}</span>
-            <span className="block text-xs leading-5 text-muted">{t('Kalau berhenti sebelum waktu habis: {langkah}. Bisa diganti di Pengaturan sebelum sesi dimulai.', { langkah: kecil(EXIT_TEXT[snap.exitMode].langkah) })}</span>
+            <span className="block text-xs leading-5 text-muted">{t('Kalau berhenti sebelum waktunya habis: {langkah}. Bisa diganti di Pengaturan sebelum sesi mulai.', { langkah: kecil(EXIT_TEXT[snap.exitMode].langkah) })}</span>
           </p>
         </div>
         <div className="mt-8 flex justify-end gap-3">

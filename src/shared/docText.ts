@@ -92,7 +92,7 @@ export function walk(xml: string, v: Visitor): void {
 
 export type Zip = Map<string, () => Promise<Uint8Array>>
 
-const BROKEN = () => new Error(t('Berkas ini rusak atau dikunci kata sandi, jadi tidak bisa dibaca'))
+const BROKEN = () => new Error(t('File ini rusak atau dikunci password, jadi nggak bisa dibaca'))
 
 export function openZip(data: Uint8Array): Zip {
   const dv = new DataView(data.buffer, data.byteOffset, data.byteLength)
@@ -137,7 +137,7 @@ async function inflate(body: Uint8Array, budget: { left: number }): Promise<Uint
       if (budget.left < 0) throw new Error('besar')
     }
   } catch (e) {
-    throw (e as Error).message === 'besar' ? new Error(t('Isi berkas ini terlalu besar')) : BROKEN()
+    throw (e as Error).message === 'besar' ? new Error(t('Isi file ini terlalu besar')) : BROKEN()
   }
   const all = new Uint8Array(n)
   let at = 0
@@ -866,9 +866,9 @@ export const extOf = (name: string): string => /\.[a-z0-9]{1,8}$/i.exec(name)?.[
 export function whyUnreadable(name: string): string | null {
   const ext = extOf(name)
   if (READABLE.includes(ext)) return null
-  if (OLD_OFFICE[ext]) return t('Format lama {ext} belum bisa dibaca. Buka berkasnya di Office, pilih Simpan Sebagai {baru}, lalu ambil lagi.', { ext, baru: OLD_OFFICE[ext] })
-  if (/^\.(jpe?g|png|gif|webp|bmp|heic|tiff?)$/.test(ext)) return t('Gambar tidak berisi teks yang bisa dibaca. Ketik isinya di "Tempel teks".')
-  return t('Jenis berkas {ext} belum didukung', { ext: ext || t('tanpa akhiran') })
+  if (OLD_OFFICE[ext]) return t('Format lama {ext} belum bisa dibaca. Buka filenya di Office, pilih Simpan Sebagai {baru}, lalu ambil lagi.', { ext, baru: OLD_OFFICE[ext] })
+  if (/^\.(jpe?g|png|gif|webp|bmp|heic|tiff?)$/.test(ext)) return t('Nggak ada teks yang bisa dibaca di gambar ini. Ketik isinya di "Tempel teks".')
+  return t('Jenis file {ext} belum didukung', { ext: ext || t('tanpa ekstensi') })
 }
 
 /** Semua jenis kecuali PDF. */

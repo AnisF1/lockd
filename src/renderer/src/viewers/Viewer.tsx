@@ -52,7 +52,7 @@ function PdfLoader(props: { url: string; initialPage: number; onPage: (page: num
   if (error)
     return (
       <div className="flex h-full flex-col items-center justify-center">
-        <ErrorState error={t('Penampil PDF gagal dimuat. Coba lagi; kalau masih gagal, muat ulang jendela (sesi dan catatanmu aman).')} onRetry={() => setAttempt((a) => a + 1)} />
+        <ErrorState error={t('Penampil PDF gagal dimuat. Coba lagi, dan kalau masih gagal, muat ulang jendelanya (sesi dan catatanmu aman).')} onRetry={() => setAttempt((a) => a + 1)} />
         <Button variant="ghost" size="sm" onClick={() => location.reload()}>{t('Muat ulang jendela')}</Button>
       </div>
     )
@@ -202,9 +202,9 @@ function TsConvert({ item, onReady }: { item: OpenResult; onReady: () => void })
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
       <Badge>.ts / .mts</Badge>
-      <p className="text-xl font-semibold">{t('Video ini perlu dikonversi sekali')}</p>
+      <p className="text-xl font-semibold">{t('Video ini perlu dikonversi dulu sekali')}</p>
       <p className="max-w-md text-sm text-muted">
-        {t('Format MPEG-TS tidak bisa diputar langsung. {short} mengubahnya ke MP4 hanya untuk file ini (H.264/AAC cukup di-remux tanpa encode ulang, biasanya beberapa detik) dan menyimpannya di folder cache.', { short: PROFILE.app.short })}
+        {t('Format MPEG-TS nggak bisa langsung diputar, jadi {short} mengubah file ini ke MP4 dulu (H.264/AAC cuma di-remux tanpa encode ulang, biasanya beberapa detik) dan menyimpannya di folder cache.', { short: PROFILE.app.short })}
       </p>
       {st.state === 'idle' && (
         <Button variant="primary" onClick={() => start(false)} data-testid="transcode">{t('Konversi sekarang')}</Button>
@@ -218,7 +218,7 @@ function TsConvert({ item, onReady }: { item: OpenResult; onReady: () => void })
         </div>
       )}
       {st.state === 'needs-confirm' && (
-        <div className="rounded-xl bg-warn-soft p-4 text-sm text-warn">{t('Cache konversi akan menjadi {cacheBytes} (lebih dari 5 GB).', { cacheBytes: bytes(st.cacheBytes ?? 0) })}<div className="mt-3 flex justify-center gap-2">
+        <div className="rounded-xl bg-warn-soft p-4 text-sm text-warn">{t('Cache konversi bakal jadi {cacheBytes} (lebih dari 5 GB).', { cacheBytes: bytes(st.cacheBytes ?? 0) })}<div className="mt-3 flex justify-center gap-2">
             <Button size="sm" onClick={() => start(true)}>{t('Tetap konversi')}</Button>
           </div>
         </div>

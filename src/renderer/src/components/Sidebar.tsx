@@ -34,8 +34,8 @@ export const NAV_GROUPS: Array<{ label: string | null; items: NavItem[] }> = [
     label: t('Belajar'),
     items: [
       { id: 'library', label: t('Materi'), icon: BookOpen, key: 3 },
-      { id: 'kilat', label: t('Kilat'), icon: Zap, key: 4 },
-      { id: 'review', label: t('Ulasan'), icon: BrainCircuit, key: 5 },
+      { id: 'kilat', label: t('Blitz'), icon: Zap, key: 4 },
+      { id: 'review', label: t('Review'), icon: BrainCircuit, key: 5 },
       { id: 'evaluate', label: t('Evaluasi'), icon: ClipboardCheck, key: 6 },
       { id: 'notes', label: t('Catatan'), icon: NotebookPen, key: 7 }
     ]
@@ -156,12 +156,12 @@ export function Sidebar({ route, onNavigate, snap }: { route: Route; onNavigate:
       <div className="mt-auto flex flex-col gap-2 p-2 pt-4 pendek:pt-2">
         {snap.locked && (
           <div className={cx('hidden items-start gap-2 rounded-xl bg-accent-soft px-3 py-2.5 text-xs text-accent-text', full && 'lg:flex')}>
-            <Lock className="mt-0.5 size-3.5 shrink-0" /> {t('Hanya {short} & app di atas yang bisa dipakai sampai sesi selesai.', { short: PROFILE.app.short })}
+            <Lock className="mt-0.5 size-3.5 shrink-0" /> {t('Sampai sesi selesai, yang bisa dipakai cuma {short} & app di atas.', { short: PROFILE.app.short })}
           </div>
         )}
         {!snap.locked && <LevelCard full={full} onClick={() => onNavigate('progress')} />}
         {!IS_WEB && (
-          <button onClick={() => setPrefs({ compactNav: full })} className="hidden h-8 items-center justify-center rounded-xl text-muted hover:bg-surface-2 hover:text-fg lg:flex" aria-label={full ? t('Lipat menu') : t('Lebarkan menu')} title={full ? t('Lipat menu') : t('Lebarkan menu')}>
+          <button onClick={() => setPrefs({ compactNav: full })} className="hidden h-8 items-center justify-center rounded-xl text-muted hover:bg-surface-2 hover:text-fg lg:flex" aria-label={full ? t('Kecilkan menu') : t('Lebarkan menu')} title={full ? t('Kecilkan menu') : t('Lebarkan menu')}>
             {full ? <ChevronsLeft className="size-4" /> : <ChevronsRight className="size-4" />}
           </button>
         )}

@@ -144,7 +144,7 @@ function hardenWindow(w: BrowserWindow): void {
 
 function browserAllowed(): boolean {
   if (browserOn()) return true
-  broadcast('shell:notice', { text: t('Browser internal sedang dimatikan (Pengaturan → Kustomisasi → Fitur).'), tone: 'warn' })
+  broadcast('shell:notice', { text: t('Browser bawaan lagi dimatikan (Pengaturan → Kustomisasi → Fitur).'), tone: 'warn' })
   return false
 }
 
@@ -220,7 +220,7 @@ async function selfHeal(why: string): Promise<void> {
   } catch {}
   const sessionOn = !!(svc?.locked || lock?.isEngaged)
   L(`pemulihan: ${why} → Lockd dimulai ulang (${urls.length} tab disimpan, sesi ${sessionOn ? 'dilanjutkan watchdog' : 'tidak aktif'})`)
-  broadcast('shell:notice', { text: t('Browser tidak bisa membuka tab baru (biasanya setelah laptop bangun dari sleep). {app} dimulai ulang beberapa detik; sesi tetap jalan dan tab dibuka lagi.', { app: APP }), tone: 'warn' })
+  broadcast('shell:notice', { text: t('Browser nggak bisa buka tab baru (biasanya habis laptop bangun dari sleep). {app} dimulai ulang sebentar. Sesimu tetap jalan dan tabnya dibuka lagi.', { app: APP }), tone: 'warn' })
   await new Promise((r) => setTimeout(r, 2500))
   if (!sessionOn) app.relaunch()
   app.exit(0)
@@ -246,7 +246,7 @@ function restoreTabsAfterHeal(): void {
     if (Date.now() - r.at > 3 * 60_000) return
     logger('main')(`pemulihan: ${r.urls.length} tab browser dibuka lagi`)
     if (r.urls.length) setTimeout(() => openBrowserTabs(r.urls), 1500)
-    setTimeout(() => broadcast('shell:notice', { text: t('{app} sudah dimulai ulang untuk memulihkan browser. Sesi dan tabmu tetap ada.', { app: APP }), tone: 'info' }), 2500)
+    setTimeout(() => broadcast('shell:notice', { text: t('{app} barusan dimulai ulang buat memperbaiki browser. Sesi dan tabmu masih ada.', { app: APP }), tone: 'info' }), 2500)
   } catch {
     rmSync(paths.restoreTabs, { force: true })
   }
@@ -320,8 +320,8 @@ async function startFailed(e: unknown): Promise<void> {
   L(`GAGAL DIBUKA: ${(e as Error)?.stack ?? e}`.slice(0, 2000))
   await (lock?.release() ?? makeSnapshot().restore()).catch((x: Error) => L(`sisa kunci tidak bisa dilepas: ${x.message}`))
   dialog.showErrorBox(
-    t('{app} tidak bisa dibuka', { app: PROFILE.app.name }),
-    t('Penyebab: {alasan}\n\nPastikan disk tidak penuh, lalu buka lagi. Datamu tidak dihapus.\nCatatan lengkap: {log}', { alasan: (e as Error)?.message ?? String(e), log: logFile() })
+    t('{app} nggak bisa dibuka', { app: PROFILE.app.name }),
+    t('Penyebab: {alasan}\n\nPastikan disk nggak penuh, lalu buka lagi. Datamu nggak dihapus.\nCatatan lengkapnya: {log}', { alasan: (e as Error)?.message ?? String(e), log: logFile() })
   )
   app.exit(1)
 }
@@ -477,7 +477,7 @@ async function start(): Promise<void> {
     }
     rel ??= external.register(path)
     if (!rel) {
-      broadcast('shell:notice', { text: t('File ini tidak bisa dibuka di {app} (hanya PDF, HTML, dan TXT).', { app: APP }), tone: 'warn' })
+      broadcast('shell:notice', { text: t('File ini nggak bisa dibuka di {app} (cuma PDF, HTML, dan TXT).', { app: APP }), tone: 'warn' })
       return
     }
     if (!win || win.isDestroyed()) return
@@ -542,12 +542,12 @@ async function start(): Promise<void> {
   s.on('phase', (e) => {
     broadcast('session:phase', e)
     if (!game.prefs().breakNotif) return
-    if (e.to === 'break') toast(t('Waktunya istirahat'), t('Komputer bebas dipakai sampai istirahat selesai. Setelah itu {app} mengunci lagi.', { app: APP }))
-    if (e.to === 'studying' && e.from === 'break') toast(t('Kembali belajar'), t('Istirahat selesai, laptop terkunci lagi.'))
+    if (e.to === 'break') toast(t('Waktunya istirahat'), t('Laptop bebas dipakai sampai istirahat selesai. Habis itu {app} ngunci lagi.', { app: APP }))
+    if (e.to === 'studying' && e.from === 'break') toast(t('Balik belajar'), t('Istirahat selesai, laptop dikunci lagi.'))
   })
   s.on('time-up', (snap) => {
     broadcast('session:timeup', snap)
-    toast(t('Waktu belajar habis 🎉'), t('Pilih: keluar sekarang atau lanjut belajar.'))
+    toast(t('Waktu belajar habis 🎉'), t('Mau keluar sekarang atau lanjut belajar?'))
     sh.focusMain()
   })
 
@@ -658,7 +658,7 @@ async function start(): Promise<void> {
   restoreTabsAfterHeal()
   if (opened.broken) {
     db.appendHistory('incident', { kind: 'database', saved: opened.saved })
-    const text = t('Data belajar sempat rusak, mungkin karena laptop mati mendadak. {n} catatan berhasil diselamatkan; berkas lamanya tetap disimpan.', { n: opened.saved })
+    const text = t('Data belajarmu sempat rusak, mungkin karena laptop mati mendadak. {n} catatan berhasil diselamatkan, dan file lamanya tetap disimpan.', { n: opened.saved })
     setTimeout(() => broadcast('shell:notice', { text, tone: 'warn' }), 2500)
   }
   // Bangun dari sleep: uji sekali apakah proses halaman baru masih bisa dibuat; bila tidak, pulihkan

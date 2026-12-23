@@ -80,7 +80,7 @@ export class ExternalFiles {
   /** fortress-media://ext/<id>/<path> → path absolut (hanya di folder file yang didaftarkan). */
   resolveUrl(id: string, relPath: string): string {
     const dir = this.dirs.get(id)
-    if (!dir) throw new Error(t('Folder tidak terdaftar'))
+    if (!dir) throw new Error(t('Folder nggak terdaftar'))
     const abs = resolve(dir, relPath)
     const r = relative(dir, abs)
     if (!r || r.startsWith('..') || isAbsolute(r) || r.split(sep).includes('..')) throw new Error(t('Akses di luar folder ditolak'))

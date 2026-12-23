@@ -6,20 +6,20 @@ import { t } from '../../../shared/i18n'
 // Dimuat hanya saat dipakai (lihat AddMaterial.tsx).
 
 const MAX_BYTES = 120 * 1024 * 1024
-export const EMPTY_TEXT = (): Error => new Error(t('Tidak ada kalimat, tabel, atau istilah yang bisa dijadikan kartu di sini.'))
+export const EMPTY_TEXT = (): Error => new Error(t('Di sini nggak ada kalimat, tabel, atau istilah yang bisa dijadikan kartu.'))
 
 export async function cardsFromFile(file: File, onPage: (page: number, total: number) => boolean): Promise<MadeCard[]> {
   const why = whyUnreadable(file.name)
   if (why) throw new Error(why)
-  if (file.size > MAX_BYTES) throw new Error(t('Berkas ini lebih besar dari {n} MB', { n: MAX_BYTES / 1024 / 1024 }))
+  if (file.size > MAX_BYTES) throw new Error(t('File ini lebih besar dari {n} MB', { n: MAX_BYTES / 1024 / 1024 }))
   const bytes = new Uint8Array(await file.arrayBuffer())
   const pdf = extOf(file.name) === '.pdf'
   const blocks = pdf
     ? await (await import('./pdf')).readPdf(bytes, onPage).catch((e: Error) => {
-        throw /Password|InvalidPDF|MissingPDF/.test(e.name) ? new Error(t('Berkas ini rusak atau dikunci kata sandi, jadi tidak bisa dibaca')) : e
+        throw /Password|InvalidPDF|MissingPDF/.test(e.name) ? new Error(t('File ini rusak atau dikunci password, jadi nggak bisa dibaca')) : e
       })
     : await fileBlocks(file.name, bytes)
-  if (pdf && !blocks.length) throw new Error(t('PDF ini hasil scan (gambar tanpa teks), jadi isinya tidak bisa dibaca. Salin isinya lewat "Tempel teks".'))
+  if (pdf && !blocks.length) throw new Error(t('PDF ini hasil scan (cuma gambar), jadi teksnya nggak bisa dibaca. Salin isinya lewat "Tempel teks".'))
   const cards = makeCards(blocks)
   if (!cards.length) throw EMPTY_TEXT()
   return cards

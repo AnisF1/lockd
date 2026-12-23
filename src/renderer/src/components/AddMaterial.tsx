@@ -89,7 +89,7 @@ export function AddMaterial({ start, sources, onStart, onChanged, compact }: { s
       if (names.length) {
         onChanged()
         studyChanged()
-        toast(names.length > 1 ? t('{n} kartu dari {m} berkas siap', { n: total, m: names.length }) : t('{n} kartu dari {nama} siap', { n: total, nama: names[0] }), 'ok')
+        toast(names.length > 1 ? t('{n} kartu dari {m} file siap', { n: total, m: names.length }) : t('{n} kartu dari {nama} siap', { n: total, nama: names[0] }), 'ok')
         for (const x of failed.slice(0, 3)) toast(x)
         begin(sourceDeck(...names))
       } else setErrors(failed)
@@ -130,7 +130,7 @@ export function AddMaterial({ start, sources, onStart, onChanged, compact }: { s
       {over && !open && (
         <div className="pointer-events-none fixed inset-4 z-40 flex flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-accent bg-bg/90 text-center">
           <FileUp className="size-10 text-accent-text" />
-          <p className="text-lg font-semibold">{t('Lepaskan berkasnya di sini')}</p>
+          <p className="text-lg font-semibold">{t('Lepas filenya di sini')}</p>
         </div>
       )}
       <Modal open={open} onClose={close} labelledBy="materi-title" wide>
@@ -140,7 +140,7 @@ export function AddMaterial({ start, sources, onStart, onChanged, compact }: { s
               <h2 id="materi-title" className="text-title font-semibold">
                 {t('Materi sendiri')}
               </h2>
-              <p className="mt-1 text-sm text-muted">{t('Kartunya dibuat otomatis, lalu langsung mulai.')}</p>
+              <p className="mt-1 text-sm text-muted">{t('Kartunya dibuat otomatis, terus langsung mulai.')}</p>
             </div>
             <Button size="sm" variant="ghost" onClick={close}>
               {t('Tutup')}
@@ -152,7 +152,7 @@ export function AddMaterial({ start, sources, onStart, onChanged, compact }: { s
               value={tab}
               onChange={setTab}
               options={[
-                { value: 'file', label: t('Dari berkas') },
+                { value: 'file', label: t('Dari file') },
                 { value: 'text', label: t('Tempel teks') },
                 { value: 'card', label: t('Tulis kartu') },
                 { value: 'list', label: t('Tersimpan ({n})', { n: sources.length }) }
@@ -187,14 +187,14 @@ function FromFile({ reading, errors, over, onFiles }: { reading: Reading | null;
             <span className="max-w-full truncate text-sm font-semibold">{reading.name}</span>
             <Progress value={(reading.file - 1 + (reading.pages ? reading.page / reading.pages : 0.3)) / reading.files} />
             <span className="tabular text-xs text-muted">
-              {reading.pages ? t('Membaca halaman {a} dari {b}', { a: reading.page, b: reading.pages }) : t('Membaca berkas {a} dari {b}', { a: reading.file, b: reading.files })}
+              {reading.pages ? t('Membaca halaman {a} dari {b}', { a: reading.page, b: reading.pages }) : t('Membaca file {a} dari {b}', { a: reading.file, b: reading.files })}
             </span>
           </span>
         ) : (
           <>
             <FileUp className="size-9 text-accent-text" />
-            <span className="text-base font-semibold">{t('Pilih berkas, atau seret ke sini')}</span>
-            <span className="max-w-md text-sm text-muted">{t('PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, CSV, HTML, Markdown, teks, dan takarir video. Boleh beberapa sekaligus.')}</span>
+            <span className="text-base font-semibold">{t('Pilih file, atau seret ke sini')}</span>
+            <span className="max-w-md text-sm text-muted">{t('PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, CSV, HTML, Markdown, teks, dan subtitle video. Bisa beberapa sekaligus.')}</span>
           </>
         )}
       </button>
@@ -204,7 +204,7 @@ function FromFile({ reading, errors, over, onFiles }: { reading: Reading | null;
         multiple
         accept={READABLE.join(',')}
         className="hidden"
-        aria-label={t('Pilih berkas materi')}
+        aria-label={t('Pilih file materi')}
         onChange={(e) => {
           onFiles([...(e.target.files ?? [])])
           e.target.value = '' // berkas yang sama bisa dipilih lagi
@@ -224,12 +224,12 @@ function FromFile({ reading, errors, over, onFiles }: { reading: Reading | null;
         <ul className="flex list-disc flex-col gap-1 pl-5">
           <li>{t('Tabel dua kolom jadi depan dan belakang kartu')}</li>
           <li>{t('"Istilah: arti" dan "X adalah Y" jadi kartu arti')}</li>
-          <li>{t('Soal pilihan ganda diambil bersama kuncinya')}</li>
+          <li>{t('Soal pilihan ganda diambil sekalian sama kuncinya')}</li>
           <li>{t('Kalimat penting jadi isian ____')}</li>
         </ul>
         <p className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-ok" />
-          {t('Berkas dibaca di laptop ini saja, tanpa internet dan tanpa AI. Kartu yang kurang pas bisa diubah atau dibuang di "Tersimpan".')}
+          {t('Filenya cuma dibaca di laptop ini, tanpa internet dan tanpa AI. Kartu yang kurang pas bisa diubah atau dibuang di "Tersimpan".')}
         </p>
       </div>
     </div>
@@ -260,9 +260,9 @@ function FromText({ start, onSaved, onStart }: { start: string; onSaved: () => v
   return (
     <form className="flex flex-col gap-4" onSubmit={submit}>
       <Field label={t('Nama materi (opsional)')}>
-        <input className={inputCls} value={name} maxLength={100} onChange={(e) => setName(e.target.value)} placeholder={t('mis. Bab 3')} />
+        <input className={inputCls} value={name} maxLength={100} onChange={(e) => setName(e.target.value)} placeholder={t('misalnya Bab 3')} />
       </Field>
-      <Field label={t('Catatan atau daftar')} hint={t('Tempel catatan apa saja. Untuk hasil paling rapi: satu kartu per baris, "depan | belakang".')}>
+      <Field label={t('Catatan atau daftar')} hint={t('Tempel catatan apa aja. Biar hasilnya rapi: satu kartu per baris, "depan | belakang".')}>
         <textarea autoFocus className={areaCls + ' min-h-48'} value={text} onChange={(e) => setText(e.target.value)} placeholder={`${PROFILE.text.placeholders.cardFront} | ${PROFILE.text.placeholders.cardBack}`} data-testid="teks-materi" />
       </Field>
       {err && (
@@ -271,7 +271,7 @@ function FromText({ start, onSaved, onStart }: { start: string; onSaved: () => v
         </p>
       )}
       <Button type="submit" variant="primary" className="self-start" disabled={!text.trim()} data-testid="mulai-teks">
-        <ClipboardPaste className="size-4" /> {t('Buat kartu, lalu {mulai}', { mulai: start })}
+        <ClipboardPaste className="size-4" /> {t('Bikin kartu, lalu {mulai}', { mulai: start })}
       </Button>
     </form>
   )
@@ -313,7 +313,7 @@ function WriteCard({ start, sources, onSaved, onStart }: { start: string; source
       }}
     >
       <div className="grid gap-4 @2xl:grid-cols-2">
-        <Field label={t('Depan (yang harus diingat jawabannya)')}>
+        <Field label={t('Depan (yang mau kamu ingat jawabannya)')}>
           <textarea ref={first} autoFocus className={areaCls} value={front} maxLength={300} onChange={(e) => setFront(e.target.value)} placeholder={PROFILE.text.placeholders.cardFront} data-testid="depan-baru" />
         </Field>
         <Field label={t('Belakang')}>
@@ -360,7 +360,7 @@ function WriteCard({ start, sources, onSaved, onStart }: { start: string; source
 function Saved({ start, sources, onChanged, onStart }: { start: string; sources: OwnSource[]; onChanged: () => void; onStart: (deck: string) => void }) {
   const [openName, setOpenName] = useState<string | null>(null)
   const [sure, setSure] = useState<string | null>(null)
-  if (!sources.length) return <EmptyState icon={<FolderOpen className="size-6" />} title={t('Belum ada materi sendiri')} body={t('Ambil dari berkas atau tempel catatanmu; semuanya terkumpul di sini.')} />
+  if (!sources.length) return <EmptyState icon={<FolderOpen className="size-6" />} title={t('Belum ada materi sendiri')} body={t('Ambil dari file atau tempel catatanmu. Semuanya dikumpulkan di sini.')} />
   return (
     <ul className="flex flex-col gap-2">
       {sources.map((s) => (

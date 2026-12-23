@@ -13,14 +13,14 @@ const tercepat = (m: ExitMode) => t('{n} menit', { n: fastestExit(m) })
 
 /** Baris pembanding: satu hal, tiga jawaban. */
 const BARIS: Array<{ judul: string; isi: (m: ExitMode) => string }> = [
-  { judul: t('Cocok untuk'), isi: (m) => EXIT_TEXT[m].cocok },
-  { judul: t('Cara membuka'), isi: (m) => EXIT_TEXT[m].cara },
+  { judul: t('Cocok buat'), isi: (m) => EXIT_TEXT[m].cocok },
+  { judul: t('Cara bukanya'), isi: (m) => EXIT_TEXT[m].cara },
   { judul: t('Yang harus dilakukan'), isi: (m) => EXIT_TEXT[m].langkah },
-  { judul: t('Paling cepat keluar'), isi: (m) => (EXIT_RULES[m].reasonWords ? t('{waktu}, ditambah waktu menulis', { waktu: tercepat(m) }) : tercepat(m)) },
-  { judul: t('Streak'), isi: (m) => (EXIT_RULES[m].violation ? t('Kembali ke 0') : t('Tetap aman')) },
-  { judul: t('Sesi berikutnya'), isi: (m) => (EXIT_RULES[m].longerNext ? t('Wajib lebih lama, sampai satu sesi penuh selesai') : t('Tidak berubah')) },
+  { judul: t('Paling cepat keluar'), isi: (m) => (EXIT_RULES[m].reasonWords ? t('{waktu}, ditambah waktu nulis', { waktu: tercepat(m) }) : tercepat(m)) },
+  { judul: t('Streak'), isi: (m) => (EXIT_RULES[m].violation ? t('Balik ke 0') : t('Tetap aman')) },
+  { judul: t('Sesi berikutnya'), isi: (m) => (EXIT_RULES[m].longerNext ? t('Wajib lebih lama, sampai satu sesi penuh selesai') : t('Nggak berubah')) },
   { judul: t('Catatan di Riwayat'), isi: (m) => (EXIT_RULES[m].violation ? t('Pelanggaran') : t('Keluar lebih awal')) },
-  { judul: t('Laptop dimatikan saat sesi'), isi: (m) => (EXIT_RULES[m].violation ? t('Dihitung pelanggaran') : t('Dicatat saja')) }
+  { judul: t('Laptop dimatikan pas sesi'), isi: (m) => (EXIT_RULES[m].violation ? t('Dihitung pelanggaran') : t('Cuma dicatat')) }
 ]
 
 /** Pilihan tiga mode keluar beserta penjelasan dan bedanya. */
@@ -31,7 +31,7 @@ export function ExitModeCard({ data, disabled, onPick, reload }: { data: Setting
   const cancel = () => p && void call('settings:cancel', p.id).then(reload)
   return (
     <Card title={t('Mode keluar saat belajar')}>
-      <p className="text-sm text-muted">{t('Seberapa sulit berhenti sebelum waktu sesi habis. Pilih sebelum mulai: mode tidak bisa diganti selama sesi berjalan.')}</p>
+      <p className="text-sm text-muted">{t('Seberapa susah berhenti sebelum waktunya habis. Pilih sebelum mulai, soalnya nggak bisa diganti pas sesi jalan.')}</p>
       <div role="radiogroup" aria-label={t('Mode keluar saat belajar')} className="mt-4 grid gap-3 @xl:grid-cols-3">
         {EXIT_MODES.map((m) => {
           const Icon = EXIT_ICON[m]
@@ -48,7 +48,7 @@ export function ExitModeCard({ data, disabled, onPick, reload }: { data: Setting
             >
               <span className="flex w-full items-center justify-between gap-2">
                 <Icon className={cx('size-5', on ? 'text-accent-text' : 'text-muted')} />
-                {on ? <Badge tone="accent">{t('Dipakai')}</Badge> : m === menunggu ? <Badge tone="warn">{t('Menunggu')}</Badge> : null}
+                {on ? <Badge tone="accent">{t('Dipakai')}</Badge> : m === menunggu ? <Badge tone="warn">{t('Nunggu')}</Badge> : null}
               </span>
               <span className="text-sm font-semibold">{EXIT_TEXT[m].label}</span>
               <span className={cx('text-xs', on ? 'text-accent-text' : 'text-muted')}>{EXIT_TEXT[m].langkah}</span>
@@ -77,15 +77,15 @@ export function ExitModeCard({ data, disabled, onPick, reload }: { data: Setting
       <div className="mt-5 space-y-2 text-xs leading-5 text-muted">
         <p>
           <strong className="font-semibold text-fg">{t('Sama di semua mode:')}</strong>{' '}
-          {t('situs dan app yang diblokir, istirahat bebas, menit belajar yang sudah tersimpan, dan keluar tanpa syarat begitu waktu sesi habis. Pintasan darurat dan PEMULIHAN_SISTEM.bat juga selalu berfungsi.')}
+          {t('situs dan app yang diblokir, istirahat bebas, menit belajar yang sudah tersimpan, dan bebas keluar begitu waktu sesi habis. Shortcut darurat dan PEMULIHAN_SISTEM.bat juga selalu bisa dipakai.')}
         </p>
         <p>
           <strong className="font-semibold text-fg">{t('Mengganti mode:')}</strong>{' '}
           {data.exitFree
             ? IS_WEB
-              ? t('di demo ini langsung berlaku. Di app Windows, pindah ke mode yang lebih longgar menunggu {lama}.', { lama: LOOSEN_COOLDOWN_LABEL })
-              : t('bebas sampai sesi terkunci pertamamu. Setelah itu, pindah ke mode yang lebih longgar menunggu {lama}.', { lama: LOOSEN_COOLDOWN_LABEL })
-            : t('ke yang lebih ketat langsung berlaku. Ke yang lebih longgar menunggu {lama}, supaya aturannya tidak dilepas saat kamu sedang tergoda.', { lama: LOOSEN_COOLDOWN_LABEL })}
+              ? t('di demo ini langsung berlaku. Di app Windows, pindah ke mode yang lebih longgar harus nunggu {lama}.', { lama: LOOSEN_COOLDOWN_LABEL })
+              : t('bebas sampai sesi terkunci pertamamu. Setelah itu, pindah ke mode yang lebih longgar harus nunggu {lama}.', { lama: LOOSEN_COOLDOWN_LABEL })
+            : t('ke yang lebih ketat langsung berlaku. Ke yang lebih longgar harus nunggu {lama}, biar aturannya nggak dilepas pas kamu lagi tergoda.', { lama: LOOSEN_COOLDOWN_LABEL })}
         </p>
       </div>
     </Card>

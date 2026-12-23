@@ -68,7 +68,7 @@ describe('profil CPNS (nilai dijumlah)', () => {
   })
   it('subjek baru diterima, subjek asing ditolak', () => {
     const st = new store.StudyStore(tempDb().raw)
-    expect(() => st.addScore({ skill: 'Reading', band: 7, day: '2026-01-01', source: '', note: '' })).toThrow(/Bidang tidak valid/)
+    expect(() => st.addScore({ skill: 'Reading', band: 7, day: '2026-01-01', source: '', note: '' })).toThrow(/Bidang nggak valid/)
     st.addScore({ skill: 'TKP', band: 200, day: '2026-01-01', source: '', note: '' })
     expect(st.listScores()).toHaveLength(1)
     expect(plan.buildPlan({ preset: 'pomodoro', studyMin: 50, breakMin: 10, cycles: 2, skills: ['TWK', 'TIU'] }).blocks.filter((b) => b.kind === 'study').map((b) => b.skill)).toEqual(['TWK', 'TIU'])

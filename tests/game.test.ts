@@ -172,7 +172,7 @@ describe('GameStore', () => {
   })
 })
 
-describe('Kilat', () => {
+describe('Blitz', () => {
   const kartu = (i: number, x: Partial<ReviewCard> = {}): ReviewCard => ({ id: `k${i}`, deck: 'dek' as ReviewCard['deck'], topic: `t${i % 3}`, front: `depan ${i}`, hint: '', back: `belakang ${i}`, ex: '', source: '', box: 0, due: null, reviews: 0, lapses: 0, ...x })
   const banyak = Array.from({ length: 40 }, (_, i) => kartu(i, i % 4 === 0 ? { box: 3 + (i % 3), due: hari(i % 8), back: `kata ${i}` } : {}))
   it('kunci jawaban selalu benar di ratusan ronde acak', () => {

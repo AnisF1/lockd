@@ -8,17 +8,17 @@
  "text": {
   "greeting": "Siap fokus belajar UTBK?",
   "targetTitle": "Target UTBK",
-  "commitment": "Saya berkomitmen belajar UTBK selama {jam} jam",
+  "commitment": "Aku janji belajar UTBK selama {jam} jam",
   "scoreTab": "Skor tryout",
   "placeholders": {
    "errorSource": "Tryout 3 no. 14",
    "errorMine": "C",
    "errorRight": "E",
-   "errorWhy": "Tidak menghitung kasus negatif",
+   "errorWhy": "Kasus negatifnya nggak dihitung",
    "errorRule": "Cek semua kasus sebelum memilih",
    "scoreSource": "Tryout nasional 3",
    "scoreEmpty": "Catat hasil tryout per subtes di samping.",
-   "scoreRawHint": "Perkiraan proporsional 0-1000. Skor UTBK asli memakai pembobotan soal (IRT), jadi bisa berbeda.",
+   "scoreRawHint": "Cuma perkiraan 0-1000. Skor UTBK asli pakai pembobotan soal (IRT), jadi bisa beda.",
    "goal": "Contoh: 40 soal PK + catat semua yang salah",
    "cardFront": "Jumlah n suku pertama deret aritmetika",
    "cardBack": "n/2 (2a + (n - 1)b)",
@@ -198,8 +198,8 @@
   },
   {
    "id": "custom",
-   "label": "Susun sendiri",
-   "description": "Atur sendiri panjang blok dan istirahat",
+   "label": "Atur sendiri",
+   "description": "Panjang blok dan istirahatnya terserah kamu",
    "studyMin": 45,
    "breakMin": 10,
    "cycles": 3,
@@ -323,7 +323,7 @@
   {
    "id": "rumus",
    "label": "Rumus",
-   "hint": "Tulis rumusnya sebelum membalik",
+   "hint": "Tulis rumusnya dulu, baru balik",
    "tone": "accent",
    "cards": [
     {

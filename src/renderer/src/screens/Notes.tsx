@@ -51,7 +51,7 @@ export function Notes({ onOpen }: { onOpen: (rel: string) => void }) {
           ) : !notes ? (
             <LoadingState />
           ) : notes.length === 0 ? (
-            <EmptyState icon={<PenLine className="size-6" />} title={t('Belum ada catatan')} body={on('writing') ? t('Buat {label} baru, atau tulis catatan cepat saat membuka materi.', { label: uncap(W.label) }) : t('Buat catatan baru, atau tulis catatan cepat saat membuka materi.')} />
+            <EmptyState icon={<PenLine className="size-6" />} title={t('Belum ada catatan')} body={on('writing') ? t('Bikin {label} baru, atau tulis catatan cepat pas buka materi.', { label: uncap(W.label) }) : t('Bikin catatan baru, atau tulis catatan cepat pas buka materi.')} />
           ) : (
             <>
               <ul className="flex flex-col gap-1">
@@ -77,7 +77,7 @@ export function Notes({ onOpen }: { onOpen: (rel: string) => void }) {
         {sel ? (
           <Editor key={sel} path={sel} onSaved={load} onOpen={onOpen} onBack={() => setSel(null)} />
         ) : (
-          <EmptyState icon={<PenLine className="size-6" />} title={t('Pilih catatan')} body={on('writing') ? t('Atau mulai {label} dengan word counter dan timer.', { label: uncap(W.label) }) : t('Atau buat catatan baru.')} action={<Button onClick={newWriting}>{on('writing') ? t('Mulai {label}', { label: uncap(W.label) }) : t('Catatan baru')}</Button>} />
+          <EmptyState icon={<PenLine className="size-6" />} title={t('Pilih catatan')} body={on('writing') ? t('Atau mulai {label} pakai penghitung kata dan timer.', { label: uncap(W.label) }) : t('Atau bikin catatan baru.')} action={<Button onClick={newWriting}>{on('writing') ? t('Mulai {label}', { label: uncap(W.label) }) : t('Catatan baru')}</Button>} />
         )}
       </section>
     </div>

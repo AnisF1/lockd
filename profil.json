@@ -15,7 +15,7 @@
     "mode": "dark"
   },
   "terms": {
-    "subject": "subjek",
+    "subject": "pelajaran",
     "score": "nilai",
     "overall": "rata-rata",
     "exam": "ujian"
@@ -23,7 +23,7 @@
   "text": {
     "greeting": "Siap fokus belajar?",
     "targetTitle": "Target belajar",
-    "commitment": "Saya berkomitmen belajar dengan fokus selama {jam} jam"
+    "commitment": "Aku janji belajar fokus selama {jam} jam"
   },
   "subjects": [
     {
@@ -110,8 +110,8 @@
     },
     {
       "id": "custom",
-      "label": "Susun sendiri",
-      "description": "Atur sendiri panjang blok dan istirahat",
+      "label": "Atur sendiri",
+      "description": "Panjang blok dan istirahatnya terserah kamu",
       "studyMin": 45,
       "breakMin": 10,
       "cycles": 3,
@@ -152,14 +152,14 @@
         "id": "ujian",
         "label": "Ujian",
         "icon": "book",
-        "note": "90 menit: 80 mengerjakan, 10 memeriksa ulang.",
+        "note": "90 menit: 80 mengerjakan, 10 cek ulang.",
         "phases": [
           {
             "label": "Mengerjakan",
             "minutes": 80
           },
           {
-            "label": "Memeriksa ulang",
+            "label": "Cek ulang",
             "minutes": 10
           }
         ]
@@ -348,7 +348,7 @@
       {
         "name": "YouTube",
         "url": "https://www.youtube.com/",
-        "desc": "Hanya channel di daftar izin"
+        "desc": "Cuma channel yang diizinkan"
       },
       {
         "name": "Khan Academy",
@@ -451,7 +451,7 @@
     {
       "id": "google",
       "name": "Google / Gmail",
-      "desc": "Sekali login di sini, Gemini, Meet, Translate, Docs & Drive ikut masuk.",
+      "desc": "Login sekali di sini, Gemini, Meet, Translate, Docs & Drive ikut login.",
       "url": "https://accounts.google.com/ServiceLogin?service=mail&continue=https%3A%2F%2Fmail.google.com%2Fmail%2F",
       "color": "#ea4335",
       "probe": [
@@ -616,7 +616,7 @@
       {
         "id": "dbeaver",
         "name": "DBeaver",
-        "desc": "Basis data",
+        "desc": "Database",
         "category": "tools",
         "exes": [
           "dbeaver.exe"
@@ -670,7 +670,7 @@
       {
         "id": "obsidian",
         "name": "Obsidian",
-        "desc": "Catatan bertaut",
+        "desc": "Catatan yang saling terhubung",
         "category": "tools",
         "exes": [
           "obsidian.exe"
@@ -812,7 +812,7 @@
       {
         "id": "figma",
         "name": "Figma",
-        "desc": "Desain antarmuka",
+        "desc": "Desain UI",
         "category": "tools",
         "exes": [
           "figma.exe"
@@ -831,7 +831,7 @@
       {
         "id": "photoshop",
         "name": "Photoshop",
-        "desc": "Olah gambar",
+        "desc": "Edit gambar",
         "category": "tools",
         "exes": [
           "photoshop.exe"
@@ -883,7 +883,7 @@
       {
         "id": "audacity",
         "name": "Audacity",
-        "desc": "Rekam & sunting suara",
+        "desc": "Rekam & edit suara",
         "category": "tools",
         "exes": [
           "audacity.exe"

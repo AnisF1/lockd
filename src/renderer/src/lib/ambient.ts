@@ -9,8 +9,8 @@ export const AMBIENTS = [
   { id: 'ombak', label: t('Ombak'), icon: 'ombak' },
   { id: 'angin', label: t('Angin'), icon: 'angin' },
   { id: 'api', label: t('Api unggun'), icon: 'api' },
-  { id: 'coklat', label: t('Derau cokelat'), icon: 'derau' },
-  { id: 'putih', label: t('Derau putih'), icon: 'derau' }
+  { id: 'coklat', label: t('Brown noise'), icon: 'derau' },
+  { id: 'putih', label: t('White noise'), icon: 'derau' }
 ] as const
 export type AmbientId = (typeof AMBIENTS)[number]['id']
 

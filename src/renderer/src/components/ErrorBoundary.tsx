@@ -22,7 +22,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; area: string
     if (!this.state.error) return <div key={this.state.key} className="contents">{this.props.children}</div>
     return (
       <div role="alert" className={this.props.full ? 'flex h-screen flex-col items-center justify-center gap-3 p-8 text-center' : 'flex h-full flex-col items-center justify-center gap-3 p-8 text-center'}>
-        <p className="text-lg font-semibold">{t('Bagian ini mengalami masalah')}</p>
+        <p className="text-lg font-semibold">{t('Bagian ini lagi bermasalah')}</p>
         <p className="max-w-lg text-sm text-muted">{t('Data dan sesi belajarmu aman. Coba muat ulang bagian ini.')}</p>
         <p className="max-w-lg truncate font-mono text-xs text-muted">{this.state.error.message}</p>
         <div className="mt-2 flex gap-2">

@@ -5,7 +5,7 @@ import { ACCENTS } from '../src/shared/accents'
 import { fill, initI18n, num, t } from '../src/shared/i18n'
 import daruratEn from '../src/shared/i18n/darurat-en.json'
 import { EN } from '../src/shared/i18n/en'
-import { ISI } from '../src/shared/i18n/isi'
+import { ISI, LAMA } from '../src/shared/i18n/isi'
 import { kunciKartu, pembalik, penerjemah, terjemahkan } from '../src/shared/i18n/terjemah'
 import { PACKS } from '../src/shared/packs'
 import { BASE_PROFILE } from '../src/shared/profileCore'
@@ -13,7 +13,7 @@ import { BASE_PROFILE } from '../src/shared/profileCore'
 const { kunci, dinamis, mentah } = kumpulkan()
 const penanda = (s: string): string => [...new Set(s.match(/\{\w+\}/g) ?? [])].sort().join()
 /** Kata yang hanya ada di bahasa Indonesia; dipakai mencari teks yang lupa diterjemahkan. */
-const KATA_ID = /(^|[^\p{L}])(yang|tidak|belum|sudah|dengan|untuk|dari|dan|atau|kamu|saya|semua|menit|jam|hari|kartu|sesi|belajar|istirahat|buka|tutup|simpan|hapus|tambah|ubah|materi|catatan|soal|ujian|waktu|berlaku|lagi|pilih|jawaban|benar|salah)(?=[^\p{L}]|$)/iu
+const KATA_ID = /(^|[^\p{L}])(yang|tidak|nggak|belum|sudah|dengan|pakai|untuk|buat|biar|cuma|aja|terus|dari|dan|atau|kamu|saya|semua|menit|jam|hari|kartu|sesi|belajar|istirahat|buka|tutup|simpan|hapus|tambah|ubah|materi|catatan|soal|ujian|waktu|berlaku|lagi|pilih|jawaban|benar|salah)(?=[^\p{L}]|$)/iu
 /** Nama merek, istilah yang sama di kedua bahasa, dan alamat. */
 const SAMA = new Set(JSON.parse(readFileSync(new URL('./fixtures/sama-dua-bahasa.json', import.meta.url), 'utf8')) as string[])
 const teks = (v: unknown): string[] => {
@@ -87,6 +87,16 @@ describe('kamus isi', () => {
       const id = terjemahkan(p.patch, penerjemah(ISI, 'id'))
       expect(terjemahkan(terjemahkan(id, penerjemah(ISI, 'en')), penerjemah(ISI, 'id'))).toEqual(id)
     }
+  })
+  it('teks bawaan versi lama yang tersimpan di kustomisasi ikut diperbarui, tanpa menyentuh sisi depan kartu', () => {
+    expect(Object.values(LAMA).filter((s) => !(s in ISI))).toEqual([])
+    expect(Object.keys(LAMA).filter((s) => s in ISI)).toEqual([])
+    const konten = JSON.parse(readFileSync(new URL('../konten.json', import.meta.url), 'utf8')) as { decks: Array<{ cards: Array<{ front: string }> }> }
+    const depan = [konten, ...PACKS.map((p) => p.patch as Partial<typeof konten> | undefined)].flatMap((p) => p?.decks ?? []).flatMap((d) => d.cards.map((c) => c.front))
+    expect(depan.length).toBeGreaterThan(200)
+    expect(depan.filter((s) => s in LAMA)).toEqual([])
+    expect(penerjemah(ISI, 'id', LAMA)('Saya berkomitmen belajar catur selama {jam} jam')).toBe('Aku janji belajar catur selama {jam} jam')
+    expect(penerjemah(ISI, 'en', LAMA)('Susun sendiri')).toBe(ISI['Atur sendiri'])
   })
   it('progres kartu tetap sama di kedua bahasa', () => {
     const konten = kunciKartu(JSON.parse(readFileSync(new URL('../konten.json', import.meta.url), 'utf8'))) as { decks: Array<{ cards: Array<{ key: string; front: string }> }> }

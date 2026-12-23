@@ -219,7 +219,7 @@ const PH: Placeholders = {
   errorSource: 'Latihan bab 3',
   errorMine: 'Jawaban yang kamu tulis',
   errorRight: 'Jawaban yang benar',
-  errorWhy: 'Salah baca soal, terburu-buru…',
+  errorWhy: 'Salah baca soal, buru-buru…',
   errorRule: 'Cek satuan sebelum menghitung',
   scoreSource: 'Tryout 2 / kuis bab 3',
   scoreEmpty: 'Catat hasil latihan, kuis, atau tryout di samping.',
@@ -238,7 +238,7 @@ export const BASE_PROFILE: Profile = {
   schema: 1,
   app: { name: 'Lockd', short: 'Lockd', topic: 'materimu', slug: 'lockd', dataFolder: 'LockdStudy', projectFolder: '_lockd', appId: 'local.lockdstudy.app', description: 'Aplikasi belajar terkunci' },
   theme: { accent: 'indigo', mode: 'dark' },
-  terms: { subject: 'subjek', score: 'nilai', overall: 'rata-rata', exam: 'ujian' },
+  terms: { subject: 'pelajaran', score: 'nilai', overall: 'rata-rata', exam: 'ujian' },
   text: {
     greeting: '',
     targetTitle: '',
@@ -253,8 +253,8 @@ export const BASE_PROFILE: Profile = {
   presets: [
     { id: 'pomodoro', label: 'Pomodoro 50/10', description: 'Blok 50 menit, istirahat 10 menit', studyMin: 50, breakMin: 10, cycles: 2, icon: 'timer' },
     { id: 'deep', label: 'Deep 90/15', description: 'Fokus panjang 90 menit, istirahat 15 menit', studyMin: 90, breakMin: 15, cycles: 2, icon: 'brain' },
-    { id: 'exam', label: 'Hari ujian', description: 'Simulasi urutan ujian sesungguhnya', studyMin: 0, breakMin: 10, cycles: 4, icon: 'calendar' },
-    { id: 'custom', label: 'Susun sendiri', description: 'Atur sendiri panjang blok dan istirahat', studyMin: 45, breakMin: 10, cycles: 3, icon: 'sliders' }
+    { id: 'exam', label: 'Hari ujian', description: 'Simulasi urutan ujian aslinya', studyMin: 0, breakMin: 10, cycles: 4, icon: 'calendar' },
+    { id: 'custom', label: 'Atur sendiri', description: 'Panjang blok dan istirahatnya terserah kamu', studyMin: 45, breakMin: 10, cycles: 3, icon: 'sliders' }
   ],
   examDay: { blocks: [] },
   timers: { exams: [], defaultExam: '', pomodoro: { focus: 25, rest: 5 } },
@@ -324,7 +324,7 @@ export function normalizeProfile(...layers: unknown[]): Profile {
   const t = p.app.topic
   p.text.greeting ||= `Siap fokus belajar ${t}?`
   p.text.targetTitle ||= `Target ${t}`
-  p.text.commitment ||= `Saya berkomitmen belajar ${t} selama {jam} jam`
+  p.text.commitment ||= `Aku janji belajar ${t} selama {jam} jam`
   if (!p.text.commitment.includes('{jam}')) p.text.commitment = `${p.text.commitment.trim()} selama {jam} jam`
   p.text.placeholders = merge(PH, p.text.placeholders) as Placeholders
   p.web.youtubeHome ||= t
@@ -399,7 +399,7 @@ export function normalizeProfile(...layers: unknown[]): Profile {
     .map((d) => ({
       id: str(d.id || d.label, 40).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, ''),
       label: str(d.label || d.id, 60),
-      hint: str(d.hint, 160) || 'Ingat jawabannya dulu, lalu balik kartu',
+      hint: str(d.hint, 160) || 'Ingat dulu jawabannya, baru balik kartunya',
       tone: (['accent', 'ok', 'warn', 'danger', 'neutral'].includes(String(d.tone)) ? d.tone : 'accent') as DeckDef['tone'],
       prefix: str(d.prefix, 40) || undefined,
       cards: arr(d.cards)
@@ -504,19 +504,19 @@ export function checkProfile(p: Profile, opts: { full?: boolean } = {}): { error
   const a = p.app
   if (!a.name.trim()) errors.push(tr('app.name kosong'))
   if (!a.short.trim()) errors.push(tr('app.short kosong'))
-  if (/[<>:"/\\|?*%&^!`$]/.test(a.name)) errors.push(tr('app.name tidak boleh memuat < > : " / \\ | ? * % & ^ ! ` $'))
+  if (/[<>:"/\\|?*%&^!`$]/.test(a.name)) errors.push(tr('app.name nggak boleh pakai < > : " / \\ | ? * % & ^ ! ` $'))
   if (a.name.length > 40) errors.push(tr('app.name maksimal 40 karakter'))
   const jam = p.text.commitment.replace('{jam}', '1')
   if (jam.length > 160) errors.push(tr('text.commitment terlalu panjang (maks. 160 karakter)'))
-  if (/[^\x20-\x7e]/.test(jam)) warnings.push(tr('text.commitment memuat huruf yang sulit diketik dengan keyboard biasa'))
-  if (/\s{2,}/.test(jam)) errors.push(tr('text.commitment tidak boleh memuat spasi ganda'))
-  if (p.subjects.length > 16) warnings.push(tr('lebih dari 16 subjek: Dashboard jadi panjang'))
+  if (/[^\x20-\x7e]/.test(jam)) warnings.push(tr('text.commitment berisi huruf yang susah diketik di keyboard biasa'))
+  if (/\s{2,}/.test(jam)) errors.push(tr('text.commitment nggak boleh ada spasi ganda'))
+  if (p.subjects.length > 16) warnings.push(tr('lebih dari 16 pelajaran: Dashboard jadi kepanjangan'))
   for (const s of p.subjects) {
-    if (s.raw?.table?.some(([, v]) => v > subjectMax(p, s.id) || v < p.score.min)) errors.push(tr('tabel konversi {label} memuat nilai di luar skala', { label: s.label }))
+    if (s.raw?.table?.some(([, v]) => v > subjectMax(p, s.id) || v < p.score.min)) errors.push(tr('tabel konversi {label} berisi nilai di luar skala', { label: s.label }))
     if (!isHex(s.color)) warnings.push(tr('warna {label} sebaiknya #rrggbb', { label: s.label }))
   }
   const short = p.subjects.map((s) => s.short)
-  if (new Set(short).size !== short.length) warnings.push(tr('ada kode pendek subjek yang kembar'))
+  if (new Set(short).size !== short.length) warnings.push(tr('ada kode pendek pelajaran yang kembar'))
   if ((p.score.max - p.score.min) / p.score.step > 2000) errors.push(tr('score.step terlalu kecil untuk rentang nilainya'))
   for (const s of p.strategies.items) {
     try {
@@ -525,45 +525,45 @@ export function checkProfile(p: Profile, opts: { full?: boolean } = {}): { error
       errors.push(tr('pola strategi "{title}" bukan regex yang valid', { title: s.title }))
     }
   }
-  for (const x of [...p.presets, ...p.timers.exams]) if (x.icon && !(ICON_NAMES as readonly string[]).includes(x.icon)) warnings.push(tr('ikon "{icon}" ({label}) tidak dikenal; pilihan: {list}', { icon: x.icon, label: x.label, list: ICON_NAMES.join(', ') }))
+  for (const x of [...p.presets, ...p.timers.exams]) if (x.icon && !(ICON_NAMES as readonly string[]).includes(x.icon)) warnings.push(tr('ikon "{icon}" ({label}) nggak dikenal; pilihan: {list}', { icon: x.icon, label: x.label, list: ICON_NAMES.join(', ') }))
   const allow = p.web.allowDomains
   for (const l of [...p.web.quickLinks, ...(p.features.accounts ? p.accounts : [])]) {
     let h = ''
     try {
       h = new URL(l.url).hostname.toLowerCase()
     } catch {
-      errors.push(tr('alamat tidak valid: {url}', { url: l.url }))
+      errors.push(tr('alamat nggak valid: {url}', { url: l.url }))
       continue
     }
-    if (!allow.some((d) => h === d || h.endsWith('.' + d))) warnings.push(tr('{name}: {host} belum ada di domain yang diizinkan, jadi akan diblokir saat dibuka', { name: l.name, host: h }))
+    if (!allow.some((d) => h === d || h.endsWith('.' + d))) warnings.push(tr('{name}: {host} belum masuk domain yang diizinkan, jadi bakal diblokir pas dibuka', { name: l.name, host: h }))
   }
   if (opts.full) {
-    if (/[^\x20-\x7e]/.test(a.name)) errors.push(tr('app.name hanya boleh huruf Latin biasa, karena jadi nama berkas .exe (nama lain bisa diatur di layar Kustomisasi)'))
-    if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(a.slug)) errors.push(tr('app.slug hanya huruf kecil, angka, dan tanda hubung'))
-    if (!/^[A-Za-z0-9]{3,40}$/.test(a.dataFolder)) errors.push(tr('app.dataFolder hanya huruf & angka (nama folder di %APPDATA%)'))
+    if (/[^\x20-\x7e]/.test(a.name)) errors.push(tr('app.name cuma boleh huruf Latin biasa, soalnya jadi nama file .exe (nama lain bisa diatur di layar Kustomisasi)'))
+    if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(a.slug)) errors.push(tr('app.slug cuma huruf kecil, angka, dan tanda hubung'))
+    if (!/^[A-Za-z0-9]{3,40}$/.test(a.dataFolder)) errors.push(tr('app.dataFolder cuma huruf & angka (nama folder di %APPDATA%)'))
     if (!/^_[a-z0-9_]{2,40}$/.test(a.projectFolder)) errors.push(tr('app.projectFolder harus diawali "_" lalu huruf kecil/angka/_'))
-    if (!/^[A-Za-z0-9.-]{3,100}$/.test(a.appId)) errors.push(tr('app.appId tidak valid'))
+    if (!/^[A-Za-z0-9.-]{3,100}$/.test(a.appId)) errors.push(tr('app.appId nggak valid'))
     const re = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/
-    for (const d of [...allow, ...p.web.embedSites, ...p.web.unblock, ...p.web.block, ...p.web.googleExtra]) if (!re.test(d)) errors.push(tr('domain tidak valid: {domain}', { domain: d }))
+    for (const d of [...allow, ...p.web.embedSites, ...p.web.unblock, ...p.web.block, ...p.web.googleExtra]) if (!re.test(d)) errors.push(tr('domain nggak valid: {domain}', { domain: d }))
     const e = p.emergency
     // Jalan keluar darurat harus sulit, tapi harus selalu BISA diselesaikan.
     if (e.word.length < 4) errors.push(tr('emergency.word minimal 4 huruf'))
     if (e.paragraphs.length < 5) warnings.push(tr('emergency.paragraphs sebaiknya ≥ 5'))
     if (e.prompts.length < 5) warnings.push(tr('emergency.prompts sebaiknya ≥ 5'))
     e.paragraphs.forEach((x, i) => {
-      if (/[^\x20-\x7e]/.test(x)) errors.push(tr('emergency.paragraphs[{i}] memuat huruf non-ASCII; tidak bisa diketik ulang persis', { i }))
-      if (/ {2,}/.test(x)) errors.push(tr('emergency.paragraphs[{i}] memuat spasi ganda', { i }))
+      if (/[^\x20-\x7e]/.test(x)) errors.push(tr('emergency.paragraphs[{i}] berisi huruf non-ASCII, jadi nggak bisa diketik ulang persis', { i }))
+      if (/ {2,}/.test(x)) errors.push(tr('emergency.paragraphs[{i}] ada spasi gandanya', { i }))
       if (x.length > 2600) warnings.push(tr('emergency.paragraphs[{i}] sangat panjang ({n} karakter)', { i, n: x.length }))
     })
-    if (p.lock.cooldownHours === 0) warnings.push(tr('lock.cooldownHours 0: aturan bisa dilonggarkan seketika'))
-    if (e.waitMinutes < 5) warnings.push(tr('emergency.waitMinutes < 5: jalan darurat terlalu mudah'))
+    if (p.lock.cooldownHours === 0) warnings.push(tr('lock.cooldownHours 0: aturan bisa langsung dilonggarkan'))
+    if (e.waitMinutes < 5) warnings.push(tr('emergency.waitMinutes < 5: jalan daruratnya terlalu gampang'))
     try {
       if (p.library.excludeFiles) new RegExp(p.library.excludeFiles, 'i')
     } catch {
       errors.push(tr('library.excludeFiles bukan regex yang valid'))
     }
     for (const x of p.apps.extra) {
-      if (!/^[a-z0-9-]{2,30}$/.test(String(x.id ?? ''))) errors.push(tr('apps.extra: id "{id}" tidak valid', { id: String(x.id) }))
+      if (!/^[a-z0-9-]{2,30}$/.test(String(x.id ?? ''))) errors.push(tr('apps.extra: id "{id}" nggak valid', { id: String(x.id) }))
       if (!Array.isArray(x.exes) || !x.exes.length || x.exes.some((n) => !/^[a-z0-9 ._+-]+\.exe$/.test(String(n)))) errors.push(tr('apps.extra {id}: exes harus daftar nama .exe huruf kecil', { id: String(x.id) }))
       if (!isObj(x.launch) || !['exe', 'aumid'].includes(String(x.launch.kind))) errors.push(tr('apps.extra {id}: launch.kind harus "exe" atau "aumid"', { id: String(x.id) }))
     }

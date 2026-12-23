@@ -45,7 +45,7 @@ export function SettingsScreen({ locked, onCustomize }: { locked: boolean; onCus
     try {
       const r = await call<SettingsUpdateResult>('settings:update', key, value)
       if (r.applied) setMsg({ text: r.kind === 'tighten' ? t('Aturan diperketat dan langsung berlaku.') : t('Tersimpan.'), tone: 'ok' })
-      else setMsg({ text: t('Perubahan ini melonggarkan aturan, jadi baru berlaku setelah cooldown {loosenCooldownLabel} ({effectiveAt}).', { loosenCooldownLabel: LOOSEN_COOLDOWN_LABEL, effectiveAt: dateTime(r.effectiveAt!) }), tone: 'warn' })
+      else setMsg({ text: t('Perubahan ini melonggarkan aturan, jadi baru berlaku {loosenCooldownLabel} lagi ({effectiveAt}).', { loosenCooldownLabel: LOOSEN_COOLDOWN_LABEL, effectiveAt: dateTime(r.effectiveAt!) }), tone: 'warn' })
       load()
     } catch (e) {
       setMsg({ text: (e as Error).message, tone: 'danger' })
@@ -62,11 +62,11 @@ export function SettingsScreen({ locked, onCustomize }: { locked: boolean; onCus
       <div className="mx-auto flex max-w-3xl flex-col gap-6 p-4 sm:p-8">
         <div>
           <h1 className="text-title font-semibold">{t('Pengaturan')}</h1>
-          <p className="mt-1 text-sm text-muted">{t('Perubahan yang mengetatkan aturan berlaku langsung. Yang melonggarkan menunggu {loosenCooldownLabel} (diverifikasi dengan waktu server, bukan jam laptop).', { loosenCooldownLabel: LOOSEN_COOLDOWN_LABEL })}</p>
+          <p className="mt-1 text-sm text-muted">{t('Kalau mengetatkan aturan, langsung berlaku. Kalau melonggarkan, nunggu {loosenCooldownLabel} dulu (dihitung dari jam server, bukan jam laptop).', { loosenCooldownLabel: LOOSEN_COOLDOWN_LABEL })}</p>
         </div>
         {disabled && (
           <div className="flex items-center gap-3 rounded-2xl bg-accent-soft px-6 py-4 text-sm text-accent-text">
-            <Lock className="size-4" />{' '}{t('Pengaturan terkunci selama sesi berjalan.')}</div>
+            <Lock className="size-4" />{' '}{t('Pengaturan dikunci selama sesi jalan.')}</div>
         )}
         {msg && (
           <div className="sticky top-3 z-10 rounded-xl bg-bg shadow-lg">
@@ -84,9 +84,9 @@ export function SettingsScreen({ locked, onCustomize }: { locked: boolean; onCus
           <MinDuration value={s.baseMinMinutes} disabled={disabled} onSave={(v) => update('baseMinMinutes', v)} />
         </Card>
 
-        <Card title={t('Menunggu cooldown')}>
+        <Card title={t('Lagi nunggu')}>
           {data.pending.length === 0 ? (
-            <p className="text-sm text-muted">{t('Tidak ada perubahan yang menunggu.')}</p>
+            <p className="text-sm text-muted">{t('Nggak ada perubahan yang nunggu.')}</p>
           ) : (
             <ul className="flex flex-col gap-2">
               {data.pending.map((p) => (
@@ -103,7 +103,7 @@ export function SettingsScreen({ locked, onCustomize }: { locked: boolean; onCus
 
         <Card title={PROFILE.text.targetTitle}>
           <div className="grid gap-4 @xl:grid-cols-2">
-            <Field label={t('Tanggal {exam}', { exam: PROFILE.terms.exam })} hint={t('Dipakai untuk hitung mundur dan untuk memadatkan jadwal Ulasan menjelang {exam}.', { exam: PROFILE.terms.exam })}>
+            <Field label={t('Tanggal {exam}', { exam: PROFILE.terms.exam })} hint={t('Dipakai buat hitung mundur dan merapatkan jadwal Review menjelang {exam}.', { exam: PROFILE.terms.exam })}>
               <input
                 type="date"
                 className={inputCls}
@@ -123,7 +123,7 @@ export function SettingsScreen({ locked, onCustomize }: { locked: boolean; onCus
         {on('accounts') && PROFILE.accounts.length > 0 && <AccountsCard />}
 
         <ListEditor
-          title={t('Domain yang diizinkan (browser internal)')}
+          title={t('Domain yang diizinkan (browser bawaan)')}
           items={s.allowDomains}
           disabled={disabled}
           placeholder={t('contoh: {domain}', { domain: PROFILE.text.placeholders.domain })}
@@ -162,12 +162,12 @@ export function SettingsScreen({ locked, onCustomize }: { locked: boolean; onCus
         <Card title={t('Keluar darurat')} action={<LifeBuoy className="size-4 text-muted" />}>
           <div className="space-y-3 text-sm">
             <p className="leading-7">
-              {t('Saat sesi terkunci dan ada keadaan mendesak, tekan')} <Kbd>Ctrl</Kbd> <Kbd>Alt</Kbd> <Kbd>Shift</Kbd> <Kbd>F12</Kbd> {t('lalu ketik {kata} dalam 5 detik.', { kata: EMERGENCY_WORDS[0] })} {t('Berlaku di semua mode; langkah sesudahnya mengikuti mode keluar.')}
+              {t('Kalau lagi terkunci dan ada yang mendesak, tekan')} <Kbd>Ctrl</Kbd> <Kbd>Alt</Kbd> <Kbd>Shift</Kbd> <Kbd>F12</Kbd> {t('lalu ketik {kata} dalam 5 detik.', { kata: EMERGENCY_WORDS[0] })} {t('Berlaku di semua mode. Langkah berikutnya ngikutin mode keluar.')}
             </p>
             {!IS_WEB && (
               <div className="flex flex-wrap items-center gap-3 rounded-xl bg-surface-2 px-4 py-3">
                 <p className="min-w-0 flex-1 basis-64 text-xs text-muted">
-                  {t('Kalau app ini sendiri bermasalah, jalankan berkas ini untuk mengembalikan pengaturan Windows:')} <span className="selectable font-medium break-all text-fg">{info?.recovery}</span>
+                  {t('Kalau app ini sendiri yang bermasalah, jalankan file ini buat mengembalikan pengaturan Windows:')} <span className="selectable font-medium break-all text-fg">{info?.recovery}</span>
                 </p>
                 <Button size="sm" onClick={() => void call('app:recovery')} disabled={disabled} data-testid="open-recovery">
                   {t('Buka folder')}
@@ -186,7 +186,7 @@ export function SettingsScreen({ locked, onCustomize }: { locked: boolean; onCus
             {IS_WEB ? (
               <>
                 <dt className="text-muted">{t('Data')}</dt>
-                <dd>{t('Tersimpan di browser ini saja')}</dd>
+                <dd>{t('Cuma tersimpan di browser ini')}</dd>
               </>
             ) : (
               <>
@@ -197,7 +197,7 @@ export function SettingsScreen({ locked, onCustomize }: { locked: boolean; onCus
                 <dt className="text-muted">{t('Log')}</dt>
                 <dd className="selectable break-all">{info?.logFile}</dd>
                 <dt className="text-muted">{t('Keyboard hook')}</dt>
-                <dd>{info?.helperOk ? <Badge tone="ok">{t('helper siap')}</Badge> : <Badge tone="danger">{t('helper tidak berjalan')}</Badge>}</dd>
+                <dd>{info?.helperOk ? <Badge tone="ok">{t('helper siap')}</Badge> : <Badge tone="danger">{t('helper nggak jalan')}</Badge>}</dd>
               </>
             )}
           </dl>
@@ -243,14 +243,14 @@ function AppearanceCard({ locked }: { locked: boolean }) {
         <div className={row}>
           <span>
             {t('Animasi & efek')}
-            <span className="block text-xs text-muted">{prefs.effects === 'auto' ? (isHemat(prefs) ? t('Otomatis: laptop ini memakai mode ringan.') : t('Otomatis: laptop ini kuat menampilkan semuanya.')) : prefs.effects === 'hemat' ? t('Tanpa animasi. Paling ringan untuk laptop lama.') : t('Semua animasi menyala.')}</span>
+            <span className="block text-xs text-muted">{prefs.effects === 'auto' ? (isHemat(prefs) ? t('Otomatis: laptop ini pakai mode ringan.') : t('Otomatis: laptop ini kuat jalanin semuanya.')) : prefs.effects === 'hemat' ? t('Tanpa animasi. Paling ringan buat laptop lama.') : t('Semua animasi nyala.')}</span>
           </span>
           <Segmented<Prefs['effects']> label={t('Animasi & efek')} value={prefs.effects} onChange={(effects) => setPrefs({ effects })} options={[{ value: 'auto', label: t('Otomatis') }, { value: 'penuh', label: t('Penuh') }, { value: 'hemat', label: t('Ringan') }]} />
         </div>
         <div className={row}>
           <span>
             {t('Efek suara')}
-            <span className="block text-xs text-muted">{t('Bunyi jawaban dan hadiah. Lonceng waktu habis tetap berbunyi.')}</span>
+            <span className="block text-xs text-muted">{t('Bunyi jawaban dan hadiah. Lonceng waktu habis tetap bunyi.')}</span>
           </span>
           <Segmented<'on' | 'off'> label={t('Efek suara')} value={prefs.sound ? 'on' : 'off'} onChange={(v) => setPrefs({ sound: v === 'on' })} options={[{ value: 'on', label: t('Nyala') }, { value: 'off', label: t('Mati') }]} />
         </div>
@@ -259,14 +259,14 @@ function AppearanceCard({ locked }: { locked: boolean }) {
             <div className={row}>
               <span>
                 {t('Penanda istirahat')}
-                <span className="block text-xs text-muted">{t('Kalau disembunyikan, klik pegangan kecil di tepi atas layar.')}</span>
+                <span className="block text-xs text-muted">{t('Kalau disembunyikan, klik garis kecil di tepi atas layar.')}</span>
               </span>
               <Segmented<BreakPillView> label={t('Penanda istirahat')} value={prefs.breakPill} onChange={(breakPill) => setPrefs({ breakPill })} options={[{ value: 'penuh', label: t('Penuh') }, { value: 'ringkas', label: t('Ringkas') }, { value: 'sembunyi', label: t('Sembunyi') }]} />
             </div>
             <div className={row}>
               <span>
                 {t('Notifikasi istirahat')}
-                <span className="block text-xs text-muted">{t('Saat istirahat mulai dan selesai. Peringatan akhir tetap muncul sekali.')}</span>
+                <span className="block text-xs text-muted">{t('Pas istirahat mulai dan selesai. Peringatan terakhir tetap muncul sekali.')}</span>
               </span>
               <Segmented<'on' | 'off'> label={t('Notifikasi istirahat')} value={prefs.breakNotif ? 'on' : 'off'} onChange={(v) => setPrefs({ breakNotif: v === 'on' })} options={[{ value: 'on', label: t('Nyala') }, { value: 'off', label: t('Mati') }]} />
             </div>
@@ -315,7 +315,7 @@ function MinDuration({ value, disabled, onSave }: { value: number; disabled: boo
     <div className="flex flex-wrap items-center gap-4">
       <Stepper label={t('durasi minimum')} value={v} onChange={setV} min={1} max={720} step={5} suffix={t('menit')} disabled={disabled} />
       <Button variant="primary" size="sm" disabled={disabled || v === value} onClick={() => onSave(v)}>{t('Simpan')}</Button>
-      <span className="text-xs text-muted">{t('Penalti aktif bisa membuat minimum sesi lebih tinggi dari angka ini.')}</span>
+      <span className="text-xs text-muted">{t('Kalau lagi kena penalti, minimum sesinya bisa lebih tinggi dari angka ini.')}</span>
     </div>
   )
 }
@@ -399,7 +399,7 @@ function AppsCard({ disabledIds, queued, disabled, onChange }: { disabledIds: st
   const target = disabledIds.filter((x) => queued[x] === undefined)
   return (
     <Card title={t('App yang boleh dipakai selama sesi')}>
-      <p className="mb-4 text-xs text-muted">{t('Mematikan app berlaku langsung. Menyalakan kembali menunggu {loosenCooldownLabel} per app (diklik berkali-kali tidak mengulang hitungan). Klik app yang sedang menunggu untuk membatalkan.', { loosenCooldownLabel: LOOSEN_COOLDOWN_LABEL })}</p>
+      <p className="mb-4 text-xs text-muted">{t('Mematikan app langsung berlaku. Menyalakan lagi harus nunggu {loosenCooldownLabel} per app (klik berkali-kali nggak mengulang hitungannya). Klik app yang lagi nunggu buat membatalkan.', { loosenCooldownLabel: LOOSEN_COOLDOWN_LABEL })}</p>
       <ul className="grid grid-cols-1 gap-2 @3xl:grid-cols-2">
         {apps.map((a) => {
           const waitUntil = queued[a.id]
@@ -413,18 +413,18 @@ function AppsCard({ disabledIds, queued, disabled, onChange }: { disabledIds: st
                 <p className="text-sm font-medium">{a.name}</p>
                 {isQueued ? (
                   <p className="flex items-center gap-1 truncate text-xs text-warn" role="status">
-                    <Clock className="size-3 shrink-0" />{' '}{t('Menyala {waitUntil}', { waitUntil: dateTime(waitUntil) })}</p>
+                    <Clock className="size-3 shrink-0" />{' '}{t('Nyala {waitUntil}', { waitUntil: dateTime(waitUntil) })}</p>
                 ) : (
-                  <p className="truncate text-xs text-muted">{a.installed ? a.desc : t('Tidak terpasang di laptop ini')}</p>
+                  <p className="truncate text-xs text-muted">{a.installed ? a.desc : t('Nggak terpasang di laptop ini')}</p>
                 )}
               </div>
-              <label className="relative inline-flex cursor-pointer items-center" title={isQueued ? t('Menunggu cooldown {loosenCooldownLabel}. Klik untuk membatalkan.', { loosenCooldownLabel: LOOSEN_COOLDOWN_LABEL }) : undefined}>
+              <label className="relative inline-flex cursor-pointer items-center" title={isQueued ? t('Nunggu {loosenCooldownLabel} dulu. Klik buat membatalkan.', { loosenCooldownLabel: LOOSEN_COOLDOWN_LABEL }) : undefined}>
                 <input
                   type="checkbox"
                   className="peer sr-only"
                   checked={wanted}
                   disabled={disabled}
-                  aria-label={isQueued ? t('{name}: menunggu, klik untuk batalkan', { name: a.name }) : t('Izinkan {name}', { name: a.name })}
+                  aria-label={isQueued ? t('{name}: lagi nunggu, klik buat membatalkan', { name: a.name }) : t('Izinkan {name}', { name: a.name })}
                   onChange={() => onChange(wanted ? [...target, a.id] : target.filter((x) => x !== a.id))}
                 />
                 <span className={`h-6 w-11 rounded-full bg-line transition-colors peer-disabled:opacity-50 ${isQueued ? 'peer-checked:bg-warn/70' : 'peer-checked:bg-accent-strong'}`} />

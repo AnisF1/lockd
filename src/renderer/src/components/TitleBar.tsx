@@ -1,10 +1,11 @@
 import { FlaskConical, Lock, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
-import { t } from '../../../shared/i18n'
+import { LANG, t } from '../../../shared/i18n'
 import { PROFILE } from '../../../shared/profile'
 import type { SessionSnapshot } from '../../../shared/types'
 import { IS_DEV_BUILD, IS_WEB } from '../lib/api'
 import { Logo } from './Logo'
+import { cx } from './ui'
 
 /** Bilah judul kustom. Tombol minimize/maximize/close bawaan Windows (termasuk menu Snap
  *  Layout saat kursor di atas tombol maximize) digambar sistem di sisi kanan. */
@@ -38,7 +39,7 @@ function DemoBar() {
     <div className="ml-auto flex shrink-0 items-center gap-1">
       {ask ? (
         <>
-          <span className="hidden text-xs text-muted md:inline">{t('Isi demo di browser ini dihapus. Lanjut?')}</span>
+          <span className="hidden text-xs text-muted md:inline">{t('Isi demo di browser ini bakal dihapus. Lanjut?')}</span>
           <button className={link} onClick={() => demo.ganti(true)} data-testid="demo-contoh">{t('Pakai data contoh')}</button>
           <button className={link} onClick={() => demo.ganti(false)} data-testid="demo-kosong">{t('Mulai dari kosong')}</button>
           <button className={link} onClick={() => setAsk(false)}>{t('Batal')}</button>
@@ -50,10 +51,13 @@ function DemoBar() {
             <RotateCcw className="size-3.5" /> {t('Mulai ulang')}
           </button>
           {demo.repo && (
-            <a className={link} href={demo.repo} target="_blank" rel="noreferrer">
-              {t('Kode sumber')}
+            <a className={cx(link, 'max-md:hidden')} href={demo.repo} target="_blank" rel="noreferrer">
+              {t('Source code')}
             </a>
           )}
+          <a className={link} href={LANG === 'en' ? '../?lang=en' : '../id/?lang=id'} data-testid="demo-tentang">
+            {t('Tentang {app}', { app: 'Lockd' })}
+          </a>
         </>
       )}
     </div>

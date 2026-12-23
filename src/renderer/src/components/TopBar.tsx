@@ -81,7 +81,7 @@ export function TopBar({ snap, route, onPlan, onNavigate, onSearch, onExit }: { 
       ) : snap.state === 'ended' ? (
         <>
           <Badge tone="ok">{t('Waktu habis')}</Badge>
-          <span className="text-sm text-muted">{t('Pilih keluar atau lanjut belajar.')}</span>
+          <span className="text-sm text-muted">{t('Mau keluar atau lanjut belajar?')}</span>
           <div className="ml-auto">
             <DevExit />
           </div>
@@ -117,7 +117,7 @@ export function TopBar({ snap, route, onPlan, onNavigate, onSearch, onExit }: { 
 function SessionExit({ snap, onExit }: { snap: SessionSnapshot; onExit: () => void }) {
   if (!exitRules(snap.exitMode).button) return null
   return (
-    <Button size="sm" onClick={onExit} title={t('Berhenti sebelum waktu habis (mode {mode})', { mode: EXIT_TEXT[snap.exitMode].label })} data-testid="exit-session">
+    <Button size="sm" onClick={onExit} title={t('Berhenti sebelum waktunya habis (mode {mode})', { mode: EXIT_TEXT[snap.exitMode].label })} data-testid="exit-session">
       <LogOut className="size-3.5" /> {t('Keluar')}
     </Button>
   )
@@ -244,7 +244,7 @@ function PostponeMenu({ snap }: { snap: SessionSnapshot }) {
       {open && (
         <div className="animate-in absolute top-10 right-0 z-30 rounded-2xl border border-line bg-surface p-4 whitespace-normal shadow-2xl">
           <PostponeBreak snap={snap} compact onDone={() => setOpen(false)} />
-          <p className="mt-2 max-w-72 text-xs text-muted">{t('Istirahat berikutnya dimundurkan; blok belajar sekarang bertambah panjang.')}</p>
+          <p className="mt-2 max-w-72 text-xs text-muted">{t('Istirahat berikutnya mundur, jadi blok belajar yang sekarang lebih panjang.')}</p>
         </div>
       )}
     </div>

@@ -1,6 +1,6 @@
-# Memeriksa setiap perubahan, lalu menerbitkan demo web ke GitHub Pages dari cabang main.
+# Memeriksa setiap perubahan, lalu menerbitkan halaman web dan demonya ke GitHub Pages dari cabang main.
 # Sekali saja di awal: Settings > Pages > Source: GitHub Actions.
-name: Uji dan demo web
+name: Uji dan web
 on:
   push:
     branches: [main]
@@ -29,6 +29,11 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build:web
+      - name: Uji halaman web (dua bahasa)
+        run: |
+          node scripts/demo/cek-halaman.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node scripts/demo/cek-halaman.mjs --bahasa=en
       - name: Uji demo web (Indonesia)
         run: node scripts/demo/cek-web.mjs
       - name: Uji demo web (Inggris)

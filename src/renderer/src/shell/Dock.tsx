@@ -216,7 +216,7 @@ function AppsPanel({ apps, onLaunch }: { apps: CatalogAppInfo[]; onLaunch: (id: 
     [t('AI & chat'), ready.filter((a) => a.category === 'chat')]
   ]
   return (
-    <Panel title={t('App yang bisa dipakai')} sub={t('Hanya app ini yang boleh terbuka selama sesi')} width={680}>
+    <Panel title={t('App yang bisa dipakai')} sub={t('Cuma app ini yang boleh terbuka selama sesi')} width={680}>
       <div className="grid grid-cols-6 gap-1">
         {FORTRESS_SHORTCUTS.filter((a) => a.id !== 'browser' || browserOn).map((a) => (
           <Tile key={a.id} id={a.id} name={a.name} onClick={() => onLaunch(a.id)} />
@@ -240,7 +240,7 @@ function AppsPanel({ apps, onLaunch }: { apps: CatalogAppInfo[]; onLaunch: (id: 
 
 function Tile({ id, name, icon, running, onClick }: { id: string; name: string; icon?: string | null; running?: boolean; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="tile flex flex-col items-center justify-start gap-1.5 rounded-xl px-1 py-2.5 hover:bg-white/10" title={running ? t('{name} (sedang terbuka)', { name }) : name}>
+    <button onClick={onClick} className="tile flex flex-col items-center justify-start gap-1.5 rounded-xl px-1 py-2.5 hover:bg-white/10" title={running ? t('{name} (lagi terbuka)', { name }) : name}>
       <AppIcon id={id} src={icon} size={34} />
       {/* Nama panjang ("Pengaturan Windows") turun ke baris kedua, tidak dipotong "…". */}
       <span className="line-clamp-2 min-h-[2lh] w-full text-center text-xs leading-tight break-words text-zinc-200">{name}</span>
@@ -252,7 +252,7 @@ function Tile({ id, name, icon, running, onClick }: { id: string; name: string; 
 function LayoutPanel({ target, onDone, onError }: { target: ShellWindowItem | null; onDone: () => void; onError: (m: string) => void }) {
   const go = (p: Promise<unknown>) => p.then(onDone).catch((e: Error) => onError(e.message))
   return (
-    <Panel title={t('Tata letak jendela')} sub={target ? t('Untuk: {title}', { title: target.title }) : t('Klik dulu jendela yang mau ditata, lalu buka menu ini')} width={540}>
+    <Panel title={t('Tata letak jendela')} sub={target ? t('Untuk: {title}', { title: target.title }) : t('Klik dulu jendela yang mau diatur, baru buka menu ini')} width={540}>
       <div className="grid grid-cols-3 gap-3">
         {SNAP_LAYOUTS.map((l) => (
           <div key={l.id} className="flex flex-col gap-1.5">
@@ -280,7 +280,7 @@ function LayoutPanel({ target, onDone, onError }: { target: ShellWindowItem | nu
         <PanelBtn disabled={!target || target.kind === 'main'} onClick={() => target && go(call('shell:winop', 'close', target.hwnd))}>
           <X className="size-3.5" />{' '}{t('Tutup')}</PanelBtn>
       </div>
-      <p className="mt-3 text-[11px] text-zinc-400">{t('Pintasan: Win + ← / → setengah layar, Win + ↑ penuh, Win + ↓ kecilkan. Alt + Tab berpindah jendela.')}</p>
+      <p className="mt-3 text-[11px] text-zinc-400">{t('Shortcut: Win + ← / → setengah layar, Win + ↑ penuh, Win + ↓ kecilkan. Alt + Tab pindah jendela.')}</p>
     </Panel>
   )
 }
@@ -327,7 +327,7 @@ function SessionPanel({ onClose, onError }: { onClose: () => void; onError: (m: 
                 <Plus className="size-3" />{' '}{t('{m} menit', { m })}</PanelBtn>
             ))}
           </div>
-          <p className="mt-2 text-[11px] text-zinc-400">{t('Durasi lain bisa diketik di jendela {short} (tombol Tunda di bilah atas).', { short: PROFILE.app.short })}</p>
+          <p className="mt-2 text-[11px] text-zinc-400">{t('Kalau mau lama yang lain, ketik di jendela {short} (tombol Tunda di bar atas).', { short: PROFILE.app.short })}</p>
         </div>
       )}
       <div className="mt-4 flex gap-2">

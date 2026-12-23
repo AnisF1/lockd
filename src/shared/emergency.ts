@@ -47,11 +47,11 @@ export function validateEssay(essay: string, previousEssays: string[], editorMs:
   if (words < minWords) errors.push(t('Minimal {minWords} kata (sekarang {words})', { minWords, words }))
   if (editorMs < minMs) errors.push(minMs >= 60_000 ? t('Minimal {n} menit di editor', { n: Math.round(minMs / 60_000) }) : t('Minimal {n} detik di editor', { n: Math.round(minMs / 1000) }))
   const paragraphs = splitParagraphs(essay)
-  if (paragraphs.length < minParagraphs) errors.push(t('Esai harus terdiri dari minimal {minParagraphs} paragraf (pisahkan dengan baris kosong)', { minParagraphs }))
+  if (paragraphs.length < minParagraphs) errors.push(t('Esainya minimal {minParagraphs} paragraf (pisahkan pakai baris kosong)', { minParagraphs }))
   const repeated = new Set(paragraphs).size !== paragraphs.length
   const reused = duplicateParagraphs(essay, previousEssays).length > 0
   if (repeated) errors.push(t('Ada paragraf yang diulang di esai ini'))
-  if (reused) errors.push(t('Ada paragraf yang identik dengan esai darurat sebelumnya'))
+  if (reused) errors.push(t('Ada paragraf yang sama persis dengan esai darurat sebelumnya'))
   return { ok: errors.length === 0, words, errors, copied: repeated || reused }
 }
 

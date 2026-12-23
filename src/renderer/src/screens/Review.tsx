@@ -112,8 +112,8 @@ export function Review() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 p-4 sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-title font-semibold">{t('Ulasan')}</h1>
-            <p className="text-sm text-muted">{t('Kartu yang kamu ingat muncul makin jarang; yang lupa muncul lagi besok.')}{on('errorLog') && t(' Aturan dari Error Log otomatis ikut diulang.')}</p>
+            <h1 className="text-title font-semibold">{t('Review')}</h1>
+            <p className="text-sm text-muted">{t('Kartu yang kamu ingat makin jarang muncul. Yang lupa muncul lagi besok.')}{on('errorLog') && t(' Aturan dari Error Log otomatis ikut diulang.')}</p>
           </div>
           <div className="flex max-w-full min-w-0 flex-wrap items-center gap-3">
             <Segmented<DeckFilter>
@@ -127,12 +127,12 @@ export function Review() {
                         }}
               options={[{ value: 'all', label: t('Semua') }, ...(Object.keys(DECK_LABEL) as Deck[]).map((d) => ({ value: d, label: DECK_LABEL[d].replace(t(' dari kesalahan'), '') }))]}
             />
-            <AddMaterial start={t('Mulai ulas')} sources={sources} onStart={choose} onChanged={changed} />
+            <AddMaterial start={t('Mulai review')} sources={sources} onStart={choose} onChanged={changed} />
           </div>
         </div>
         {own.length > 0 && (
           <div className="-mt-2 flex">
-            <button onClick={() => choose('all')} className="flex max-w-full items-center gap-2 rounded-full bg-accent-soft px-4 py-1.5 text-sm font-medium text-accent-text" title={t('Kembali ke semua kartu')} data-testid="materi-aktif">
+            <button onClick={() => choose('all')} className="flex max-w-full items-center gap-2 rounded-full bg-accent-soft px-4 py-1.5 text-sm font-medium text-accent-text" title={t('Balik ke semua kartu')} data-testid="materi-aktif">
               <span className="truncate">{own.length > 1 ? t('{n} materi terpilih', { n: own.length }) : own[0]}</span>
               <X className="size-4 shrink-0" aria-hidden />
             </button>
@@ -154,7 +154,7 @@ export function Review() {
                 <button
                   onClick={() => setFlipped((f) => !f)}
                   className={cx('flex min-h-64 w-full flex-col items-center justify-center gap-3 rounded-2xl border p-8 text-center transition-colors', flipped ? 'border-accent bg-accent-soft' : 'border-line bg-surface-2 hover:border-accent/60')}
-                  aria-label={flipped ? t('Sisi belakang kartu') : t('Sisi depan kartu, klik untuk membalik')}
+                  aria-label={flipped ? t('Sisi belakang kartu') : t('Sisi depan kartu, klik buat balik')}
                   data-testid="flashcard"
                 >
                   <span className="flex flex-wrap items-center justify-center gap-2">
@@ -187,15 +187,15 @@ export function Review() {
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-4 text-center text-xs text-muted">{t('Ucapkan jawabannya dulu, lalu balik kartu:')}{' '}<Kbd>{t('Spasi')}</Kbd>{' · '}{t('nilai dengan')}{' '}<Kbd>1</Kbd> <Kbd>2</Kbd> <Kbd>3</Kbd>
+                  <p className="mt-4 text-center text-xs text-muted">{t('Sebut dulu jawabannya, baru balik kartunya:')}{' '}<Kbd>{t('Spasi')}</Kbd>{' · '}{t('nilai pakai')}{' '}<Kbd>1</Kbd> <Kbd>2</Kbd> <Kbd>3</Kbd>
                   </p>
                 )}
               </div>
             ) : (
               <EmptyState
                 icon={<BrainCircuit className="size-6" />}
-                title={done ? t('Selesai! {done} kartu diulang hari ini', { done }) : t('Tidak ada kartu untuk hari ini')}
-                body={more > 0 ? t('Masih ada {n} kartu baru dari materi ini.', { n: more }) : on('errorLog') ? t('Kartu berikutnya jatuh tempo besok. Tambah kartu sendiri atau catat kesalahan di Evaluasi agar aturannya ikut diulang.') : t('Kartu berikutnya jatuh tempo besok. Tambah kartu sendiri di samping.')}
+                title={done ? t('Selesai! {done} kartu diulang hari ini', { done }) : t('Hari ini nggak ada kartu')}
+                body={more > 0 ? t('Masih ada {n} kartu baru dari materi ini.', { n: more }) : on('errorLog') ? t('Kartu berikutnya muncul besok. Kamu bisa tambah kartu sendiri, atau catat kesalahan di Evaluasi biar aturannya ikut diulang.') : t('Kartu berikutnya muncul besok. Kamu bisa tambah kartu sendiri di samping.')}
                 action={
                   <Button size="sm" variant={more > 0 ? 'primary' : 'secondary'} onClick={load}>
                     <RotateCcw className="size-4" />{' '}{more > 0 ? t('Lanjut {n} kartu', { n: Math.min(SOURCE_ROUND, more) }) : t('Muat ulang')}</Button>
@@ -217,8 +217,8 @@ export function Review() {
               <p className="mt-3 flex items-start gap-2 text-xs text-muted">
                 <CalendarClock className="mt-0.5 size-3.5 shrink-0" />
                 {testDate && sum?.daysLeft != null && sum.daysLeft > 1
-                  ? t('{exam} {daysLeft} hari lagi: kartu yang jadwalnya lewat dari H-1 dimajukan ke H-1, jadi semua sempat diulang lagi sebelum {exam2}.', { exam: cap(PROFILE.terms.exam), daysLeft: sum.daysLeft, exam2: PROFILE.terms.exam })
-                  : t('Atur tanggal {exam} di Dashboard agar jadwal ulasan dipadatkan menjelang {exam2}.', { exam: PROFILE.terms.exam, exam2: PROFILE.terms.exam })}
+                  ? t('{exam} {daysLeft} hari lagi. Kartu yang jadwalnya kelewat dari H-1 dimajukan ke H-1, jadi semuanya sempat diulang sebelum {exam2}.', { exam: cap(PROFILE.terms.exam), daysLeft: sum.daysLeft, exam2: PROFILE.terms.exam })
+                  : t('Atur tanggal {exam} di Dashboard biar jadwal review-nya dirapatkan menjelang {exam2}.', { exam: PROFILE.terms.exam, exam2: PROFILE.terms.exam })}
               </p>
             </Card>
             <AddCard onAdded={changed} />
@@ -289,7 +289,7 @@ function AddCard({ onAdded }: { onAdded: () => void }) {
           }
         }}
       >
-        <Field label={t('Depan (yang harus diingat jawabannya)')}>
+        <Field label={t('Depan (yang mau kamu ingat jawabannya)')}>
           <input className={inputCls} value={front} onChange={(e) => setFront(e.target.value)} placeholder={PROFILE.text.placeholders.cardFront} />
         </Field>
         <Field label={t('Belakang')}>

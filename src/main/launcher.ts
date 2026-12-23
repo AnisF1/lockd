@@ -160,10 +160,10 @@ export class AppLauncher {
   async launch(id: string, arg?: string): Promise<void> {
     await this.ready
     const a = APP_CATALOG.find((x) => x.id === id)
-    if (!a) throw new Error(t('App tidak dikenal'))
+    if (!a) throw new Error(t('App nggak dikenal'))
     if (!this.isEnabled(id)) throw new Error(t('{name} dimatikan di Pengaturan', { name: a.name }))
     const p = this.paths.get(id)
-    if (!p) throw new Error(t('{name} tidak terpasang di laptop ini', { name: a.name }))
+    if (!p) throw new Error(t('{name} belum terpasang di laptop ini', { name: a.name }))
     // Klik ganda / klik beruntun pada ubin yang sama tidak membuka app dua kali.
     const key = `${id}|${arg ?? ''}`
     const now = Date.now()
@@ -175,7 +175,7 @@ export class AppLauncher {
     } catch (e) {
       this.lastLaunch.delete(key)
       this.log(`gagal membuka ${a.name}: ${(e as Error).message}`)
-      throw new Error(t('{name} tidak bisa dibuka. Coba lagi, atau pasang ulang app-nya.', { name: a.name }))
+      throw new Error(t('{name} nggak bisa dibuka. Coba lagi, atau instal ulang appnya.', { name: a.name }))
     }
     this.log(`membuka ${a.name}${arg ? ` (${arg})` : ''}`)
   }

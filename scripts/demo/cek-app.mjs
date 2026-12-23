@@ -72,7 +72,7 @@ await step('Layar selamat datang: empat langkah, nama tersimpan, tidak muncul la
 })
 await step('judul jendela memakai nama app', async () => ({ pass: (await page.title()) === PROFILE.app.name, info: await page.title() }))
 await step('menu sesuai fitur yang dinyalakan', async () => {
-  const want = ['Dashboard', 'Tugas', f.library && 'Materi', f.review && 'Kilat', f.review && 'Ulasan', (f.errorLog || f.scores) && 'Evaluasi', f.notes && 'Catatan', f.timer && 'Timer', f.browser && 'Browser', 'Progres', 'Riwayat', 'Pengaturan'].filter(Boolean).map(tx)
+  const want = ['Dashboard', 'Tugas', f.library && 'Materi', f.review && 'Blitz', f.review && 'Review', (f.errorLog || f.scores) && 'Evaluasi', f.notes && 'Catatan', f.timer && 'Timer', f.browser && 'Browser', 'Progres', 'Riwayat', 'Pengaturan'].filter(Boolean).map(tx)
   const got = await menu()
   return { pass: JSON.stringify(got) === JSON.stringify(want), info: got }
 })

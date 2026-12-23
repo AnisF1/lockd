@@ -80,7 +80,7 @@ export function App() {
 
   useEvent('settings:changed', () => {
     window.dispatchEvent(new Event('fortress:settings-changed'))
-    toasts.push(t('Pengaturan yang menunggu sudah berlaku.'))
+    toasts.push(t('Pengaturan yang tadi nunggu sekarang sudah berlaku.'))
   })
 
   const go = useCallback((r: Route) => {

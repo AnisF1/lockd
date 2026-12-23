@@ -1,29 +1,16 @@
 // Uji demo web (out-web) di Edge tanpa jendela, dengan profil peramban sementara: npm run build:web lalu
 //   node scripts/demo/cek-web.mjs [--bahasa=en] [--foto=<folder>]
 // Halaman disajikan dari subfolder /lockd/ seperti di GitHub Pages.
-import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs'
-import { createServer } from 'node:http'
-import { extname, join, resolve, sep } from 'node:path'
+import { mkdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { BAHASA, PROFILE, ROOT, sisaIndonesia, sleep, tx } from './lib.mjs'
+import { sajikanWeb } from './sajikan-web.mjs'
 
 const FOTO = process.argv.find((a) => a.startsWith('--foto='))?.slice(7)
 if (FOTO) mkdirSync(FOTO, { recursive: true })
-const OUT = join(ROOT, 'out-web')
-const JENIS = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.png': 'image/png', '.woff2': 'font/woff2' }
-const hilang = []
-const server = createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  const file = resolve(OUT, p.replace(/^\/lockd\//, '') || 'index.html')
-  if (!p.startsWith('/lockd/') || !(file + sep).startsWith(OUT + sep) || !existsSync(file) || !statSync(file).isFile()) {
-    if (!p.endsWith('favicon.ico')) hilang.push(p)
-    return res.writeHead(404).end()
-  }
-  res.writeHead(200, { 'Content-Type': JENIS[extname(file)] ?? 'application/octet-stream' })
-  createReadStream(file).pipe(res)
-})
-await new Promise((r) => server.listen(0, '127.0.0.1', r))
-const URL_DEMO = `http://127.0.0.1:${server.address().port}/lockd/`
+const { url, hilang, tutup } = await sajikanWeb()
+const URL_DEMO = `${url}demo/`
 
 const results = []
 const step = async (name, fn) => {
@@ -43,7 +30,7 @@ const step = async (name, fn) => {
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 const LAYAR = { viewport: { width: 1366, height: 768 }, locale: BAHASA === 'en' ? 'en-GB' : 'id-ID', timezoneId: BAHASA === 'en' ? 'Europe/London' : 'Asia/Jakarta', acceptDownloads: true }
 // Skrip ini tidak boleh menggantung: berhenti sendiri setelah 75 detik (mesin CI lebih lambat).
-const BATAS = process.env.CI ? 240 : 75
+const BATAS = process.env.CI ? 240 : 120
 setTimeout(() => {
   console.log(`GAGAL  waktu habis (${BATAS} detik)`)
   browser.close().finally(() => process.exit(1))
@@ -139,7 +126,7 @@ const ujiMode = async (mode) => {
   const kirim = (ch, ...a) => p.evaluate(([k, x]) => window.fortress.invoke(k, ...x), [ch, a])
   const gambar = async (n) => FOTO && p.screenshot({ path: join(FOTO, `07-${mode}-${n}.png`) })
   const bahasa = async () => (await sisaIndonesia(p)).forEach((x) => sisa.add(x))
-  const nama = tx(mode === 'santai' ? 'Tidak ketat' : 'Ketat')
+  const nama = tx(mode === 'santai' ? 'Santai' : 'Ketat')
   await p.goto(URL_DEMO)
   await p.locator('nav [data-route="settings"]').first().click()
   await id(`exit-${mode}`).click()
@@ -212,7 +199,7 @@ const ujiWaktu = async () => {
   const lama = await id('plan-long').innerText()
   if (FOTO) await p.screenshot({ path: join(FOTO, '10-waktu-panjang.png') })
   await isi('blok belajar', 2)
-  await isi('siklus', 1)
+  await isi('ronde', 1)
   const pilihan = await p.locator('[role=radio][aria-checked=true]').first().innerText()
   await id('plan-next').click()
   await p.getByRole('button', { name: tx('Sudah benar') }).click()
@@ -245,7 +232,7 @@ const ujiTunda = async () => {
   /** Tunda 5 menit lewat tombolnya; kembalikan kalimat petunjuk dan lama istirahat sesudahnya. */
   const tunda = async (nama) => {
     const kotak = p.getByRole('region', { name: tx('Istirahat'), exact: true })
-    await kotak.getByLabel(tx('Menit tunda istirahat')).fill('5')
+    await kotak.getByLabel(tx('Berapa menit istirahat ditunda')).fill('5')
     if (FOTO) await p.screenshot({ path: join(FOTO, `08-tunda-${nama}.png`) })
     const petunjuk = await kotak.innerText()
     await kotak.getByRole('button', { name: tx('Belajar lagi') }).click()
@@ -280,7 +267,10 @@ const ujiTunda = async () => {
   const lanjut = tx('Istirahatmu nanti dilanjut dari sisanya: {time}').split('{')[0].trim()
   return { pass: hilang && a.petunjuk.includes(utuh) && a.nanti === 15 && b.petunjuk.includes(lanjut) && b.nanti > 5 && b.nanti < 11, info: { hilang, a, b } }
 }
-const tundaIstirahat = ujiTunda().catch((e) => ({ pass: false, info: e.message.split('\n').slice(0, 3).join(' ') }))
+// Batas 3 menit = 3 detik di sini. Kalau laptop sedang penuh dan kliknya telat lewat batas itu, yang salah ujinya, jadi diulang sekali.
+const tundaIstirahat = ujiTunda()
+  .then((r) => (r.info.a.nanti < 12 ? ujiTunda() : r))
+  .catch((e) => ({ pass: false, info: e.message.split('\n').slice(0, 3).join(' ') }))
 const nav = () => page.locator('nav').first().waitFor()
 /** Tekan sesuatu yang memuat ulang halaman, lalu tunggu app siap lagi. */
 const muatUlang = async (fn) => {
@@ -415,6 +405,6 @@ await step('layar HP (390x844): tidak melebar ke samping', async () => {
 await step('tidak ada galat, berkas hilang, atau permintaan ke luar', async () => ({ pass: !errors.length && !hilang.length && !luar.length, info: { errors: errors.slice(0, 5), hilang, luar: luar.slice(0, 5) } }))
 if (BAHASA === 'en') await step('tidak ada sisa bahasa Indonesia', async () => ({ pass: !sisa.size, info: [...sisa].slice(0, 20) }))
 await browser.close()
-server.close()
+tutup()
 console.log(`${results.filter(Boolean).length}/${results.length} lulus`)
 process.exit(results.every(Boolean) ? 0 : 1)

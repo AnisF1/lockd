@@ -152,7 +152,7 @@ describe('alur emergency (monotonic)', () => {
     mono.advance(41 * 60_000)
     const r = f.submitEssay([old.split('\n\n')[0], words(90, 'q'), words(90, 'w')].join('\n\n'))
     expect(r.stage).toBe(1)
-    expect(r.message).toMatch(/identik/)
+    expect(r.message).toMatch(/sama persis/)
   })
 
   it('app restart = alur hilang (instance baru mulai dari 0)', () => {

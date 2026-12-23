@@ -73,7 +73,7 @@ export class WebFilter {
       if (!this.downloadDir || !downloadAllowed(name)) {
         e.preventDefault()
         this.log(`unduhan diblokir: ${name} (${item.getURL().slice(0, 120)})`)
-        this.pushDownload({ id, name, path: '', state: 'blocked', received: 0, total: 0, ts: Date.now(), reason: t('Hanya dokumen, gambar, dan audio/video belajar yang boleh diunduh') })
+        this.pushDownload({ id, name, path: '', state: 'blocked', received: 0, total: 0, ts: Date.now(), reason: t('Yang boleh di-download cuma dokumen, gambar, dan audio/video belajar') })
         return
       }
       mkdirSync(this.downloadDir, { recursive: true })
@@ -263,7 +263,7 @@ export class WebFilter {
       parent: hostWin ?? undefined,
       autoHideMenuBar: true,
       backgroundColor: '#ffffff',
-      title: t('Masuk — {name}', { name: PROFILE.app.name }),
+      title: t('Login {name}', { name: PROFILE.app.name }),
       webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false, devTools: __DEV_BUILD__ }
     }
   }

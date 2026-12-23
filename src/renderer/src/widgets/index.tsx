@@ -81,12 +81,12 @@ function Hari({ d, snap, size, plan, go }: Props) {
   const v = g.todayMinutes / g.goalMin
   const left = Math.max(0, g.goalMin - g.todayMinutes)
   const [head, body] = running
-    ? [snap.state === 'break' ? t('Sedang istirahat') : t('Sesi sedang berjalan'), t('Sisa blok {waktu}', { waktu: clock(snap.blockRemainingMs) })]
+    ? [snap.state === 'break' ? t('Lagi istirahat') : t('Sesi lagi jalan'), t('Sisa blok {waktu}', { waktu: clock(snap.blockRemainingMs) })]
     : v >= 1
-      ? [t('Target hari ini tercapai'), t('Semua di atas ini bonus. Istirahat juga bagian dari belajar.')]
+      ? [t('Target hari ini tercapai'), t('Sisanya bonus. Istirahat juga bagian dari belajar.')]
       : g.todayMinutes > 0
-        ? [t('{n} menit lagi', { n: left }), t('Kamu sudah mulai. Bagian tersulitnya sudah lewat.')]
-        : [t('Mulai dari satu langkah'), t('Lima belas menit pertama yang paling menentukan.')]
+        ? [t('{n} menit lagi', { n: left }), t('Kamu sudah mulai. Bagian paling beratnya sudah lewat.')]
+        : [t('Mulai satu langkah dulu'), t('Yang paling berat cuma 15 menit pertama.')]
   const big = tall(size) && wide(size)
   return (
     <section className={cx('kartu-aksen relative flex h-full overflow-hidden', big ? 'items-center gap-6 p-7 max-sm:flex-col max-sm:justify-center max-sm:gap-3 max-sm:p-4 max-sm:text-center' : tall(size) ? 'flex-col items-center justify-between p-5 text-center' : 'items-center gap-5 px-6')}>
@@ -170,7 +170,7 @@ export function QuestList({ d, go, compact }: { d: DashData; go: (r: Route) => v
         className={cx('relative flex h-11 shrink-0 items-center gap-3 rounded-xl px-3 text-sm', chest.ready && !chest.opened ? 'denyut bg-amber-500 font-semibold text-slate-950' : 'bg-surface-2/60 text-muted')}
       >
         <Gift className={ico} />
-        <span className="truncate">{chest.opened ? t('Peti hari ini sudah dibuka. Sampai besok!') : chest.ready ? t('Buka peti hadiah') : compact ? t('Peti {a}/3', { a: claimed }) : t('Ambil 3 misi untuk membuka peti ({a}/3)', { a: claimed })}</span>
+        <span className="truncate">{chest.opened ? t('Peti hari ini sudah dibuka. Sampai besok!') : chest.ready ? t('Buka peti hadiah') : compact ? t('Peti {a}/3', { a: claimed }) : t('Ambil 3 misi buat buka peti ({a}/3)', { a: claimed })}</span>
         {gain?.id === 'peti' && <span className="melayang absolute right-6 -top-1 text-base font-bold text-warn">+{gain.xp} XP</span>}
       </button>
     </div>
@@ -192,7 +192,7 @@ function BentengW({ d, size, go }: Props) {
       <Benteng stage={f.stage} label={t('Benteng tahap {n}: {nama}', { n: f.stage, nama: f.name })} className="absolute inset-0 size-full" />
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pt-8 pb-3 text-white">
         <span className="block truncate text-sm font-semibold">{f.name}</span>
-        {!small && <span className="block truncate text-xs opacity-90">{f.next ? t('{a} jam lagi ke tahap berikutnya', { a: num(Math.max(0.1, f.next - f.hours).toFixed(1)) }) : t('Tahap tertinggi')}</span>}
+        {!small && <span className="block truncate text-xs opacity-90">{f.next ? t('{a} jam lagi ke tahap berikutnya', { a: num(Math.max(0.1, f.next - f.hours).toFixed(1)) }) : t('Tahap paling tinggi')}</span>}
       </span>
     </button>
   )
@@ -225,14 +225,14 @@ function Streak({ d, size }: Props) {
         <span className="flex items-center gap-3">
           {t('{n} hari', { n: s.current })}
           {s.freezes > 0 && (
-            <span className="flex items-center gap-1 text-xs font-medium text-sky-400 light:text-sky-700" title={t('Pelindung: satu hari terlewat tidak memutus streak')}>
+            <span className="flex items-center gap-1 text-xs font-medium text-sky-400 light:text-sky-700" title={t('Pelindung: bolong sehari nggak bikin streak putus')}>
               <Snowflake className="size-3.5" />
               {s.freezes}
             </span>
           )}
         </span>
       }
-      sub={s.today ? t('Hari ini aman') : s.current ? t('10 menit atau 10 kartu untuk menjaganya') : t('Belajar 10 menit untuk menyalakannya')}
+      sub={s.today ? t('Hari ini aman') : s.current ? t('10 menit atau 10 kartu biar nggak putus') : t('Belajar 10 menit buat nyalain streak')}
     >
       {wide(size) && (
         <span className="absolute top-5 right-5 flex gap-1.5">
@@ -367,7 +367,7 @@ function Lencana({ d, size, go }: Props) {
   const near = d.game.badges.filter((b) => b.at == null).sort((a, b) => b.progress / b.target - a.progress / a.target)
   const n = tall(size) ? 4 : 1
   return (
-    <Frame title={t('Lencana')} icon={<Sparkles className={ico} />} action={<button className="hover:text-fg" onClick={() => go('progress')}>{t('{a} dari {b}', { a: got.length, b: d.game.badges.length })}</button>}>
+    <Frame title={t('Badge')} icon={<Sparkles className={ico} />} action={<button className="hover:text-fg" onClick={() => go('progress')}>{t('{a} dari {b}', { a: got.length, b: d.game.badges.length })}</button>}>
       <ul className="flex h-full flex-col justify-center gap-3">
         {[...got.slice(0, tall(size) ? 2 : 0), ...near].slice(0, n).map((b) => {
           const Icon = profileIcon(b.icon)
@@ -396,13 +396,13 @@ function Lencana({ d, size, go }: Props) {
 function Ulasan({ d, go }: Props) {
   const s = d.study
   const n = s.dueCards + s.newCards
-  return <Stat title={t('Ulasan hari ini')} icon={<Brain className={ico} />} testid="strip-review" onClick={() => go('review')} value={n ? t('{n} kartu', { n }) : t('Beres')} sub={t('{a} jatuh tempo · {b} baru', { a: s.dueCards, b: s.newCards })} />
+  return <Stat title={t('Review hari ini')} icon={<Brain className={ico} />} testid="strip-review" onClick={() => go('review')} value={n ? t('{n} kartu', { n }) : t('Beres')} sub={t('{a} harus diulang · {b} baru', { a: s.dueCards, b: s.newCards })} />
 }
 function KilatW({ d, go }: Props) {
   return (
     <button onClick={() => go('kilat')} data-testid="w-kilat" className="kartu group flex h-full w-full flex-col items-start p-5 text-left">
       <span className="kepala flex w-full items-center gap-2 text-xs font-medium text-muted">
-        <Zap className={cx(ico, 'text-amber-400')} /> {t('Kilat')}
+        <Zap className={cx(ico, 'text-amber-400')} /> {t('Blitz')}
         <ArrowRight className="ml-auto size-4 text-accent-text transition-transform group-hover:translate-x-1" />
       </span>
       <span className="mt-auto block text-base font-semibold">{t('Main satu ronde')}</span>
@@ -416,7 +416,7 @@ function Materi({ d, size, open, go }: Props) {
   return (
     <Frame title={t('Lanjutkan materi')} icon={<BookIcon />} action={<button className="hover:text-fg" onClick={() => go('library')}>{t('Semua')}</button>}>
       {list.length === 0 ? (
-        <Empty text={t('Materi yang kamu buka akan muncul di sini.')} action={<Button size="sm" onClick={() => go('library')}>{t('Buka Materi')}</Button>} />
+        <Empty text={t('Materi yang kamu buka nanti muncul di sini.')} action={<Button size="sm" onClick={() => go('library')}>{t('Buka Materi')}</Button>} />
       ) : (
         <ul className="-mx-2 flex flex-col">
           {list.map((r) => {
@@ -534,7 +534,7 @@ function Tugas({ d, go }: Props) {
     <Frame title={t('Tugas')} icon={<ListIcon />} action={<button className="hover:text-fg" onClick={() => go('tasks')}>{t('{n} belum selesai', { n: open.length })}</button>}>
       <div className="flex h-full flex-col gap-2">
         <ul className="-mx-2 min-h-0 flex-1 overflow-y-auto">
-          {open.length === 0 && <li className="flex h-full items-center justify-center text-sm text-muted">{t('Tidak ada tugas. Tulis satu di bawah.')}</li>}
+          {open.length === 0 && <li className="flex h-full items-center justify-center text-sm text-muted">{t('Nggak ada tugas. Tulis satu di bawah.')}</li>}
           {open.slice(0, 12).map((x) => (
             <li key={x.id}>
               <label className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-1.5 text-sm hover:bg-surface-2">
@@ -587,7 +587,7 @@ function Sesi({ d, size, plan, go }: Props) {
   return (
     <Frame title={t('Sesi & pelanggaran terbaru')} icon={<ShieldCheck className={ico} />} action={<button className="hover:text-fg" onClick={() => go('history')}>{t('Riwayat')}</button>}>
       {s.recentSessions.length + s.recentViolations.length === 0 ? (
-        <Empty text={t('Sesi terkunci pertamamu akan tercatat di sini.')} action={<Button size="sm" onClick={plan}>{t('Rencanakan sesi')}</Button>} />
+        <Empty text={t('Sesi terkunci pertamamu nanti dicatat di sini.')} action={<Button size="sm" onClick={plan}>{t('Rencanakan sesi')}</Button>} />
       ) : (
         <ul className="-mx-2 flex flex-col text-sm">
           {s.recentViolations.slice(0, tall(size) ? 2 : 1).map((v) => (
@@ -713,7 +713,7 @@ const PenIcon = profileIconEl('pen')
 function Tautan({ size }: Props) {
   const list = PROFILE.web.quickLinks.slice(0, tall(size) ? 10 : 4)
   return (
-    <Frame title={t('Tautan cepat')} icon={<GlobeIcon />}>
+    <Frame title={t('Link cepat')} icon={<GlobeIcon />}>
       <div className="grid grid-cols-2 gap-1.5">
         {list.map((l) => (
           <button key={l.url} title={l.desc} onClick={() => void call('browser:open', l.url)} className="flex h-9 items-center gap-2 rounded-xl bg-surface-2/60 px-3 text-left text-sm hover:bg-surface-2">

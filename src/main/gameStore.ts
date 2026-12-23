@@ -156,14 +156,14 @@ export class GameStore {
   claimQuest(id: string): { xp: number; state: GameState } {
     const q = this.read().quests.find((x) => x.id === id)
     if (!q || !q.done) throw new Error(t('Misi ini belum selesai'))
-    if (q.claimed) throw new Error(t('Hadiah misi ini sudah diambil'))
+    if (q.claimed) throw new Error(t('Hadiah misi ini sudah kamu ambil'))
     this.add(this.today(), `misi:${id}`, 1, XP_PER_QUEST)
     return { xp: XP_PER_QUEST, state: this.sync(XP_PER_QUEST) }
   }
 
   openChest(): { xp: number; state: GameState } {
     const g = this.read()
-    if (!g.chest.ready) throw new Error(t('Ambil hadiah ketiga misi dulu'))
+    if (!g.chest.ready) throw new Error(t('Ambil dulu hadiah ketiga misinya'))
     if (g.chest.opened) throw new Error(t('Peti hari ini sudah dibuka'))
     const xp = chestXp()
     this.add(this.today(), 'chest', 1, xp)
@@ -185,7 +185,7 @@ export class GameStore {
     const title = String(x?.title ?? '').replace(/\s+/g, ' ').trim().slice(0, 200)
     if (!title) throw new Error(t('Isi nama tugasnya'))
     const due = x.due ? String(x.due) : null
-    if (due && !/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error(t('Tanggal tidak valid'))
+    if (due && !/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error(t('Tanggal nggak valid'))
     return { title, subject: SUBJECT_IDS.includes(String(x.subject)) ? String(x.subject) : '', due }
   }
   addTask(x: TaskInput): Task[] {
