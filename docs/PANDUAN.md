@@ -1,14 +1,16 @@
 # Panduan Lockd
 
+[English](GUIDE.md)
+
 Aplikasi Windows yang ngunci laptop selama sesi belajar apa saja. Yang bisa dipakai cuma:
-- materi di folder `_lockd\..` (atau folder yang dipilih di Kustomisasi);
+- materi di folder `Documents\Lockd` (atau folder yang kamu pilih di Kustomisasi);
 - situs belajar yang diizinkan, termasuk Google yang dibatasi (Gmail, Docs, Drive, Translate, Gemini, Meet, Search);
 - video YouTube dari channel yang diizinkan;
 - app yang diizinkan (Office, Notepad, File Explorer, Kalkulator, dan lain-lain; daftar lengkap di Pengaturan).
 
 Semuanya dipakai **di dalam** Lockd: layar latar dan dock menggantikan desktop dan taskbar, jendela bisa ditata berdampingan, dan Alt+Tab cuma pindah di antara jendela yang diizinkan. Pas istirahat laptop bebas dipakai. Begitu istirahatnya habis, Lockd ngunci lagi.
 
-Semua data disimpan di laptop, di `%APPDATA%\LockdStudy`. Nggak ada akun online, sinkronisasi cloud, atau telemetri. Folder materi cuma dibaca, dan hasil konversi video ditaruh di `_lockd\cache\`.
+Semua data disimpan di laptop, di `%APPDATA%\LockdStudy`. Nggak ada akun online, sinkronisasi cloud, atau telemetri. Folder materi cuma dibaca, dan hasil konversi video ditaruh di `%APPDATA%\LockdStudy\fortress\cache\` (kalau dijalankan dari kodenya, di folder `cache\` proyek).
 
 > Panduan ini dibuat dari `scripts/panduan.tpl.md` setiap `npm run profil`. Ubah templatnya, bukan file ini.
 
@@ -52,7 +54,7 @@ Begitu waktu sesi habis, kamu selalu bebas keluar. Yang diatur di sini cuma kala
 
 **Ganti mode**: bebas sampai sesi terkunci pertama. Setelah itu, ke yang lebih ketat langsung berlaku, ke yang lebih longgar harus nunggu 6 jam. Selama sesi jalan, modenya nggak bisa diganti. Situs dan app yang diblokir sama di semua mode.
 
-Kalau Windows-nya perlu dikembalikan (misalnya taskbar hilang): jalankan **`PEMULIHAN_SISTEM.bat`** di folder app (`_lockd`, atau folder tempat app terpasang).
+Kalau Windows-nya perlu dikembalikan (misalnya taskbar hilang): tekan `Ctrl+Alt+Del`, buka Task Manager, pilih *Run new task*, terus jalankan **`%APPDATA%\LockdStudy\PEMULIHAN_SISTEM.bat`**. File yang sama juga ada di folder app.
 
 ## 3. Belajar dan progres
 
@@ -126,7 +128,7 @@ Nilai asli sistem disimpan ke `snapshot.json` sebelum ada perubahan, terus dikem
 ## 9. Mengaktifkan production
 
 1. Simpan kerjaanmu dan tutup app lain. Selama sesi, app lain yang punya jendela **ditutup**.
-2. Pastikan kamu tahu cara menjalankan `_lockd\PEMULIHAN_SISTEM.bat`: Ctrl+Alt+Del → Task Manager → *Run new task* → pilih file itu.
+2. Pastikan kamu tahu cara menjalankan `PEMULIHAN_SISTEM.bat`: Ctrl+Alt+Del → Task Manager → *Run new task* → pilih file itu. Tempatnya di folder app, dan setelah app dibuka sekali juga ada di `%APPDATA%\LockdStudy`.
 3. `npm run dist`, lalu jalankan `dist\win-unpacked\Lockd.exe`.
 4. Coba dulu pakai sesi **Atur sendiri** yang pendek, misalnya 5 menit.
 

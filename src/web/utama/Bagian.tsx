@@ -56,7 +56,7 @@ export function Kaki({ lang, tautan }: { lang: Lang; tautan: Array<[string, stri
         <p>{s.oleh} <a href="https://anisf1.github.io">Muhammad Anis Arsyad</a></p>
         <p className="taut-kaki">
           {tautan.map(([h, n]) => <a key={h} href={h}>{n}</a>)}
-          <a href={PANDUAN}>{s.panduan}</a>
+          <a href={PANDUAN[lang]}>{s.panduan}</a>
           <a href={`${REPO}/blob/main/LICENSE`}>{s.lisensi}</a>
           <a href="#atas">{s.atas}</a>
         </p>

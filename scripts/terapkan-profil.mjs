@@ -5,6 +5,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ACCENTS } from '../src/shared/accents.ts'
+import { ISI } from '../src/shared/i18n/isi.ts'
+import { penerjemah, terjemahkan } from '../src/shared/i18n/terjemah.ts'
 import { checkFull, loadProfile, ROOT } from './profil.mjs'
 
 const p = loadProfile()
@@ -69,21 +71,24 @@ mkdirSync(join(ROOT, 'build'), { recursive: true })
 const icon = p.theme.accent === 'indigo' ? { from: '#818cf8', to: '#3730a3', check: '#4f46e5' } : { from: mix(c, '#ffffff', 0.3), to: mix(c, '#000000', 0.28), check: c }
 put('build/icon-warna.json', JSON.stringify(icon) + '\n')
 
-// 5) panduan pengguna dari templat (README.md dan README.id.md ditulis tangan)
+// 5) panduan pengguna dua bahasa dari templat (README.md dan README.id.md ditulis tangan)
 mkdirSync(join(ROOT, 'docs'), { recursive: true })
-const e = p.emergency
-const isi = {
-  ...app, helper, topic: app.topic, subject: p.terms.subject, score: p.terms.score, word: e.word, reasonWords: e.reasonWords, waitMinutes: e.waitMinutes,
+const isiPanduan = (p, e = p.emergency) => ({
+  ...p.app, helper, subject: p.terms.subject, score: p.terms.score, word: e.word, reasonWords: e.reasonWords, waitMinutes: e.waitMinutes,
   // Sama dengan src/shared/exitMode.ts
   easyWait: Math.min(1, e.waitMinutes), strictWords: Math.min(50, e.reasonWords), strictWait: Math.min(5, e.waitMinutes),
   essayTitle: e.essay.title, essayWords: e.essay.words, essayMinutes: e.essay.minutes, essayParagraphs: e.essay.paragraphs,
   commitment: p.text.commitment.replace('{jam}', 'X'), presets: p.presets.map((x) => x.label).join(', '), extensions: p.lock.extensions.map((m) => `+${m}`).join('/'),
   cooldownHours: p.lock.cooldownHours
-}
-put('docs/PANDUAN.md', readFileSync(join(import.meta.dirname, 'panduan.tpl.md'), 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => {
-  if (!(k in isi)) throw new Error(`panduan.tpl.md: {{${k}}} tidak dikenal`)
+})
+const panduan = (tpl, rel, isi) => put(rel, readFileSync(join(import.meta.dirname, tpl), 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => {
+  if (!(k in isi)) throw new Error(`${tpl}: {{${k}}} tidak dikenal`)
   return String(isi[k])
 }))
+panduan('panduan.tpl.md', 'docs/PANDUAN.md', isiPanduan(p))
+// Nama preset, kalimat komitmen, dan istilah versi Inggrisnya diambil dari kamus app, jadi sama dengan yang tampil di layar.
+const en = isiPanduan(terjemahkan(p, penerjemah(ISI, 'en')))
+panduan('panduan.en.tpl.md', 'docs/GUIDE.md', { ...en, essayTitle: en.essayTitle.toLowerCase() })
 
 // 6) helper app lain yang tertinggal dari profil sebelumnya
 const bin = join(ROOT, 'resources', 'bin')

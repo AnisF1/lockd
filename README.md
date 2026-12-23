@@ -8,7 +8,7 @@
   <a href="https://github.com/AnisF1/lockd/releases/latest"><b>Download for Windows</b></a> ·
   <a href="https://anisf1.github.io/lockd/install/?lang=en"><b>How to install</b></a> ·
   <a href="README.id.md">Bahasa Indonesia</a> ·
-  <a href="docs/PANDUAN.md">User guide (Indonesian)</a>
+  <a href="docs/GUIDE.md">User guide</a>
 </p>
 
 ![Dashboard with today's goal, daily quests, streak, level and weekly chart](docs/gambar/dashboard.webp)
@@ -73,7 +73,7 @@ Electron, React, TypeScript, Tailwind CSS and SQLite, with a small C# helper for
 - **History you cannot quietly edit.** Sessions and violations are stored in a SHA-256 hash chain that is verified at start-up.
 - **The web demo runs the real app.** The main-process code (session state machine, storage, scoring) runs unmodified in the browser. Small replacements stand in for Node and Electron modules, and SQLite is compiled to WebAssembly. Only the lock is simulated. See [`src/web`](src/web).
 - **Built for weak laptops.** Screens load on demand, long lists are drawn in portions, effects switch off automatically on slow machines, and nothing animates while idle. On a Ryzen 7 6800HS the dashboard is ready about 1 second after launch, idle CPU is about 0.1 %, and memory is 310 to 320 MB. With the processor throttled to two cores and 4 % of its total power, it opens in about 3 seconds. With a simulated year of heavy use (2,190 history entries, 1,000 mistakes, 3,000 cards), every screen still opens in under 0.1 second at full power and under 0.3 second when throttled. The installer is about 100 MB, nearly all of it Electron itself; the app's own code is 6 MB.
-- **Checked automatically.** `npm run uji` runs 288 unit tests, 38 feature checks in each language, browser tests of the website and the demo, and a layout audit that looks for clipped text, overlaps and low contrast at several window sizes. It takes about two minutes and never locks the computer.
+- **Checked automatically.** `npm run uji` runs 292 unit tests, 38 feature checks in each language, browser tests of the website and the demo, and a layout audit that looks for clipped text, overlaps and low contrast at several window sizes. It takes about two minutes and never locks the computer.
 
 ```
 src/main       sessions, lock, storage, web filter, emergency exit
@@ -97,7 +97,7 @@ npm run start:dev
 
 This is the safe trial build: one planned minute lasts one second, no other apps are closed, and there is an exit button. `npm run web` opens the website and its browser demo.
 
-To build the real version yourself, run `npm run dist` and start the app from `dist\win-unpacked`. **Read [section 9 of the guide](docs/PANDUAN.md#9-mengaktifkan-production) first:** during a session, other apps with open windows are closed.
+To build the real version yourself, run `npm run dist` and start the app from `dist\win-unpacked`. **Read [section 9 of the guide](docs/GUIDE.md#9-switching-to-production) first:** during a session, other apps with open windows are closed.
 
 ## Limits
 

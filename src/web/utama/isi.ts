@@ -5,7 +5,7 @@ import type { Lang } from '../../shared/i18n'
 
 export const REPO = 'https://github.com/AnisF1/lockd'
 export const UNDUH = `${REPO}/releases/latest`
-export const PANDUAN = `${REPO}/blob/main/docs/PANDUAN.md`
+export const PANDUAN: Record<Lang, string> = { id: `${REPO}/blob/main/docs/PANDUAN.md`, en: `${REPO}/blob/main/docs/GUIDE.md` }
 export const WEB = 'https://anisf1.github.io/lockd/'
 
 /** App dan situs dari daftar izin bawaan (profil.json) yang paling dikenal. tests/halamanWeb.test.ts memeriksanya. */
@@ -210,7 +210,7 @@ export const isi = (lang: Lang) => {
       judul: d('Kunci fokus.', 'Lock in.'),
       teks: d('Coba lima menit aja, kamu langsung tahu rasanya.', 'Five minutes is enough to know how it feels.')
     },
-    kaki: { oleh: d('Dibuat oleh', 'Made by'), panduan: d('Panduan lengkap', 'Full guide (Indonesian)'), pasang: d('Cara pasang', 'How to install'), lisensi: d('Lisensi MIT', 'MIT licence'), atas: d('Balik ke atas', 'Back to top') }
+    kaki: { oleh: d('Dibuat oleh', 'Made by'), panduan: d('Panduan lengkap', 'Full guide'), pasang: d('Cara pasang', 'How to install'), lisensi: d('Lisensi MIT', 'MIT licence'), atas: d('Balik ke atas', 'Back to top') }
   }
 }
 export type Isi = ReturnType<typeof isi>
