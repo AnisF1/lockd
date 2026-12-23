@@ -5,9 +5,9 @@ import type { Lang } from '../../shared/i18n'
 
 /** Rilis yang sedang ada di GitHub. Ganti setelah rilis baru terbit (kode SHA-256-nya ada di halaman rilisnya). */
 export const RILIS = {
-  versi: '1.0.0',
-  setup: { file: 'Lockd-1.0.0-setup.exe', mb: '94.7', sha: '3a395140d7b8ad60811b6dfe196865d93e8ee00d0caecd6406e6b00bc547decd' },
-  portable: { file: 'Lockd-1.0.0-portable.exe', mb: '94.5', sha: '6a5706ba32c08e15a8ef416a01ad856538065bd6037b83a39e51df615a2f223f' }
+  versi: '1.1.0',
+  setup: { file: 'Lockd-1.1.0-setup.exe', mb: '94.7', sha: 'ec1f0c2d8e8848a7e4bd7b9fd4bd62b3a8c36ff2611c700bbd727940e955ac27' },
+  portable: { file: 'Lockd-1.1.0-portable.exe', mb: '94.5', sha: '6e0df37f66d813d49a4cdab1d377f0a26a3a60a45df129c097273946ec7c76a5' }
 }
 export const JENIS = ['setup', 'portable'] as const
 export type Jenis = (typeof JENIS)[number]
