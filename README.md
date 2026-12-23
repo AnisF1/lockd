@@ -4,6 +4,7 @@
   <b>Lock in. Level up.</b><br>
   A Windows study app that locks out distraction and makes learning anything feel like a game.<br>
   <a href="https://anisf1.github.io/lockd/?lang=en"><b>Try it in your browser</b></a> ·
+  <a href="https://github.com/AnisF1/lockd/releases/latest"><b>Download for Windows</b></a> ·
   <a href="README.id.md">Bahasa Indonesia</a> ·
   <a href="docs/PANDUAN.md">User guide (Indonesian)</a>
 </p>
@@ -82,7 +83,9 @@ native/helper  C# keyboard hook
 
 ## Run it
 
-Windows 10 or 11 (64-bit), Node.js 22.18 or newer.
+**To use the app,** download the installer or the portable version from the [latest release](https://github.com/AnisF1/lockd/releases/latest). Read the notes there before your first locked session: other apps with open windows are closed.
+
+**To run it from source,** you need Windows 10 or 11 (64-bit) and Node.js 22.18 or newer.
 
 ```powershell
 npm install
@@ -92,7 +95,7 @@ npm run start:dev
 
 This is the safe trial build: one planned minute lasts one second, no other apps are closed, and there is an exit button. `npm run web` opens the browser demo.
 
-For real use, run `npm run dist` and start the app from `dist\win-unpacked`. **Read [section 9 of the guide](docs/PANDUAN.md#9-mengaktifkan-production) first:** during a session, other apps with open windows are closed.
+To build the real version yourself, run `npm run dist` and start the app from `dist\win-unpacked`. **Read [section 9 of the guide](docs/PANDUAN.md#9-mengaktifkan-production) first:** during a session, other apps with open windows are closed.
 
 ## Limits
 

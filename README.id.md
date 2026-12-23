@@ -4,6 +4,7 @@
   <b>Kunci fokus. Naik level.</b><br>
   Aplikasi belajar Windows yang mengunci gangguan dan membuat belajar apa pun terasa seperti bermain gim.<br>
   <a href="https://anisf1.github.io/lockd/?lang=id"><b>Coba di browser</b></a> ·
+  <a href="https://github.com/AnisF1/lockd/releases/latest"><b>Unduh untuk Windows</b></a> ·
   <a href="README.md">English</a> ·
   <a href="docs/PANDUAN.md">Panduan lengkap</a>
 </p>
@@ -48,7 +49,9 @@ Seberapa sulit berhenti di tengah sesi bisa dipilih di Pengaturan:
 
 ## Menjalankan
 
-Windows 10 atau 11 (64-bit), Node.js 22.18 atau lebih baru.
+**Untuk memakai app-nya,** unduh versi setup atau portable dari [rilis terbaru](https://github.com/AnisF1/lockd/releases/latest). Baca catatannya dulu sebelum sesi terkunci pertama: app lain yang punya jendela akan ditutup.
+
+**Untuk menjalankan dari kode,** kamu perlu Windows 10 atau 11 (64-bit) dan Node.js 22.18 atau lebih baru.
 
 ```powershell
 npm install
@@ -56,7 +59,7 @@ npm run build:dev
 npm run start:dev
 ```
 
-Ini versi coba yang aman: satu menit rencana berjalan satu detik, app lain tidak ditutup, dan ada tombol keluar. `npm run web` membuka demo di browser. Untuk pemakaian sungguhan, baca [panduan bagian 9](docs/PANDUAN.md#9-mengaktifkan-production) dulu.
+Ini versi coba yang aman: satu menit rencana berjalan satu detik, app lain tidak ditutup, dan ada tombol keluar. `npm run web` membuka demo di browser. Untuk membuat versi sungguhannya sendiri, baca [panduan bagian 9](docs/PANDUAN.md#9-mengaktifkan-production) dulu.
 
 Cara kerja, pengujian, batas, dan lisensi ada di [README bahasa Inggris](README.md).
 
