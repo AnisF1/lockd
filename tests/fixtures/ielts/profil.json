@@ -1,0 +1,754 @@
+{
+  "schema": 1,
+  "app": {
+    "name": "IELTS Fortress",
+    "short": "Fortress",
+    "topic": "IELTS",
+    "slug": "ielts-fortress",
+    "dataFolder": "IELTSFortress",
+    "projectFolder": "_ielts_fortress",
+    "appId": "id.ieltsfortress.app",
+    "description": "Lockdown khusus belajar IELTS"
+  },
+  "theme": {
+    "accent": "indigo",
+    "mode": "dark"
+  },
+  "terms": {
+    "subject": "skill",
+    "score": "band",
+    "overall": "overall",
+    "exam": "tes"
+  },
+  "text": {
+    "greeting": "Siap fokus belajar IELTS?",
+    "targetTitle": "Target IELTS",
+    "commitment": "Saya berkomitmen belajar IELTS selama {jam} jam",
+    "browserHome": "Mau belajar apa sekarang?",
+    "scoreTab": "Skor band",
+    "placeholders": {
+      "errorSource": "Cambridge 19 T2",
+      "errorMine": "FALSE · the people is",
+      "errorRight": "NOT GIVEN · people are",
+      "errorWhy": "Teks tidak menyebut hal ini",
+      "errorRule": "FALSE hanya jika teks bertentangan",
+      "scoreSource": "Cambridge 18 Test 2 / Engnovate",
+      "scoreEmpty": "Catat hasil tes latihan (Cambridge, Engnovate, penilaian Writing/Speaking) di samping.",
+      "scoreRawHint": "Band dihitung otomatis dari tabel umum IELTS Academic.",
+      "goal": "Contoh: Cambridge 18 Reading Test 1 + catat semua salah",
+      "cardFront": "mengurangi dampak",
+      "cardBack": "mitigate the impact of",
+      "cardExample": "Trees mitigate the impact of floods.",
+      "cardTopic": "Environment",
+      "domain": "ielts.org",
+      "note": "Kosakata baru, ide, pertanyaan…"
+    }
+  },
+  "subjects": [
+    {
+      "id": "Listening",
+      "label": "Listening",
+      "short": "L",
+      "color": "#38bdf8",
+      "barColor": "oklch(68.5% 0.169 237.323)",
+      "scored": true,
+      "raw": {
+        "total": 40,
+        "table": [
+          [
+            39,
+            9
+          ],
+          [
+            37,
+            8.5
+          ],
+          [
+            35,
+            8
+          ],
+          [
+            32,
+            7.5
+          ],
+          [
+            30,
+            7
+          ],
+          [
+            26,
+            6.5
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            18,
+            5.5
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            13,
+            4.5
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            8,
+            3.5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            2.5
+          ]
+        ]
+      },
+      "errorCategories": [
+        "Ejaan / jamak -s",
+        "Pengecoh (jawaban dikoreksi)",
+        "Batas kata",
+        "Angka / tanggal / huruf",
+        "Kehilangan posisi",
+        "Parafrase tidak dikenali",
+        "Kosakata"
+      ]
+    },
+    {
+      "id": "Reading",
+      "label": "Reading",
+      "short": "R",
+      "color": "#34d399",
+      "barColor": "oklch(58.5% 0.233 277.117)",
+      "scored": true,
+      "raw": {
+        "total": 40,
+        "table": [
+          [
+            39,
+            9
+          ],
+          [
+            37,
+            8.5
+          ],
+          [
+            35,
+            8
+          ],
+          [
+            33,
+            7.5
+          ],
+          [
+            30,
+            7
+          ],
+          [
+            27,
+            6.5
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            19,
+            5.5
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            13,
+            4.5
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            8,
+            3.5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            2.5
+          ]
+        ]
+      },
+      "errorCategories": [
+        "TFNG: False vs Not Given",
+        "Parafrase tidak dikenali",
+        "Matching Headings",
+        "Waktu habis",
+        "Salah salin kata",
+        "Kosakata",
+        "Salah paham pertanyaan"
+      ]
+    },
+    {
+      "id": "Writing",
+      "label": "Writing",
+      "short": "W",
+      "color": "#f59e0b",
+      "barColor": "oklch(60.6% 0.25 292.717)",
+      "scored": true,
+      "errorCategories": [
+        "Article",
+        "Plural/SVA",
+        "Tense",
+        "Sentence structure",
+        "Punctuation",
+        "Word choice",
+        "Collocation",
+        "Spelling",
+        "Preposition",
+        "Task response",
+        "Coherence",
+        "Overview Task 1"
+      ]
+    },
+    {
+      "id": "Speaking",
+      "label": "Speaking",
+      "short": "S",
+      "color": "#f472b6",
+      "barColor": "oklch(65.6% 0.241 354.308)",
+      "scored": true,
+      "errorCategories": [
+        "Fluency",
+        "Pronunciation",
+        "Tense",
+        "Plural/SVA",
+        "Word choice",
+        "Jawaban terlalu pendek",
+        "Diam / kehabisan ide",
+        "Collocation"
+      ]
+    },
+    {
+      "id": "Grammar",
+      "label": "Grammar",
+      "short": "G",
+      "color": "#a78bfa",
+      "barColor": "oklch(70.4% 0.14 182.503)",
+      "scored": false,
+      "errorCategories": [
+        "Article",
+        "Plural/SVA",
+        "Tense",
+        "Preposition",
+        "Word form",
+        "Sentence structure",
+        "Punctuation"
+      ]
+    },
+    {
+      "id": "Vocabulary",
+      "label": "Vocabulary",
+      "short": "V",
+      "color": "#fb7185",
+      "barColor": "oklch(76.9% 0.188 70.08)",
+      "scored": false,
+      "errorCategories": [
+        "Collocation",
+        "Word choice",
+        "Spelling",
+        "Register (terlalu informal)",
+        "Paraphrase"
+      ]
+    }
+  ],
+  "defaults": {
+    "planSubjects": [
+      "Reading",
+      "Listening",
+      "Writing",
+      "Speaking"
+    ],
+    "mistakeSubject": "Writing",
+    "scoreSubject": "Reading",
+    "otherCategory": "Lainnya"
+  },
+  "presets": [
+    {
+      "id": "pomodoro",
+      "label": "Pomodoro 50/10",
+      "description": "Blok 50 menit, istirahat 10 menit",
+      "studyMin": 50,
+      "breakMin": 10,
+      "cycles": 2,
+      "icon": "timer"
+    },
+    {
+      "id": "deep",
+      "label": "Deep 90/15",
+      "description": "Fokus panjang 90 menit, istirahat 15 menit",
+      "studyMin": 90,
+      "breakMin": 15,
+      "cycles": 2,
+      "icon": "brain"
+    },
+    {
+      "id": "exam",
+      "label": "Exam Day",
+      "description": "Simulasi urutan ujian: L 30, R 60, W 60, S 15",
+      "studyMin": 0,
+      "breakMin": 10,
+      "cycles": 4,
+      "icon": "calendar"
+    },
+    {
+      "id": "custom",
+      "label": "Custom",
+      "description": "Atur sendiri panjang blok dan istirahat",
+      "studyMin": 45,
+      "breakMin": 10,
+      "cycles": 3,
+      "icon": "sliders"
+    }
+  ],
+  "examDay": {
+    "blocks": [
+      {
+        "subject": "Listening",
+        "minutes": 30
+      },
+      {
+        "subject": "Reading",
+        "minutes": 60
+      },
+      {
+        "subject": "Writing",
+        "minutes": 60
+      },
+      {
+        "subject": "Speaking",
+        "minutes": 15
+      }
+    ]
+  },
+  "timers": {
+    "exams": [
+      {
+        "id": "listening",
+        "label": "Listening",
+        "icon": "headphones",
+        "note": "30 menit, 40 soal. Versi komputer: 2 menit cek jawaban di akhir.",
+        "phases": [
+          {
+            "label": "Listening (4 bagian)",
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "reading",
+        "label": "Reading",
+        "icon": "book",
+        "note": "60 menit, 40 soal. Tidak ada waktu tambahan untuk memindah jawaban.",
+        "phases": [
+          {
+            "label": "Reading (3 passage)",
+            "minutes": 60
+          }
+        ]
+      },
+      {
+        "id": "writing",
+        "label": "Writing",
+        "icon": "pen",
+        "note": "60 menit total: Task 1 ±20 menit (150 kata), Task 2 ±40 menit (250 kata).",
+        "phases": [
+          {
+            "label": "Task 1",
+            "minutes": 20
+          },
+          {
+            "label": "Task 2",
+            "minutes": 40
+          }
+        ]
+      },
+      {
+        "id": "speaking",
+        "label": "Speaking",
+        "icon": "mic",
+        "note": "11–14 menit: Part 1 4–5 m, Part 2 3–4 m (1 m persiapan + 2 m bicara), Part 3 4–5 m.",
+        "phases": [
+          {
+            "label": "Part 1 — Interview",
+            "minutes": 5
+          },
+          {
+            "label": "Part 2 — Persiapan",
+            "minutes": 1
+          },
+          {
+            "label": "Part 2 — Long turn",
+            "minutes": 2
+          },
+          {
+            "label": "Part 3 — Diskusi",
+            "minutes": 5
+          }
+        ]
+      }
+    ],
+    "defaultExam": "writing",
+    "pomodoro": {
+      "focus": 25,
+      "rest": 5
+    }
+  },
+  "score": {
+    "min": 0,
+    "max": 9,
+    "step": 0.5,
+    "aggregate": "average",
+    "target": 7,
+    "targetMin": 4,
+    "targetFrom": 5
+  },
+  "srs": {
+    "intervals": [
+      0,
+      1,
+      2,
+      4,
+      7,
+      14,
+      30
+    ],
+    "newPerDay": 15
+  },
+  "writing": {
+    "label": "Latihan Writing",
+    "tasks": [
+      {
+        "id": "1",
+        "label": "Task 1 (150)",
+        "words": 150
+      },
+      {
+        "id": "2",
+        "label": "Task 2 (250)",
+        "words": 250
+      }
+    ],
+    "defaultTask": "2"
+  },
+  "library": {
+    "exclude": [
+      "_ielts_fortress",
+      "_studio",
+      "_lockdown",
+      "_grammar_reset",
+      "b.nemo"
+    ],
+    "excludeFiles": "^cara_pakai_ielts_"
+  },
+  "web": {
+    "allowDomains": [
+      "engnovate.com",
+      "ielts.org",
+      "britishcouncil.org",
+      "takeielts.britishcouncil.org",
+      "ieltsadvantage.com",
+      "ielts-simon.com",
+      "ieltsliz.com",
+      "cambridgeenglish.org",
+      "idp.com",
+      "ielts.idp.com",
+      "dictionary.cambridge.org",
+      "oxfordlearnersdictionaries.com",
+      "youglish.com",
+      "claude.ai",
+      "youtube.com",
+      "google.com",
+      "ted.com",
+      "merriam-webster.com",
+      "collinsdictionary.com",
+      "ldoceonline.com",
+      "thesaurus.com",
+      "wikipedia.org",
+      "ielts-mentor.com",
+      "ieltsonlinetests.com",
+      "quizlet.com",
+      "deepl.com",
+      "britishcouncil.id",
+      "gelielts.com",
+      "roadtoielts.com",
+      "clarityenglish.com",
+      "ieltslizstore.com"
+    ],
+    "channels": [
+      {
+        "id": "UCXg7gy4XmPZEGr4kumPNGyQ",
+        "handle": "ieltsadvantage",
+        "name": "IELTS Advantage"
+      },
+      {
+        "id": "UCKPpfQUSfHhesyjbskDKSEg",
+        "handle": "ieltsliz",
+        "name": "IELTS Liz"
+      },
+      {
+        "id": "UCglDIsg_Z9mE2oT9hsrbzFA",
+        "handle": "e2ielts",
+        "name": "E2 IELTS"
+      },
+      {
+        "id": "UCcZJFoCjX0S9N4Gcn5tD3SA",
+        "handle": "ieltsofficial",
+        "name": "IELTS Official"
+      },
+      {
+        "id": "UCOtnu-KKoAbN47IuYMeDPOg",
+        "handle": "britishcouncilenglish",
+        "name": "British Council | English (LearnEnglish)"
+      },
+      {
+        "id": "UCpPo_0b7_nvXYBy6EbbMC5A",
+        "handle": "britishcouncil",
+        "name": "British Council"
+      },
+      {
+        "id": "UCnXqRankqlC47qzXcYMazKA",
+        "handle": "cambridgeenglishtv",
+        "name": "English with Cambridge"
+      },
+      {
+        "id": "UC9-5oT15dxc81MI-pUui3Ww",
+        "handle": "learnenglishwithcambridge",
+        "name": "Learn English with Cambridge"
+      },
+      {
+        "id": "UC39W_uzNjIAIYrimiKkI-rA",
+        "handle": "ieltsdaily",
+        "name": "IELTS Daily"
+      },
+      {
+        "id": "UCiVm8XcbwS8-pcDEa5lFXIA",
+        "handle": "englishspeakingsuccess",
+        "name": "English Speaking Success (Keith O’Hare)"
+      }
+    ],
+    "quickLinks": [
+      {
+        "name": "Engnovate",
+        "url": "https://engnovate.com/",
+        "desc": "Tes latihan IELTS lengkap"
+      },
+      {
+        "name": "IELTS.org",
+        "url": "https://ielts.org/",
+        "desc": "Situs resmi IELTS"
+      },
+      {
+        "name": "British Council",
+        "url": "https://takeielts.britishcouncil.org/take-ielts/prepare",
+        "desc": "Materi persiapan resmi"
+      },
+      {
+        "name": "IELTS Ready Premium",
+        "url": "https://britishcouncil.gelielts.com/login",
+        "desc": "Latihan gratis peserta tes British Council"
+      },
+      {
+        "name": "IELTS Advantage",
+        "url": "https://www.ieltsadvantage.com/",
+        "desc": "Kursus & artikel Chris Pell"
+      },
+      {
+        "name": "IELTS VIP (member)",
+        "url": "https://my.ieltsadvantage.com/",
+        "desc": "Area kursus VIP IELTS Advantage"
+      },
+      {
+        "name": "IELTS Liz",
+        "url": "https://ieltsliz.com/",
+        "desc": "Tips & latihan semua bagian IELTS"
+      },
+      {
+        "name": "Claude",
+        "url": "https://claude.ai/",
+        "desc": "Tanya jawab & cek tulisan"
+      },
+      {
+        "name": "Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/",
+        "desc": "Kamus & pelafalan"
+      },
+      {
+        "name": "YouGlish",
+        "url": "https://youglish.com/",
+        "desc": "Pelafalan dari video nyata"
+      },
+      {
+        "name": "YouTube (IELTS)",
+        "url": "https://www.youtube.com/@ieltsadvantage/videos",
+        "desc": "Hanya channel di allowlist"
+      },
+      {
+        "name": "Gmail",
+        "url": "https://mail.google.com/",
+        "desc": "Email (Google Chat diblokir)"
+      },
+      {
+        "name": "Google Docs",
+        "url": "https://docs.google.com/",
+        "desc": "Dokumen, Sheets, Slides"
+      },
+      {
+        "name": "Google Drive",
+        "url": "https://drive.google.com/",
+        "desc": "File di Drive"
+      },
+      {
+        "name": "Google Translate",
+        "url": "https://translate.google.com/",
+        "desc": "Terjemahan & input suara"
+      },
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com/app",
+        "desc": "Asisten AI Google"
+      },
+      {
+        "name": "Google Meet",
+        "url": "https://meet.google.com/",
+        "desc": "Kelas & speaking partner"
+      },
+      {
+        "name": "Google Search",
+        "url": "https://www.google.com/",
+        "desc": "Web, gambar, video, berita, Mode AI (SafeSearch)"
+      },
+      {
+        "name": "TED",
+        "url": "https://www.ted.com/talks",
+        "desc": "Latihan listening"
+      },
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/",
+        "desc": "Bacaan akademik"
+      },
+      {
+        "name": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/",
+        "desc": "Kamus & thesaurus"
+      }
+    ],
+    "embedSites": [
+      "britishcouncil.org",
+      "britishcouncil.id",
+      "gelielts.com",
+      "roadtoielts.com",
+      "clarityenglish.com",
+      "ieltsliz.com",
+      "ieltslizstore.com",
+      "ieltsadvantage.com",
+      "ielts.org",
+      "idp.com",
+      "cambridgeenglish.org",
+      "engnovate.com",
+      "ielts-simon.com"
+    ],
+    "youtubeHome": "IELTS",
+    "timeUrls": [
+      "https://www.ielts.org/",
+      "https://www.britishcouncil.org/",
+      "https://claude.ai/"
+    ],
+    "unblock": [],
+    "block": [],
+    "googleExtra": []
+  },
+  "apps": {
+    "hide": [],
+    "off": [],
+    "desc": {
+      "excel": "Tabel & data Task 1",
+      "zoom": "Kelas & speaking partner"
+    },
+    "extra": []
+  },
+  "accounts": [
+    {
+      "id": "google",
+      "name": "Google / Gmail",
+      "desc": "Sekali login di sini, Gemini, Meet, Translate, Docs & Drive ikut masuk.",
+      "url": "https://accounts.google.com/ServiceLogin?service=mail&continue=https%3A%2F%2Fmail.google.com%2Fmail%2F",
+      "color": "#ea4335",
+      "probe": [
+        {
+          "domain": "google.com",
+          "names": [
+            "__Secure-1PSID",
+            "__Secure-3PSID",
+            "SID"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "desc": "Video IELTS Advantage. Pakai akun Google yang sama (biasanya otomatis ikut login).",
+      "url": "https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com%2F",
+      "color": "#ff0000",
+      "probe": [
+        {
+          "domain": "youtube.com",
+          "names": [
+            "LOGIN_INFO",
+            "__Secure-1PSID",
+            "SID"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engnovate",
+      "name": "Engnovate",
+      "desc": "Tes latihan IELTS. Pilih \"Fast sign in with Google\".",
+      "url": "https://engnovate.com/learner-login/",
+      "color": "#6d28d9",
+      "probe": [
+        {
+          "domain": "engnovate.com",
+          "names": [
+            "wordpress_logged_in"
+          ],
+          "prefix": true
+        }
+      ]
+    }
+  ],
+  "lock": {
+    "minMinutes": 60,
+    "cooldownHours": 6,
+    "extensions": [
+      15,
+      30,
+      60
+    ]
+  }
+}

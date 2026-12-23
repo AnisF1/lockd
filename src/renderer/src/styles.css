@@ -1,0 +1,210 @@
+@import 'tailwindcss';
+/* Disebut langsung: versi web di-build dari folder lain, jadi Tailwind tidak menemukannya sendiri. */
+@source './';
+/* Inter hanya subset Latin & Latin-ext (teks Indonesia/Inggris). Subset Kiril, Yunani, Vietnam tidak dibawa:
+   huruf di luar rentang ini tetap tampil lewat Segoe UI. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@custom-variant light (&:where(.light, .light *));
+@custom-variant dark (&:not(:where(.light, .light *)));
+/* Layar pendek (1366x768 sampai 1440x900): menu samping dipadatkan supaya semua isinya muat tanpa digulir. */
+@custom-variant pendek (@media (max-height: 920px));
+
+@theme {
+  --font-sans: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-title: 28px;
+  --text-title--line-height: 36px;
+  --text-display: 40px;
+  --text-display--line-height: 48px;
+  --radius-xl: 12px;
+  --radius-2xl: 18px;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-900: var(--brand-900);
+}
+
+/* Netral dengan sedikit rona ungu, satu aksen (lib/theme.ts memasang aksen pilihan). Semua pasangan teks ≥ WCAG AA. */
+:root {
+  --brand-200: oklch(87% 0.065 274.039);
+  --brand-300: oklch(78.5% 0.115 274.713);
+  --brand-400: oklch(67.3% 0.182 276.935);
+  --brand-500: oklch(58.5% 0.233 277.117);
+  --brand-600: oklch(51.1% 0.262 276.966);
+  --brand-700: oklch(45.7% 0.24 277.023);
+  --brand-900: oklch(35.9% 0.144 278.697);
+  --accent-line: #818cf8;
+  --bg: #0b0b11;
+  --surface: #14141c;
+  --surface-2: #1f1f2b;
+  --line: #282836;
+  --fg: #f4f4f8;
+  --muted: #a3a3b8;
+  --accent: #6366f1;
+  --accent-strong: #4f46e5;
+  --accent-text: #a5b4fc;
+  --accent-soft: rgb(99 102 241 / 0.14);
+  --danger: #fca5a5;
+  --danger-soft: rgb(239 68 68 / 0.14);
+  --warn: #fcd34d;
+  --warn-soft: rgb(245 158 11 / 0.14);
+  --ok: #6ee7b7;
+  --ok-soft: rgb(16 185 129 / 0.14);
+  --kilau: rgb(255 255 255 / 0.05);
+  --bayang: 0 1px 2px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+.light {
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --surface-2: #f0f0f5;
+  --line: #e3e3ec;
+  --fg: #15151d;
+  --muted: #565668;
+  --accent: #6366f1;
+  --accent-strong: #4f46e5;
+  --accent-text: #4338ca;
+  --accent-soft: rgb(99 102 241 / 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgb(239 68 68 / 0.1);
+  --warn: #92400e;
+  --warn-soft: rgb(245 158 11 / 0.12);
+  --ok: #036c4e;
+  --ok-soft: rgb(16 185 129 / 0.1);
+  --kilau: transparent;
+  --bayang: 0 1px 2px rgb(20 20 40 / 0.05), 0 4px 16px rgb(20 20 40 / 0.03);
+  color-scheme: light;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; -webkit-font-smoothing: antialiased; user-select: none; overflow: hidden; }
+input, textarea, [contenteditable], .selectable { user-select: text; }
+*:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Isian di dalam kotak yang sudah menyala sendiri saat diisi: satu cincin cukup. */
+.isian:focus-visible { outline: none; }
+/* Kotak centang dan penggeser mengikuti tema, bukan bawaan Windows. */
+input[type='checkbox']:not(.sr-only) { appearance: none; flex-shrink: 0; border: 1.5px solid color-mix(in srgb, var(--muted) 70%, transparent); border-radius: 6px; background: transparent center / 78% no-repeat; cursor: pointer; transition: background-color 120ms, border-color 120ms; }
+input[type='checkbox']:not(.sr-only):hover { border-color: var(--accent); }
+input[type='checkbox']:not(.sr-only):checked { border-color: var(--accent-strong); background-color: var(--accent-strong); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+input[type='range'] { appearance: none; height: 6px; border-radius: 99px; background: var(--surface-2); cursor: pointer; }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--accent); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }
+.tabular { font-variant-numeric: tabular-nums; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+.animate-in { animation: fade-in 200ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .animate-in { animation: none; } }
+
+/* ---------- permukaan ---------- */
+.kartu { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--bayang), inset 0 1px 0 var(--kilau); }
+.kartu-aksen { background: linear-gradient(135deg, color-mix(in oklch, var(--accent-strong) 92%, white 0%), color-mix(in oklch, var(--accent-strong) 70%, #1b1036)); color: #fff; border: 0; border-radius: 18px; }
+button.kartu, a.kartu { transition: border-color 150ms ease, transform 150ms ease; }
+button.kartu:hover, a.kartu:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.sorot { background-image: radial-gradient(110% 55% at 50% 0%, var(--accent-soft), transparent); }
+.angka { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* ---------- gerak: pendek, sekali jalan, dan mati total di mode hemat ---------- */
+@keyframes muncul { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes naik { from { opacity: 0; transform: translateY(28px) scale(0.98) } to { opacity: 1; transform: none } }
+@keyframes denyut { 0%, 100% { transform: scale(1) } 40% { transform: scale(1.12) } }
+@keyframes goyang { 0%, 100% { transform: none } 20%, 60% { transform: translateX(-6px) } 40%, 80% { transform: translateX(6px) } }
+@keyframes melayang { 0% { opacity: 0; transform: translateY(6px) } 20% { opacity: 1 } 100% { opacity: 0; transform: translateY(-28px) } }
+.muncul { animation: muncul 260ms cubic-bezier(.2,.8,.2,1) both; }
+.naik { animation: naik 280ms cubic-bezier(.2,.8,.2,1) both; }
+.denyut { animation: denyut 420ms ease-out; }
+.goyang { animation: goyang 360ms ease-in-out; }
+.melayang { animation: melayang 900ms ease-out both; }
+.susul > * { animation: muncul 320ms cubic-bezier(.2,.8,.2,1) both; }
+.susul > *:nth-child(2) { animation-delay: 30ms } .susul > *:nth-child(3) { animation-delay: 60ms } .susul > *:nth-child(4) { animation-delay: 90ms }
+.susul > *:nth-child(5) { animation-delay: 120ms } .susul > *:nth-child(6) { animation-delay: 150ms } .susul > *:nth-child(n+7) { animation-delay: 180ms }
+@media (prefers-reduced-motion: reduce) { .muncul, .naik, .denyut, .goyang, .susul > * { animation: none; } }
+/* Laptop hemat: tanpa animasi, tanpa blur, tanpa bayangan. Tampilan dan fiturnya tetap sama. */
+html[data-hemat] *, html[data-hemat] *::before, html[data-hemat] *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0ms !important; backdrop-filter: none !important; }
+html[data-hemat] .animate-spin { animation-duration: 1.2s !important; animation-iteration-count: infinite !important; }
+html[data-hemat] .kartu { box-shadow: none; }
+
+/* ---------- layar sempit: jendela app yang dikecilkan dan demo web di HP ---------- */
+@media (width < 40rem) {
+  main .grid > * { min-width: 0; }
+  main table { display: block; overflow-x: auto; }
+  main [role='radiogroup'] { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  main [role='radiogroup'] > button { flex: none; white-space: nowrap; }
+}
+
+/* ---------- petak widget ---------- */
+.petak { display: grid; gap: 16px; grid-auto-rows: 148px; grid-auto-flow: dense; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.petak.atur > * > [inert] h2, .petak.atur > * > [inert] header, .petak.atur > * > [inert] .kepala { visibility: hidden; }
+.petak > * { grid-column: span 1; grid-row: span var(--b, 1); min-width: 0; }
+@container isi (min-width: 640px) { .petak { grid-template-columns: repeat(2, minmax(0, 1fr)); } .petak > * { grid-column: span min(var(--k, 1), 2); } }
+@container isi (min-width: 1000px) { .petak { grid-template-columns: repeat(4, minmax(0, 1fr)); } .petak > * { grid-column: span var(--k, 1); } }
+
+/* ---------- jendela shell (dock, pengalih, penanda istirahat) ---------- */
+html[data-view='dock'] body,
+html[data-view='switcher'] body,
+html[data-view='breakpill'] body { background: transparent; }
+html[data-view='backdrop'] body, html[data-view='backdrop-blank'] body { background: #070b16; }
+.drag { -webkit-app-region: drag; }
+.no-drag, .drag button, .drag input, .drag a { -webkit-app-region: no-drag; }
+/* Hampir pejal: jendela shell transparan tidak bisa mem-blur isi di belakangnya, jadi teks app
+   di belakang panel (dock, Alt+Tab) tidak boleh ikut terlihat dan bertumpuk dengan isi panel. */
+.glass {
+  background: rgb(20 20 28 / 0.98);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 12px 48px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+.wallpaper {
+  background:
+    radial-gradient(1200px 700px at 12% -10%, color-mix(in srgb, var(--accent-strong) 38%, transparent), transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, color-mix(in srgb, var(--accent-strong) 20%, transparent), transparent 60%),
+    #0b0b11;
+}
+.tile { transition: transform 150ms ease, background-color 150ms ease; }
+.tile:hover { transform: translateY(-2px); }
+.tile:active { transform: translateY(0) scale(0.98); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.98) } to { opacity: 1; transform: none } }
+.animate-pop { animation: pop-in 160ms cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .animate-pop, .tile { animation: none; transition: none; } }

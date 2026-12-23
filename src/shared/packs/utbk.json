@@ -1,0 +1,589 @@
+{
+ "terms": {
+  "subject": "subtes",
+  "score": "skor",
+  "overall": "rata-rata",
+  "exam": "UTBK"
+ },
+ "text": {
+  "greeting": "Siap fokus belajar UTBK?",
+  "targetTitle": "Target UTBK",
+  "commitment": "Saya berkomitmen belajar UTBK selama {jam} jam",
+  "scoreTab": "Skor tryout",
+  "placeholders": {
+   "errorSource": "Tryout 3 no. 14",
+   "errorMine": "C",
+   "errorRight": "E",
+   "errorWhy": "Tidak menghitung kasus negatif",
+   "errorRule": "Cek semua kasus sebelum memilih",
+   "scoreSource": "Tryout nasional 3",
+   "scoreEmpty": "Catat hasil tryout per subtes di samping.",
+   "scoreRawHint": "Perkiraan proporsional 0-1000. Skor UTBK asli memakai pembobotan soal (IRT), jadi bisa berbeda.",
+   "goal": "Contoh: 40 soal PK + catat semua yang salah",
+   "cardFront": "Jumlah n suku pertama deret aritmetika",
+   "cardBack": "n/2 (2a + (n - 1)b)",
+   "cardExample": "1+2+...+10 = 55",
+   "cardTopic": "Barisan & deret",
+   "domain": "snpmb.id",
+   "note": "Rumus, pola soal, jebakan..."
+  }
+ },
+ "subjects": [
+  {
+   "id": "PU",
+   "label": "Penalaran Umum",
+   "short": "PU",
+   "color": "#2f86eb",
+   "scored": true,
+   "errorCategories": [
+    "Silogisme",
+    "Sebab-akibat",
+    "Pola bilangan",
+    "Tabel & grafik",
+    "Salah baca soal",
+    "Terkecoh pilihan",
+    "Waktu habis",
+    "Konsep belum paham"
+   ],
+   "raw": {
+    "total": 30
+   }
+  },
+  {
+   "id": "PPU",
+   "label": "Pengetahuan & Pemahaman Umum",
+   "short": "PP",
+   "color": "#0a9d74",
+   "scored": true,
+   "errorCategories": [
+    "Makna kata",
+    "Hubungan kata",
+    "Ide pokok",
+    "Kalimat efektif",
+    "Salah baca soal",
+    "Terkecoh pilihan",
+    "Waktu habis"
+   ],
+   "raw": {
+    "total": 20
+   }
+  },
+  {
+   "id": "PBM",
+   "label": "Pemahaman Bacaan & Menulis",
+   "short": "PB",
+   "color": "#cc7a00",
+   "scored": true,
+   "errorCategories": [
+    "Ejaan (EYD)",
+    "Tanda baca",
+    "Konjungsi",
+    "Kepaduan paragraf",
+    "Simpulan",
+    "Waktu habis"
+   ],
+   "raw": {
+    "total": 20
+   }
+  },
+  {
+   "id": "PK",
+   "label": "Pengetahuan Kuantitatif",
+   "short": "PK",
+   "color": "#dd4f8b",
+   "scored": true,
+   "errorCategories": [
+    "Aljabar",
+    "Geometri",
+    "Statistika",
+    "Peluang",
+    "Kecukupan data",
+    "Salah hitung",
+    "Waktu habis"
+   ],
+   "raw": {
+    "total": 20
+   }
+  },
+  {
+   "id": "LIP",
+   "label": "Literasi Ilmu Pengetahuan",
+   "short": "LI",
+   "color": "#8b6cf0",
+   "scored": true,
+   "errorCategories": [
+    "Membaca data",
+    "Hubungan sebab-akibat",
+    "Simpulan bacaan",
+    "Konsep belum paham",
+    "Waktu habis"
+   ],
+   "raw": {
+    "total": 30
+   }
+  },
+  {
+   "id": "LBE",
+   "label": "Literasi Bahasa Inggris",
+   "short": "LE",
+   "color": "#5b8c1f",
+   "scored": true,
+   "errorCategories": [
+    "Main idea",
+    "Inference",
+    "Vocabulary",
+    "Author purpose",
+    "Waktu habis"
+   ],
+   "raw": {
+    "total": 20
+   }
+  },
+  {
+   "id": "PM",
+   "label": "Penalaran Matematika",
+   "short": "PM",
+   "color": "#0891b2",
+   "scored": true,
+   "errorCategories": [
+    "Memodelkan soal cerita",
+    "Fungsi",
+    "Geometri",
+    "Peluang & statistika",
+    "Salah hitung",
+    "Waktu habis"
+   ],
+   "raw": {
+    "total": 20
+   }
+  }
+ ],
+ "defaults": {
+  "planSubjects": [
+   "PU",
+   "PK",
+   "LIP",
+   "PM"
+  ],
+  "mistakeSubject": "PK",
+  "scoreSubject": "PU"
+ },
+ "presets": [
+  {
+   "id": "pomodoro",
+   "label": "Pomodoro 50/10",
+   "description": "Blok 50 menit, istirahat 10 menit",
+   "studyMin": 50,
+   "breakMin": 10,
+   "cycles": 2,
+   "icon": "timer"
+  },
+  {
+   "id": "deep",
+   "label": "Deep 90/15",
+   "description": "Fokus panjang 90 menit, istirahat 15 menit",
+   "studyMin": 90,
+   "breakMin": 15,
+   "cycles": 2,
+   "icon": "brain"
+  },
+  {
+   "id": "exam",
+   "label": "Simulasi UTBK",
+   "description": "TPS 90 menit, lalu literasi & penalaran matematika",
+   "studyMin": 0,
+   "breakMin": 5,
+   "cycles": 3,
+   "icon": "calendar"
+  },
+  {
+   "id": "custom",
+   "label": "Susun sendiri",
+   "description": "Atur sendiri panjang blok dan istirahat",
+   "studyMin": 45,
+   "breakMin": 10,
+   "cycles": 3,
+   "icon": "sliders"
+  }
+ ],
+ "examDay": {
+  "blocks": [
+   {
+    "subject": "PU",
+    "minutes": 90
+   },
+   {
+    "subject": "LIP",
+    "minutes": 43
+   },
+   {
+    "subject": "LBE",
+    "minutes": 20
+   },
+   {
+    "subject": "PM",
+    "minutes": 43
+   }
+  ]
+ },
+ "timers": {
+  "exams": [
+   {
+    "id": "tps",
+    "label": "TPS",
+    "icon": "brain",
+    "note": "90 soal. Waktu per subtes mengikuti UTBK 2026; cek snpmb.id untuk 2027.",
+    "phases": [
+     {
+      "label": "Penalaran Umum (30 soal)",
+      "minutes": 30
+     },
+     {
+      "label": "Pengetahuan & Pemahaman Umum (20)",
+      "minutes": 15
+     },
+     {
+      "label": "Pemahaman Bacaan & Menulis (20)",
+      "minutes": 25
+     },
+     {
+      "label": "Pengetahuan Kuantitatif (20)",
+      "minutes": 20
+     }
+    ]
+   },
+   {
+    "id": "literasi",
+    "label": "Literasi & PM",
+    "icon": "book",
+    "note": "70 soal. Waktu per subtes mengikuti UTBK 2026; cek snpmb.id untuk 2027.",
+    "phases": [
+     {
+      "label": "Literasi Ilmu Pengetahuan (30)",
+      "minutes": 42.5
+     },
+     {
+      "label": "Literasi Bahasa Inggris (20)",
+      "minutes": 20
+     },
+     {
+      "label": "Penalaran Matematika (20)",
+      "minutes": 42.5
+     }
+    ]
+   },
+   {
+    "id": "pk",
+    "label": "Drill PK",
+    "icon": "calculator",
+    "note": "20 soal, 20 menit: 1 menit per soal.",
+    "phases": [
+     {
+      "label": "Pengetahuan Kuantitatif",
+      "minutes": 20
+     }
+    ]
+   }
+  ],
+  "defaultExam": "tps",
+  "pomodoro": {
+   "focus": 25,
+   "rest": 5
+  }
+ },
+ "score": {
+  "min": 0,
+  "max": 1000,
+  "step": 1,
+  "aggregate": "average",
+  "target": 700,
+  "targetMin": 300,
+  "targetFrom": 500
+ },
+ "writing": {
+  "label": "Latihan menulis",
+  "tasks": [
+   {
+    "id": "1",
+    "label": "Rangkuman (100)",
+    "words": 100
+   },
+   {
+    "id": "2",
+    "label": "Esai motivasi (300)",
+    "words": 300
+   }
+  ],
+  "defaultTask": "1"
+ },
+ "app": {
+  "topic": "UTBK"
+ },
+ "decks": [
+  {
+   "id": "rumus",
+   "label": "Rumus",
+   "hint": "Tulis rumusnya sebelum membalik",
+   "tone": "accent",
+   "cards": [
+    {
+     "topic": "Barisan & deret",
+     "front": "Suku ke-n barisan aritmetika",
+     "back": "a + (n - 1)b"
+    },
+    {
+     "topic": "Barisan & deret",
+     "front": "Jumlah n suku pertama deret aritmetika",
+     "back": "n/2 (2a + (n - 1)b)"
+    },
+    {
+     "topic": "Barisan & deret",
+     "front": "Suku ke-n barisan geometri",
+     "back": "a r^(n-1)"
+    },
+    {
+     "topic": "Barisan & deret",
+     "front": "Jumlah deret geometri tak hingga (|r| < 1)",
+     "back": "a / (1 - r)"
+    },
+    {
+     "topic": "Aljabar",
+     "front": "Jumlah akar persamaan ax² + bx + c = 0",
+     "back": "-b/a"
+    },
+    {
+     "topic": "Aljabar",
+     "front": "Hasil kali akar persamaan ax² + bx + c = 0",
+     "back": "c/a"
+    },
+    {
+     "topic": "Aljabar",
+     "front": "Diskriminan",
+     "back": "b² - 4ac",
+     "ex": "D > 0 dua akar real, D = 0 akar kembar, D < 0 tidak ada akar real"
+    },
+    {
+     "topic": "Aljabar",
+     "front": "a² - b²",
+     "back": "(a - b)(a + b)"
+    },
+    {
+     "topic": "Aljabar",
+     "front": "log a + log b",
+     "back": "log ab"
+    },
+    {
+     "topic": "Peluang & statistika",
+     "front": "Permutasi r dari n",
+     "back": "n! / (n - r)!",
+     "ex": "Urutan diperhatikan"
+    },
+    {
+     "topic": "Peluang & statistika",
+     "front": "Kombinasi r dari n",
+     "back": "n! / (r!(n - r)!)",
+     "ex": "Urutan tidak diperhatikan"
+    },
+    {
+     "topic": "Peluang & statistika",
+     "front": "Peluang A atau B",
+     "back": "P(A) + P(B) - P(A dan B)"
+    },
+    {
+     "topic": "Peluang & statistika",
+     "front": "Rata-rata gabungan dua kelompok",
+     "back": "(n1 x1 + n2 x2) / (n1 + n2)"
+    },
+    {
+     "topic": "Geometri",
+     "front": "Luas segitiga sama sisi bersisi s",
+     "back": "(s²/4) √3"
+    },
+    {
+     "topic": "Geometri",
+     "front": "Luas juring bersudut θ derajat",
+     "back": "(θ/360) π r²"
+    },
+    {
+     "topic": "Geometri",
+     "front": "Volume kerucut",
+     "back": "(1/3) π r² t"
+    },
+    {
+     "topic": "Geometri",
+     "front": "Jarak dua titik",
+     "back": "√((x2 - x1)² + (y2 - y1)²)"
+    },
+    {
+     "topic": "Geometri",
+     "front": "Gradien garis tegak lurus dengan gradien m",
+     "back": "-1/m"
+    }
+   ]
+  },
+  {
+   "id": "kata",
+   "label": "Kata & ejaan",
+   "hint": "Sebutkan arti atau bentuk bakunya",
+   "tone": "ok",
+   "cards": [
+    {
+     "topic": "Kata baku",
+     "front": "apotik",
+     "back": "apotek"
+    },
+    {
+     "topic": "Kata baku",
+     "front": "resiko",
+     "back": "risiko"
+    },
+    {
+     "topic": "Kata baku",
+     "front": "analisa",
+     "back": "analisis"
+    },
+    {
+     "topic": "Kata baku",
+     "front": "praktek",
+     "back": "praktik"
+    },
+    {
+     "topic": "Kata baku",
+     "front": "ijin",
+     "back": "izin"
+    },
+    {
+     "topic": "Kata baku",
+     "front": "nafas",
+     "back": "napas"
+    },
+    {
+     "topic": "Kata baku",
+     "front": "sekedar",
+     "back": "sekadar"
+    },
+    {
+     "topic": "Kata baku",
+     "front": "hakekat",
+     "back": "hakikat"
+    },
+    {
+     "topic": "Makna kata",
+     "front": "komprehensif",
+     "back": "menyeluruh, lengkap"
+    },
+    {
+     "topic": "Makna kata",
+     "front": "ambigu",
+     "back": "bermakna ganda"
+    },
+    {
+     "topic": "Makna kata",
+     "front": "signifikan",
+     "back": "penting, berarti"
+    },
+    {
+     "topic": "Makna kata",
+     "front": "implisit",
+     "back": "tersirat"
+    },
+    {
+     "topic": "Makna kata",
+     "front": "eksplisit",
+     "back": "tersurat, jelas dinyatakan"
+    },
+    {
+     "topic": "Makna kata",
+     "front": "korelasi",
+     "back": "hubungan timbal balik"
+    },
+    {
+     "topic": "Makna kata",
+     "front": "kontradiktif",
+     "back": "bertentangan"
+    },
+    {
+     "topic": "Makna kata",
+     "front": "relevan",
+     "back": "berkaitan, bersangkut-paut"
+    }
+   ]
+  }
+ ],
+ "strategies": {
+  "label": "Strategi",
+  "names": {},
+  "items": [
+   {
+    "id": "pu",
+    "skill": "PU",
+    "title": "Silogisme & penarikan simpulan",
+    "m": "silogisme|penalaran umum|logika|simpulan",
+    "formula": "Tulis premis dalam simbol → cari istilah penengah → tarik simpulan",
+    "hacks": [
+     "Semua A adalah B TIDAK sama dengan semua B adalah A.",
+     "Beberapa berarti minimal satu, belum tentu semua.",
+     "Kontraposisi selalu setara: jika P maka Q = jika bukan Q maka bukan P."
+    ],
+    "trap": "Memakai pengetahuan umum, bukan isi premis.",
+    "drill": "10 silogisme dalam 8 menit, tulis simbolnya."
+   },
+   {
+    "id": "pk",
+    "skill": "PK",
+    "title": "Pengetahuan kuantitatif",
+    "m": "kuantitatif|aljabar|aritmetika|bilangan|kecukupan data",
+    "formula": "Baca yang ditanya → coba angka mudah → eliminasi → hitung bila perlu",
+    "hacks": [
+     "Untuk soal perbandingan P dan Q, uji 0, 1, -1, dan pecahan.",
+     "Kecukupan data: uji tiap pernyataan sendiri dulu, baru digabung.",
+     "Lewati soal yang belum terbayang dalam 20 detik."
+    ],
+    "trap": "Lupa mengecek bilangan negatif, nol, dan pecahan.",
+    "drill": "20 soal, 20 menit, tanpa kalkulator."
+   },
+   {
+    "id": "pm",
+    "skill": "PM",
+    "title": "Penalaran matematika",
+    "m": "penalaran matematika|soal cerita|\\bPM\\b",
+    "formula": "Cari yang ditanya → beri nama variabel → tulis persamaan → hitung → cek satuan",
+    "hacks": [
+     "Gambar situasinya sebelum menulis persamaan.",
+     "Buang informasi yang tidak dipakai.",
+     "Periksa jawaban dengan memasukkannya kembali ke cerita."
+    ],
+    "trap": "Langsung menghitung semua angka yang terlihat.",
+    "drill": "Ubah 5 soal cerita jadi persamaan tanpa menyelesaikannya."
+   },
+   {
+    "id": "lit",
+    "skill": "LI",
+    "title": "Membaca data & bacaan ilmiah",
+    "m": "literasi|bacaan|teks|ilmu pengetahuan",
+    "formula": "Baca pertanyaan → pindai paragraf → cari bukti kalimatnya",
+    "hacks": [
+     "Jawaban harus punya bukti di teks atau tabel.",
+     "Waspadai kata selalu, hanya, dan pasti.",
+     "Baca judul, sumbu, dan satuan grafik sebelum angkanya."
+    ],
+    "trap": "Memilih pernyataan yang benar secara umum tapi tidak ada di teks.",
+    "drill": "Tandai kalimat bukti untuk 10 jawaban."
+   },
+   {
+    "id": "lbe",
+    "skill": "LE",
+    "title": "Reading bahasa Inggris",
+    "m": "english|inggris|reading",
+    "formula": "Main idea dulu → kata kunci soal → cari parafrasenya",
+    "hacks": [
+     "Main idea biasanya di awal atau akhir paragraf.",
+     "Tebak arti kata dari kalimat di sekitarnya.",
+     "Inference = pasti benar bila teksnya benar."
+    ],
+    "trap": "Memilih pilihan yang mengulang kata persis dari teks.",
+    "drill": "Satu bacaan: tulis main idea tiap paragraf dalam 5 kata."
+   }
+  ]
+ }
+}

@@ -1,0 +1,955 @@
+{
+  "schema": 1,
+  "app": {
+    "name": "Lockd",
+    "short": "Lockd",
+    "topic": "apa saja",
+    "description": "Kunci fokus. Naik level.",
+    "slug": "lockd",
+    "dataFolder": "LockdStudy",
+    "projectFolder": "_lockd",
+    "appId": "local.lockdstudy.app"
+  },
+  "theme": {
+    "accent": "violet",
+    "mode": "dark"
+  },
+  "terms": {
+    "subject": "subjek",
+    "score": "nilai",
+    "overall": "rata-rata",
+    "exam": "ujian"
+  },
+  "text": {
+    "greeting": "Siap fokus belajar?",
+    "targetTitle": "Target belajar",
+    "commitment": "Saya berkomitmen belajar dengan fokus selama {jam} jam"
+  },
+  "subjects": [
+    {
+      "id": "Teori",
+      "label": "Teori",
+      "short": "T",
+      "color": "#2f86eb",
+      "scored": true,
+      "errorCategories": [
+        "Konsep belum paham",
+        "Lupa definisi",
+        "Tertukar dengan konsep lain",
+        "Salah baca soal"
+      ]
+    },
+    {
+      "id": "Latihan",
+      "label": "Latihan",
+      "short": "L",
+      "color": "#0a9d74",
+      "scored": true,
+      "errorCategories": [
+        "Salah hitung",
+        "Salah langkah",
+        "Waktu habis",
+        "Salah baca soal",
+        "Lupa rumus"
+      ]
+    },
+    {
+      "id": "Hafalan",
+      "label": "Hafalan",
+      "short": "H",
+      "color": "#cc7a00",
+      "scored": true,
+      "errorCategories": [
+        "Lupa total",
+        "Tertukar",
+        "Ejaan",
+        "Urutan salah"
+      ]
+    },
+    {
+      "id": "Proyek",
+      "label": "Proyek",
+      "short": "P",
+      "color": "#8b6cf0",
+      "scored": false,
+      "errorCategories": [
+        "Kurang teliti",
+        "Salah rencana",
+        "Tidak diuji",
+        "Terlalu lama"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "pomodoro",
+      "label": "Pomodoro 50/10",
+      "description": "Blok 50 menit, istirahat 10 menit",
+      "studyMin": 50,
+      "breakMin": 10,
+      "cycles": 2,
+      "icon": "timer"
+    },
+    {
+      "id": "deep",
+      "label": "Deep 90/15",
+      "description": "Fokus panjang 90 menit, istirahat 15 menit",
+      "studyMin": 90,
+      "breakMin": 15,
+      "cycles": 2,
+      "icon": "brain"
+    },
+    {
+      "id": "exam",
+      "label": "Hari ujian",
+      "description": "Simulasi: Teori 60, Latihan 60, Hafalan 30",
+      "studyMin": 0,
+      "breakMin": 10,
+      "cycles": 3,
+      "icon": "calendar"
+    },
+    {
+      "id": "custom",
+      "label": "Susun sendiri",
+      "description": "Atur sendiri panjang blok dan istirahat",
+      "studyMin": 45,
+      "breakMin": 10,
+      "cycles": 3,
+      "icon": "sliders"
+    }
+  ],
+  "examDay": {
+    "blocks": [
+      {
+        "subject": "Teori",
+        "minutes": 60
+      },
+      {
+        "subject": "Latihan",
+        "minutes": 60
+      },
+      {
+        "subject": "Hafalan",
+        "minutes": 30
+      }
+    ]
+  },
+  "timers": {
+    "exams": [
+      {
+        "id": "kuis",
+        "label": "Kuis",
+        "icon": "zap",
+        "note": "20 menit, soal pendek.",
+        "phases": [
+          {
+            "label": "Kuis",
+            "minutes": 20
+          }
+        ]
+      },
+      {
+        "id": "ujian",
+        "label": "Ujian",
+        "icon": "book",
+        "note": "90 menit: 80 mengerjakan, 10 memeriksa ulang.",
+        "phases": [
+          {
+            "label": "Mengerjakan",
+            "minutes": 80
+          },
+          {
+            "label": "Memeriksa ulang",
+            "minutes": 10
+          }
+        ]
+      },
+      {
+        "id": "presentasi",
+        "label": "Presentasi",
+        "icon": "mic",
+        "note": "5 menit persiapan, 10 menit bicara.",
+        "phases": [
+          {
+            "label": "Persiapan",
+            "minutes": 5
+          },
+          {
+            "label": "Bicara",
+            "minutes": 10
+          }
+        ]
+      }
+    ],
+    "defaultExam": "ujian",
+    "pomodoro": {
+      "focus": 25,
+      "rest": 5
+    }
+  },
+  "score": {
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "aggregate": "average",
+    "target": 80,
+    "targetMin": 0,
+    "targetFrom": 50
+  },
+  "web": {
+    "allowDomains": [
+      "claude.ai",
+      "youtube.com",
+      "google.com",
+      "wikipedia.org",
+      "wiktionary.org",
+      "khanacademy.org",
+      "quizlet.com",
+      "deepl.com",
+      "coursera.org",
+      "edx.org",
+      "ted.com",
+      "kbbi.web.id",
+      "kemdikbud.go.id",
+      "kemdikdasmen.go.id",
+      "snpmb.id",
+      "zenius.net",
+      "ruangguru.com",
+      "pahamify.com",
+      "brainly.co.id",
+      "bkn.go.id",
+      "mkri.id",
+      "peraturan.go.id",
+      "wolframalpha.com",
+      "desmos.com",
+      "geogebra.org",
+      "phet.colorado.edu",
+      "openstax.org",
+      "ocw.mit.edu",
+      "brilliant.org",
+      "ielts.org",
+      "britishcouncil.org",
+      "ets.org",
+      "cambridge.org",
+      "oxfordlearnersdictionaries.com",
+      "merriam-webster.com",
+      "dictionary.com",
+      "bbc.co.uk",
+      "jisho.org",
+      "nhk.or.jp",
+      "quran.com",
+      "github.com",
+      "githubusercontent.com",
+      "stackoverflow.com",
+      "developer.mozilla.org",
+      "python.org",
+      "w3schools.com",
+      "freecodecamp.org",
+      "leetcode.com",
+      "hackerrank.com",
+      "roadmap.sh",
+      "npmjs.com",
+      "nodejs.org",
+      "react.dev",
+      "typescriptlang.org",
+      "petanikode.com",
+      "dicoding.com",
+      "cs50.harvard.edu",
+      "codepen.io",
+      "sqlzoo.net",
+      "kaggle.com",
+      "notion.so",
+      "ncbi.nlm.nih.gov",
+      "musictheory.net"
+    ],
+    "channels": [
+      {
+        "id": "UC4a-Gbdw7vOaccHmFo40b9g",
+        "handle": "khanacademy",
+        "name": "Khan Academy"
+      },
+      {
+        "id": "UCX6b17PVsYBQ0ip5gyeme-Q",
+        "handle": "crashcourse",
+        "name": "CrashCourse"
+      },
+      {
+        "id": "UCsooa4yRKGN_zEE8iknghZA",
+        "handle": "teded",
+        "name": "TED-Ed"
+      },
+      {
+        "id": "UCYO_jab_esuFRV4b17AJtAw",
+        "handle": "3blue1brown",
+        "name": "3Blue1Brown"
+      },
+      {
+        "id": "UCPFc7-vFol1QBMZxw62w_Hw",
+        "handle": "zeniuseducation",
+        "name": "Zenius"
+      },
+      {
+        "id": "UCkrZuwJ-mZ6qmDvRtivwn_A",
+        "handle": "ruangguruofficial",
+        "name": "Ruang Guru"
+      },
+      {
+        "id": "UCu0yQD7NFMyLu_-TmKa4Hqg",
+        "handle": "kokbisa",
+        "name": "Kok Bisa?"
+      },
+      {
+        "id": "UC8butISFwT-Wl7EV0hUK0BQ",
+        "handle": "freecodecamp",
+        "name": "freeCodeCamp.org"
+      },
+      {
+        "id": "UCcabW7890RKJzL968QWEykA",
+        "handle": "cs50",
+        "name": "CS50"
+      },
+      {
+        "id": "UCEBb1b_L6zDS3xTUrIALZOw",
+        "handle": "mitocw",
+        "name": "MIT OpenCourseWare"
+      },
+      {
+        "id": "UCHaHD477h-FeBbVh9Sh7syA",
+        "handle": "bbclearningenglish",
+        "name": "BBC Learning English"
+      },
+      {
+        "id": "UCb2GCoLSBXjmI_Qj1vk-44g",
+        "handle": "amoebasisters",
+        "name": "Amoeba Sisters"
+      },
+      {
+        "id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+        "handle": "veritasium",
+        "name": "Veritasium"
+      },
+      {
+        "id": "UCsXVk37bltHxD1rDPwtNM8Q",
+        "handle": "kurzgesagt",
+        "name": "Kurzgesagt"
+      }
+    ],
+    "quickLinks": [
+      {
+        "name": "Claude",
+        "url": "https://claude.ai/",
+        "desc": "Tanya jawab dan minta soal latihan"
+      },
+      {
+        "name": "Google Search",
+        "url": "https://www.google.com/",
+        "desc": "Web, gambar, dan video (SafeSearch)"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/",
+        "desc": "Hanya channel di daftar izin"
+      },
+      {
+        "name": "Khan Academy",
+        "url": "https://id.khanacademy.org/",
+        "desc": "Pelajaran dan latihan gratis"
+      },
+      {
+        "name": "Wikipedia",
+        "url": "https://id.wikipedia.org/",
+        "desc": "Ensiklopedia bebas"
+      },
+      {
+        "name": "Google Docs",
+        "url": "https://docs.google.com/",
+        "desc": "Dokumen, Sheets, dan Slides"
+      },
+      {
+        "name": "Google Drive",
+        "url": "https://drive.google.com/",
+        "desc": "File di Drive"
+      },
+      {
+        "name": "Google Translate",
+        "url": "https://translate.google.com/",
+        "desc": "Terjemahan dan pengucapan"
+      },
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com/app",
+        "desc": "Asisten AI Google"
+      },
+      {
+        "name": "Gmail",
+        "url": "https://mail.google.com/",
+        "desc": "Email (Google Chat diblokir)"
+      },
+      {
+        "name": "Google Meet",
+        "url": "https://meet.google.com/",
+        "desc": "Kelas dan belajar bareng"
+      },
+      {
+        "name": "Google Scholar",
+        "url": "https://scholar.google.com/",
+        "desc": "Jurnal dan karya ilmiah"
+      },
+      {
+        "name": "Quizlet",
+        "url": "https://quizlet.com/",
+        "desc": "Kartu dan kuis"
+      },
+      {
+        "name": "Coursera",
+        "url": "https://www.coursera.org/",
+        "desc": "Kursus universitas"
+      },
+      {
+        "name": "WolframAlpha",
+        "url": "https://www.wolframalpha.com/",
+        "desc": "Hitung dan cek jawaban"
+      },
+      {
+        "name": "GeoGebra",
+        "url": "https://www.geogebra.org/",
+        "desc": "Grafik dan geometri"
+      },
+      {
+        "name": "KBBI",
+        "url": "https://kbbi.web.id/",
+        "desc": "Kamus Bahasa Indonesia"
+      },
+      {
+        "name": "Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/",
+        "desc": "Kamus bahasa Inggris"
+      },
+      {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/",
+        "desc": "Dokumentasi web"
+      },
+      {
+        "name": "freeCodeCamp",
+        "url": "https://www.freecodecamp.org/",
+        "desc": "Belajar koding gratis"
+      }
+    ],
+    "youtubeHome": "cara belajar efektif",
+    "timeUrls": [
+      "https://www.wikipedia.org/",
+      "https://www.google.com/",
+      "https://claude.ai/"
+    ],
+    "googleExtra": [
+      "scholar.google.com",
+      "colab.research.google.com"
+    ]
+  },
+  "accounts": [
+    {
+      "id": "google",
+      "name": "Google / Gmail",
+      "desc": "Sekali login di sini, Gemini, Meet, Translate, Docs & Drive ikut masuk.",
+      "url": "https://accounts.google.com/ServiceLogin?service=mail&continue=https%3A%2F%2Fmail.google.com%2Fmail%2F",
+      "color": "#ea4335",
+      "probe": [
+        {
+          "domain": "google.com",
+          "names": [
+            "__Secure-1PSID",
+            "__Secure-3PSID",
+            "SID"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "desc": "Pakai akun Google yang sama (biasanya otomatis ikut login).",
+      "url": "https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com%2F",
+      "color": "#ff0000",
+      "probe": [
+        {
+          "domain": "youtube.com",
+          "names": [
+            "LOGIN_INFO",
+            "__Secure-1PSID",
+            "SID"
+          ]
+        }
+      ]
+    }
+  ],
+  "apps": {
+    "hide": [],
+    "off": [
+      "vscode",
+      "terminal",
+      "pycharm",
+      "intellij",
+      "androidstudio",
+      "visualstudio",
+      "dbeaver",
+      "arduino",
+      "rstudio",
+      "matlab"
+    ],
+    "extra": [
+      {
+        "id": "vscode",
+        "name": "VS Code",
+        "desc": "Editor kode",
+        "category": "tools",
+        "exes": [
+          "code.exe"
+        ],
+        "helpers": [
+          "code-tunnel.exe",
+          "rg.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\Code.exe",
+            "%ProgramFiles%\\Microsoft VS Code\\Code.exe"
+          ]
+        },
+        "color": "#0098ff"
+      },
+      {
+        "id": "terminal",
+        "name": "Terminal",
+        "desc": "Menjalankan perintah",
+        "category": "tools",
+        "exes": [
+          "windowsterminal.exe",
+          "openconsole.exe"
+        ],
+        "launch": {
+          "kind": "aumid",
+          "aumid": "Microsoft.WindowsTerminal_8wekyb3d8bbwe!App",
+          "probe": "Microsoft.WindowsTerminal"
+        },
+        "color": "#4d4d4d"
+      },
+      {
+        "id": "pycharm",
+        "name": "PyCharm",
+        "desc": "IDE Python",
+        "category": "tools",
+        "exes": [
+          "pycharm64.exe"
+        ],
+        "helpers": [
+          "fsnotifier.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\Programs\\PyCharm\\bin\\pycharm64.exe",
+            "%LOCALAPPDATA%\\Programs\\PyCharm Community\\bin\\pycharm64.exe"
+          ]
+        },
+        "color": "#21d789"
+      },
+      {
+        "id": "intellij",
+        "name": "IntelliJ IDEA",
+        "desc": "IDE Java & Kotlin",
+        "category": "tools",
+        "exes": [
+          "idea64.exe"
+        ],
+        "helpers": [
+          "fsnotifier.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\Programs\\IntelliJ IDEA\\bin\\idea64.exe",
+            "%LOCALAPPDATA%\\Programs\\IntelliJ IDEA Community Edition\\bin\\idea64.exe"
+          ]
+        },
+        "color": "#fe315d"
+      },
+      {
+        "id": "androidstudio",
+        "name": "Android Studio",
+        "desc": "Aplikasi Android",
+        "category": "tools",
+        "exes": [
+          "studio64.exe"
+        ],
+        "helpers": [
+          "fsnotifier.exe",
+          "adb.exe",
+          "qemu-system-x86_64.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%ProgramFiles%\\Android\\Android Studio\\bin\\studio64.exe"
+          ]
+        },
+        "color": "#3ddc84"
+      },
+      {
+        "id": "visualstudio",
+        "name": "Visual Studio",
+        "desc": "IDE C#/C++",
+        "category": "tools",
+        "exes": [
+          "devenv.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "appPaths": "devenv.exe",
+          "candidates": [
+            "%ProgramFiles%\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\devenv.exe"
+          ]
+        },
+        "color": "#7f3fbf"
+      },
+      {
+        "id": "dbeaver",
+        "name": "DBeaver",
+        "desc": "Basis data",
+        "category": "tools",
+        "exes": [
+          "dbeaver.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\Programs\\DBeaver\\dbeaver.exe",
+            "%ProgramFiles%\\DBeaver\\dbeaver.exe"
+          ]
+        },
+        "color": "#6b4f3a"
+      },
+      {
+        "id": "arduino",
+        "name": "Arduino IDE",
+        "desc": "Mikrokontroler",
+        "category": "tools",
+        "exes": [
+          "arduino ide.exe"
+        ],
+        "helpers": [
+          "arduino-cli.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\Programs\\Arduino IDE\\Arduino IDE.exe",
+            "%ProgramFiles%\\Arduino IDE\\Arduino IDE.exe"
+          ]
+        },
+        "color": "#00979d"
+      },
+      {
+        "id": "anki",
+        "name": "Anki",
+        "desc": "Kartu hafalan",
+        "category": "tools",
+        "exes": [
+          "anki.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\Programs\\Anki\\anki.exe",
+            "%ProgramFiles%\\Anki\\anki.exe"
+          ]
+        },
+        "color": "#2f67e1"
+      },
+      {
+        "id": "obsidian",
+        "name": "Obsidian",
+        "desc": "Catatan bertaut",
+        "category": "tools",
+        "exes": [
+          "obsidian.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\Programs\\Obsidian\\Obsidian.exe",
+            "%LOCALAPPDATA%\\Obsidian\\Obsidian.exe"
+          ]
+        },
+        "color": "#7c3aed"
+      },
+      {
+        "id": "notion",
+        "name": "Notion",
+        "desc": "Catatan & jadwal",
+        "category": "tools",
+        "exes": [
+          "notion.exe"
+        ],
+        "helpers": [
+          "notion calendar.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\Programs\\Notion\\Notion.exe"
+          ]
+        },
+        "color": "#1f2937"
+      },
+      {
+        "id": "zotero",
+        "name": "Zotero",
+        "desc": "Referensi & PDF",
+        "category": "tools",
+        "exes": [
+          "zotero.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%ProgramFiles%\\Zotero\\zotero.exe"
+          ]
+        },
+        "color": "#cc2936"
+      },
+      {
+        "id": "geogebra",
+        "name": "GeoGebra",
+        "desc": "Grafik & geometri",
+        "category": "tools",
+        "exes": [
+          "geogebracalculator.exe",
+          "geogebra.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\GeoGebra_Calculator\\GeoGebraCalculator.exe",
+            "%ProgramFiles(x86)%\\GeoGebra 5.0\\GeoGebra.exe"
+          ]
+        },
+        "color": "#9999ff"
+      },
+      {
+        "id": "rstudio",
+        "name": "RStudio",
+        "desc": "Statistika dengan R",
+        "category": "tools",
+        "exes": [
+          "rstudio.exe"
+        ],
+        "helpers": [
+          "rsession-utf8.exe",
+          "rsession.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%ProgramFiles%\\RStudio\\rstudio.exe"
+          ]
+        },
+        "color": "#75aadb"
+      },
+      {
+        "id": "matlab",
+        "name": "MATLAB",
+        "desc": "Komputasi",
+        "category": "tools",
+        "exes": [
+          "matlab.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "appPaths": "matlab.exe",
+          "candidates": [
+            "%ProgramFiles%\\MATLAB\\R2025b\\bin\\matlab.exe",
+            "%ProgramFiles%\\MATLAB\\R2025a\\bin\\matlab.exe",
+            "%ProgramFiles%\\MATLAB\\R2024b\\bin\\matlab.exe"
+          ]
+        },
+        "color": "#e16737"
+      },
+      {
+        "id": "spss",
+        "name": "SPSS",
+        "desc": "Statistika",
+        "category": "tools",
+        "exes": [
+          "stats.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%ProgramFiles%\\IBM\\SPSS Statistics\\stats.exe"
+          ]
+        },
+        "color": "#0f62fe"
+      },
+      {
+        "id": "blender",
+        "name": "Blender",
+        "desc": "3D",
+        "category": "tools",
+        "exes": [
+          "blender.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%ProgramFiles%\\Blender Foundation\\Blender 5.0\\blender.exe",
+            "%ProgramFiles%\\Blender Foundation\\Blender 4.5\\blender.exe"
+          ]
+        },
+        "color": "#ea7600"
+      },
+      {
+        "id": "figma",
+        "name": "Figma",
+        "desc": "Desain antarmuka",
+        "category": "tools",
+        "exes": [
+          "figma.exe"
+        ],
+        "helpers": [
+          "figma_agent.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\Figma\\Figma.exe"
+          ]
+        },
+        "color": "#a259ff"
+      },
+      {
+        "id": "photoshop",
+        "name": "Photoshop",
+        "desc": "Olah gambar",
+        "category": "tools",
+        "exes": [
+          "photoshop.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "appPaths": "Photoshop.exe",
+          "candidates": [
+            "%ProgramFiles%\\Adobe\\Adobe Photoshop 2026\\Photoshop.exe",
+            "%ProgramFiles%\\Adobe\\Adobe Photoshop 2025\\Photoshop.exe"
+          ]
+        },
+        "color": "#31a8ff"
+      },
+      {
+        "id": "autocad",
+        "name": "AutoCAD",
+        "desc": "Gambar teknik",
+        "category": "tools",
+        "exes": [
+          "acad.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "appPaths": "acad.exe",
+          "candidates": [
+            "%ProgramFiles%\\Autodesk\\AutoCAD 2026\\acad.exe",
+            "%ProgramFiles%\\Autodesk\\AutoCAD 2025\\acad.exe"
+          ]
+        },
+        "color": "#e51050"
+      },
+      {
+        "id": "musescore",
+        "name": "MuseScore",
+        "desc": "Notasi musik",
+        "category": "tools",
+        "exes": [
+          "musescore4.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%ProgramFiles%\\MuseScore 4\\bin\\MuseScore4.exe"
+          ]
+        },
+        "color": "#1a70b8"
+      },
+      {
+        "id": "audacity",
+        "name": "Audacity",
+        "desc": "Rekam & sunting suara",
+        "category": "tools",
+        "exes": [
+          "audacity.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%ProgramFiles%\\Audacity\\Audacity.exe"
+          ]
+        },
+        "color": "#0000cc"
+      },
+      {
+        "id": "acrobat",
+        "name": "Acrobat Reader",
+        "desc": "Anotasi PDF",
+        "category": "office",
+        "exes": [
+          "acrobat.exe",
+          "acrord32.exe"
+        ],
+        "helpers": [
+          "acrocef.exe",
+          "rdrcef.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "appPaths": "Acrobat.exe",
+          "candidates": [
+            "%ProgramFiles%\\Adobe\\Acrobat DC\\Acrobat\\Acrobat.exe"
+          ]
+        },
+        "color": "#b30b00"
+      },
+      {
+        "id": "sumatrapdf",
+        "name": "SumatraPDF",
+        "desc": "PDF ringan",
+        "category": "office",
+        "exes": [
+          "sumatrapdf.exe"
+        ],
+        "launch": {
+          "kind": "exe",
+          "candidates": [
+            "%LOCALAPPDATA%\\SumatraPDF\\SumatraPDF.exe",
+            "%ProgramFiles%\\SumatraPDF\\SumatraPDF.exe"
+          ]
+        },
+        "color": "#ffc700"
+      },
+      {
+        "id": "teams",
+        "name": "Microsoft Teams",
+        "desc": "Kelas & rapat",
+        "category": "chat",
+        "exes": [
+          "ms-teams.exe"
+        ],
+        "launch": {
+          "kind": "aumid",
+          "aumid": "MSTeams_8wekyb3d8bbwe!MSTeams",
+          "probe": "MSTeams"
+        },
+        "color": "#5059c9"
+      }
+    ]
+  }
+}

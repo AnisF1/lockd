@@ -1,0 +1,53 @@
+# Memeriksa setiap perubahan, lalu menerbitkan demo web ke GitHub Pages dari cabang main.
+# Sekali saja di awal: Settings > Pages > Source: GitHub Actions.
+name: Uji dan demo web
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uji-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uji:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:dev
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:web
+      - name: Uji demo web (Indonesia)
+        run: node scripts/demo/cek-web.mjs
+      - name: Uji demo web (Inggris)
+        run: node scripts/demo/cek-web.mjs --bahasa=en
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: out-web
+
+  terbitkan:
+    needs: uji
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,402 @@
+{
+ "terms": {
+  "subject": "materi",
+  "score": "poin",
+  "overall": "total",
+  "exam": "SKD"
+ },
+ "text": {
+  "greeting": "Siap fokus belajar CPNS?",
+  "targetTitle": "Target SKD",
+  "commitment": "Saya berkomitmen belajar CPNS selama {jam} jam",
+  "scoreTab": "Skor SKD",
+  "placeholders": {
+   "errorSource": "Simulasi CAT 2 no. 41",
+   "errorMine": "B",
+   "errorRight": "D",
+   "errorWhy": "Tertukar antara sila 4 dan 5",
+   "errorRule": "Musyawarah = sila 4, keadilan = sila 5",
+   "scoreSource": "Simulasi CAT BKN",
+   "scoreEmpty": "Catat hasil simulasi CAT per materi di samping.",
+   "scoreRawHint": "TWK dan TIU: 5 poin per jawaban benar. TKP: isi total poinnya langsung.",
+   "goal": "Contoh: 35 soal TIU + catat semua yang salah",
+   "cardFront": "Pasal tentang hak pendidikan",
+   "cardBack": "Pasal 31 UUD 1945",
+   "cardExample": "",
+   "cardTopic": "UUD 1945",
+   "domain": "bkn.go.id",
+   "note": "Pasal, rumus, pola soal..."
+  }
+ },
+ "subjects": [
+  {
+   "id": "TWK",
+   "label": "TWK",
+   "short": "W",
+   "color": "#2f86eb",
+   "scored": true,
+   "errorCategories": [
+    "Nasionalisme",
+    "Integritas",
+    "Bela negara",
+    "Pilar negara",
+    "Bahasa Indonesia"
+   ],
+   "scoreMax": 150,
+   "raw": {
+    "total": 30
+   }
+  },
+  {
+   "id": "TIU",
+   "label": "TIU",
+   "short": "I",
+   "color": "#0a9d74",
+   "scored": true,
+   "errorCategories": [
+    "Analogi",
+    "Silogisme",
+    "Analitis",
+    "Berhitung",
+    "Deret angka",
+    "Perbandingan kuantitatif",
+    "Soal cerita",
+    "Figural",
+    "Waktu habis"
+   ],
+   "scoreMax": 175,
+   "raw": {
+    "total": 35
+   }
+  },
+  {
+   "id": "TKP",
+   "label": "TKP",
+   "short": "K",
+   "color": "#cc7a00",
+   "scored": true,
+   "errorCategories": [
+    "Pelayanan publik",
+    "Jejaring kerja",
+    "Sosial budaya",
+    "TIK",
+    "Profesionalisme",
+    "Anti radikalisme"
+   ],
+   "scoreMax": 225
+  },
+  {
+   "id": "SKB",
+   "label": "SKB",
+   "short": "B",
+   "color": "#8b6cf0",
+   "scored": false,
+   "errorCategories": [
+    "Konsep belum paham",
+    "Lupa peraturan",
+    "Istilah teknis"
+   ]
+  }
+ ],
+ "defaults": {
+  "planSubjects": [
+   "TWK",
+   "TIU",
+   "TKP"
+  ],
+  "mistakeSubject": "TIU",
+  "scoreSubject": "TWK"
+ },
+ "presets": [
+  {
+   "id": "pomodoro",
+   "label": "Pomodoro 50/10",
+   "description": "Blok 50 menit, istirahat 10 menit",
+   "studyMin": 50,
+   "breakMin": 10,
+   "cycles": 2,
+   "icon": "timer"
+  },
+  {
+   "id": "deep",
+   "label": "Deep 90/15",
+   "description": "Fokus panjang 90 menit, istirahat 15 menit",
+   "studyMin": 90,
+   "breakMin": 15,
+   "cycles": 2,
+   "icon": "brain"
+  },
+  {
+   "id": "exam",
+   "label": "Simulasi SKD",
+   "description": "TWK 25, TIU 45, TKP 30, jeda 5 menit",
+   "studyMin": 0,
+   "breakMin": 5,
+   "cycles": 3,
+   "icon": "calendar"
+  },
+  {
+   "id": "custom",
+   "label": "Susun sendiri",
+   "description": "Atur sendiri panjang blok dan istirahat",
+   "studyMin": 45,
+   "breakMin": 10,
+   "cycles": 3,
+   "icon": "sliders"
+  }
+ ],
+ "examDay": {
+  "blocks": [
+   {
+    "subject": "TWK",
+    "minutes": 25
+   },
+   {
+    "subject": "TIU",
+    "minutes": 45
+   },
+   {
+    "subject": "TKP",
+    "minutes": 30
+   }
+  ]
+ },
+ "timers": {
+  "exams": [
+   {
+    "id": "skd",
+    "label": "SKD",
+    "icon": "target",
+    "note": "110 soal, 100 menit. Pembagian waktu ini saran, di ujian asli bebas.",
+    "phases": [
+     {
+      "label": "TWK (30 soal)",
+      "minutes": 25
+     },
+     {
+      "label": "TIU (35 soal)",
+      "minutes": 45
+     },
+     {
+      "label": "TKP (45 soal)",
+      "minutes": 30
+     }
+    ]
+   },
+   {
+    "id": "tiu",
+    "label": "Drill TIU",
+    "icon": "calculator",
+    "note": "35 soal, 45 menit.",
+    "phases": [
+     {
+      "label": "TIU",
+      "minutes": 45
+     }
+    ]
+   },
+   {
+    "id": "tkp",
+    "label": "Drill TKP",
+    "icon": "users",
+    "note": "45 soal, 30 menit: 40 detik per soal.",
+    "phases": [
+     {
+      "label": "TKP",
+      "minutes": 30
+     }
+    ]
+   }
+  ],
+  "defaultExam": "skd",
+  "pomodoro": {
+   "focus": 25,
+   "rest": 5
+  }
+ },
+ "score": {
+  "min": 0,
+  "max": 225,
+  "step": 1,
+  "aggregate": "sum",
+  "target": 400,
+  "targetMin": 311,
+  "targetFrom": 311
+ },
+ "app": {
+  "topic": "CPNS"
+ },
+ "decks": [
+  {
+   "id": "negara",
+   "label": "Pilar negara",
+   "hint": "Jawab lengkap sebelum membalik",
+   "tone": "danger",
+   "cards": [
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 1 ayat (2)",
+     "back": "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 1 ayat (3)",
+     "back": "Negara Indonesia adalah negara hukum"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 27 ayat (3)",
+     "back": "Hak dan kewajiban ikut serta dalam upaya pembelaan negara"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 28E ayat (3)",
+     "back": "Kebebasan berserikat, berkumpul, dan mengeluarkan pendapat"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 29 ayat (2)",
+     "back": "Kemerdekaan memeluk agama dan beribadat"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 30 ayat (1)",
+     "back": "Hak dan kewajiban ikut serta dalam pertahanan dan keamanan negara"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 31 ayat (1)",
+     "back": "Hak mendapat pendidikan"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 33 ayat (3)",
+     "back": "Bumi, air, dan kekayaan alam dikuasai negara untuk sebesar-besar kemakmuran rakyat"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 34 ayat (1)",
+     "back": "Fakir miskin dan anak terlantar dipelihara oleh negara"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "Pasal 37",
+     "back": "Perubahan Undang-Undang Dasar"
+    },
+    {
+     "topic": "UUD 1945",
+     "front": "UUD 1945 diamendemen berapa kali dan kapan?",
+     "back": "4 kali, 1999-2002"
+    },
+    {
+     "topic": "Pancasila & sejarah",
+     "front": "Hari lahir Pancasila",
+     "back": "1 Juni 1945"
+    },
+    {
+     "topic": "Pancasila & sejarah",
+     "front": "Tanggal pengesahan UUD 1945 oleh PPKI",
+     "back": "18 Agustus 1945"
+    },
+    {
+     "topic": "Pancasila & sejarah",
+     "front": "Lambang sila ke-3",
+     "back": "Pohon beringin"
+    },
+    {
+     "topic": "Pancasila & sejarah",
+     "front": "Lambang sila ke-4",
+     "back": "Kepala banteng"
+    },
+    {
+     "topic": "Pancasila & sejarah",
+     "front": "Lambang sila ke-5",
+     "back": "Padi dan kapas"
+    },
+    {
+     "topic": "Pancasila & sejarah",
+     "front": "Bhinneka Tunggal Ika berasal dari kitab apa?",
+     "back": "Sutasoma karya Mpu Tantular"
+    },
+    {
+     "topic": "Pancasila & sejarah",
+     "front": "Hari Sumpah Pemuda",
+     "back": "28 Oktober 1928"
+    },
+    {
+     "topic": "Pancasila & sejarah",
+     "front": "Hari Kebangkitan Nasional",
+     "back": "20 Mei 1908 (berdirinya Budi Utomo)"
+    },
+    {
+     "topic": "Lembaga negara",
+     "front": "Lembaga yang menguji undang-undang terhadap UUD",
+     "back": "Mahkamah Konstitusi"
+    },
+    {
+     "topic": "Lembaga negara",
+     "front": "Lembaga yang memeriksa keuangan negara",
+     "back": "Badan Pemeriksa Keuangan"
+    },
+    {
+     "topic": "Lembaga negara",
+     "front": "Lembaga yang mengusulkan calon hakim agung",
+     "back": "Komisi Yudisial"
+    },
+    {
+     "topic": "Lembaga negara",
+     "front": "Lembaga yang berwenang mengubah dan menetapkan UUD",
+     "back": "Majelis Permusyawaratan Rakyat"
+    }
+   ]
+  }
+ ],
+ "strategies": {
+  "label": "Strategi",
+  "names": {},
+  "items": [
+   {
+    "id": "twk",
+    "skill": "W",
+    "title": "Tes Wawasan Kebangsaan",
+    "m": "twk|wawasan|pancasila|uud|nasionalisme|bela negara",
+    "formula": "Cari nilai yang diuji → cocokkan dengan sila/pasal → pilih yang paling langsung",
+    "hacks": [
+     "Kaitkan tiap peristiwa dengan nilai, bukan hanya tanggal.",
+     "Integritas = jujur dan konsisten walaupun tidak diawasi.",
+     "Pilih tindakan nyata, bukan slogan."
+    ],
+    "trap": "Memilih jawaban yang benar tapi tidak menjawab nilai yang ditanya.",
+    "drill": "15 soal TWK, tulis nilai yang diuji di tiap soal."
+   },
+   {
+    "id": "tiu",
+    "skill": "I",
+    "title": "Tes Intelegensia Umum",
+    "m": "tiu|intelegensia|deret|silogisme|analogi|figural|numerik",
+    "formula": "Yang cepat dulu (analogi, deret) → yang panjang belakangan → jangan ada yang kosong",
+    "hacks": [
+     "Tidak ada pengurangan nilai, jadi isi semua soal.",
+     "Deret: cek selisih, selisih bertingkat, lalu dua deret selang-seling.",
+     "Perbandingan: samakan satuannya dulu."
+    ],
+    "trap": "Menghabiskan 4 menit untuk satu soal cerita.",
+    "drill": "35 soal, 45 menit; tandai yang lebih dari 90 detik."
+   },
+   {
+    "id": "tkp",
+    "skill": "K",
+    "title": "Tes Karakteristik Pribadi",
+    "m": "tkp|karakteristik|pelayanan|profesionalisme",
+    "formula": "Baca masalahnya → siapa yang dilayani → pilih yang menyelesaikan, sesuai aturan, dan proaktif",
+    "hacks": [
+     "Tidak ada jawaban nol: skornya 1 sampai 5.",
+     "Utamakan menyelesaikan masalah sendiri dulu, baru melapor.",
+     "Pilihan yang menyalahkan orang lain hampir selalu bernilai rendah."
+    ],
+    "trap": "Memilih yang terdengar sopan tapi tidak menyelesaikan masalah.",
+    "drill": "45 soal dalam 30 menit, urutkan pilihan 5 ke 1."
+   }
+  ]
+ }
+}

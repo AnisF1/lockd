@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: fortress-media:; media-src fortress-media: blob:; font-src 'self' data:; worker-src 'self' blob:; frame-src fortress-media:; connect-src 'self' fortress-media:; object-src 'none'; base-uri 'none'" />
+    <title>Lockd</title>
+    <!-- Layar pembuka jendela utama (alamatnya diakhiri #muat): tampil sebelum skrip dibaca, jadi jendela langsung muncul juga
+         di laptop pelan. Dihapus App.tsx begitu layar pertama siap. -->
+    <style>
+      #muat { display: none; }
+      #muat:target { display: grid; place-items: center; position: fixed; inset: 0; z-index: 99; background: #0b0b11; color: #282836; -webkit-app-region: drag; }
+      @media (prefers-color-scheme: light) { #muat:target { background: #f7f7fa; color: #dcdce6; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="muat" aria-hidden="true">
+      <svg width="112" height="112" viewBox="28 42 200 200" fill="currentColor">
+        <path fill-rule="evenodd" d="M74 58h26v18h15V58h26v18h15V58h26v44l-10 10v72c-16-1-32 4-44 14-12-10-28-15-44-14v-72l-10-10zM112 186v-32a16 16 0 0 1 32 0v32c-6 2-11 5-16 9-5-4-10-7-16-9z" />
+        <path d="M44 190c30-6 62-2 84 18 22-20 54-24 84-18v22c-30-6-62-2-84 16-22-18-54-22-84-16z" />
+      </svg>
+    </div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

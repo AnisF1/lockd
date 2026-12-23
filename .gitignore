@@ -1,0 +1,17 @@
+node_modules/
+/out/
+/out-dev/
+/out-uji/
+/out-web/
+/dist/
+/cache/
+/.cache/
+/demo/
+
+# Dibuat saat build, atau milik pihak lain dengan lisensi sendiri
+/resources/bin/
+/resources/adblock/
+
+# Catatan pribadi
+/portofolio/
+*.log
