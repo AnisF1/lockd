@@ -26,7 +26,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; area: string
         <p className="max-w-lg text-sm text-muted">{t('Data dan sesi belajarmu aman. Coba muat ulang bagian ini.')}</p>
         <p className="max-w-lg truncate font-mono text-xs text-muted">{this.state.error.message}</p>
         <div className="mt-2 flex gap-2">
-          <button className="rounded-xl bg-accent px-4 py-2 text-sm font-medium text-white" onClick={() => this.setState((s) => ({ error: null, key: s.key + 1 }))}>{t('Muat ulang bagian ini')}</button>
+          <button className="rounded-xl bg-accent-strong px-4 py-2 text-sm font-medium text-white" onClick={() => this.setState((s) => ({ error: null, key: s.key + 1 }))}>{t('Muat ulang bagian ini')}</button>
           <button className="rounded-xl border border-line px-4 py-2 text-sm" onClick={() => location.reload()}>{t('Muat ulang jendela')}</button>
         </div>
       </div>

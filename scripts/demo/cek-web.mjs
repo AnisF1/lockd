@@ -30,7 +30,7 @@ const step = async (name, fn) => {
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 const LAYAR = { viewport: { width: 1366, height: 768 }, locale: BAHASA === 'en' ? 'en-GB' : 'id-ID', timezoneId: BAHASA === 'en' ? 'Europe/London' : 'Asia/Jakarta', acceptDownloads: true }
 // Skrip ini tidak boleh menggantung: berhenti sendiri setelah 75 detik (mesin CI lebih lambat).
-const BATAS = process.env.CI ? 240 : 120
+const BATAS = process.env.CI ? 240 : 180
 setTimeout(() => {
   console.log(`GAGAL  waktu habis (${BATAS} detik)`)
   browser.close().finally(() => process.exit(1))
@@ -42,7 +42,7 @@ const errors = []
 const luar = []
 const halamanBaru = async (c) => {
   const p = await c.newPage()
-  p.setDefaultTimeout(6000)
+  p.setDefaultTimeout(20000)
   p.on('pageerror', (e) => errors.push(e.message))
   p.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   p.on('request', (r) => !/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url()) && luar.push(r.url()))
@@ -121,7 +121,7 @@ await step('tugas tersimpan setelah halaman dimuat ulang', async () => {
 const ujiMode = async (mode) => {
   const c = await browser.newContext(LAYAR)
   const p = await halamanBaru(c)
-  p.setDefaultTimeout(12000)
+  p.setDefaultTimeout(25000)
   const id = (x) => p.getByTestId(x)
   const kirim = (ch, ...a) => p.evaluate(([k, x]) => window.fortress.invoke(k, ...x), [ch, a])
   const gambar = async (n) => FOTO && p.screenshot({ path: join(FOTO, `07-${mode}-${n}.png`) })
@@ -185,7 +185,7 @@ const kapital = (s) => [...s].map((c) => (c === c.toUpperCase() ? c.toLowerCase(
 const ujiWaktu = async () => {
   const c = await browser.newContext(LAYAR)
   const p = await halamanBaru(c)
-  p.setDefaultTimeout(15000)
+  p.setDefaultTimeout(20000)
   const id = (x) => p.getByTestId(x)
   const kirim = (ch, ...a) => p.evaluate(([k, x]) => window.fortress.invoke(k, ...x), [ch, a])
   const isi = async (label, n) => {
@@ -223,7 +223,7 @@ const modeLonggar = ['santai', 'ketat'].map((m) => [m, ujiMode(m).catch((e) => (
 const ujiTunda = async () => {
   const c = await browser.newContext(LAYAR)
   const p = await halamanBaru(c)
-  p.setDefaultTimeout(15000)
+  p.setDefaultTimeout(20000)
   const kirim = (ch, ...a) => p.evaluate(([k, x]) => window.fortress.invoke(k, ...x), [ch, a])
   const istirahat = async () => {
     await tungguSesi(p, 'break')

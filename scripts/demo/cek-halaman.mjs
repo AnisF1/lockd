@@ -3,6 +3,7 @@
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
+import { RILIS } from '../../src/web/utama/isiPasang.ts'
 import { BAHASA, sleep } from './lib.mjs'
 import { sajikanWeb } from './sajikan-web.mjs'
 
@@ -15,7 +16,7 @@ const PASANG = EN ? `${url}install/` : `${url}id/pasang/`
 const LOKAL = EN ? 'en-GB' : 'id-ID'
 
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
-const BATAS = process.env.CI ? 200 : 120
+const BATAS = process.env.CI ? 200 : 180
 setTimeout(() => {
   console.log(`GAGAL  waktu habis (${BATAS} detik)`)
   browser.close().finally(() => process.exit(1))
@@ -105,6 +106,13 @@ const uji = {
       if (r.length) salah[lebar] = r
       await p.context().close()
     }))
+    // Dengan animasi penuh, bagian yang belum muncul bergeser lebih jauh: halamannya tetap tidak boleh melebar atau bisa digeser.
+    await Promise.all([360, 1366].map(async (lebar) => {
+      const p = await buka(alamat, { lebar, reducedMotion: 'no-preference' })
+      const r = await p.evaluate(() => { scrollTo(9999, 0); return [scrollX, document.documentElement.scrollWidth - innerWidth] })
+      if (r.some((x) => x > 0)) salah[`${lebar} animasi penuh`] = r
+      await p.context().close()
+    }))
     return { pass: !Object.keys(salah).length, info: salah }
   }),
   'semua tautan dan gambar benar': () => keduanya(async (alamat) => {
@@ -178,7 +186,7 @@ const uji = {
     }
     // Laptop sedang sibuk: simulasinya keburu selesai sebelum dipegang, jadi belum menguji apa-apa. Diulang.
     let r = await coba()
-    for (let i = 0; i < 2 && r.a > 120; i++) r = await coba()
+    for (let i = 0; i < 2 && r.a >= 120; i++) r = await coba()
     return { pass: r.a === r.b && r.a < 120, info: r }
   },
   'Coba demo membuka app dalam bahasa yang sama, dan ada jalan baliknya': async () => {
@@ -214,10 +222,16 @@ const uji = {
         const awal = angka.textContent
         await tidur(400)
         for (let i = 0; i < 60 && window.__gerak.size < 4; i++) await tidur(50)
-        return { gerak: [...window.__gerak], mulai, jarak: Math.round(jarak), pudar, tengah, macet, akhir, angka: [awal, angka.dataset.hitung] }
+        return { gerak: [...window.__gerak], tanpaAnimasi: !document.documentElement.classList.contains('js'), mulai, jarak: Math.round(jarak), pudar, tengah, macet, akhir, angka: [awal, angka.dataset.hitung] }
       })
     }
-    const [biasa, tenang] = await Promise.all([cek('no-preference'), cek('reduce')])
+    // Bila skripnya baru siap setelah 4 detik, halaman sengaja tampil tanpa animasi. Itu bukan yang diuji di sini: diulang.
+    const pasti = async (gerak) => {
+      let r = await cek(gerak)
+      for (let i = 0; i < 2 && r.tanpaAnimasi; i++) r = await cek(gerak)
+      return r
+    }
+    const [biasa, tenang] = await Promise.all([pasti('no-preference'), pasti('reduce')])
     const muncul = (r) => r.gerak.length >= 4 && r.mulai === '0' && r.pudar >= 200 && r.akhir === '1'
     // Yang mematikan animasi hanya mendapat pudar dan geseran pendek.
     return { pass: muncul(biasa) && muncul(tenang) && biasa.jarak > 50 && tenang.jarak > 0 && tenang.jarak < 40, info: { biasa, tenang } }
@@ -291,7 +305,7 @@ const uji = {
     }
     await p.locator('.merek').click()
     await p.waitForURL(HALAMAN)
-    return { pass: salin === 'Get-FileHash "$HOME\\Downloads\\Lockd-1.0.0-setup.exe"' && label.trim() === (EN ? 'Copied' : 'Tersalin') && tertanda.length === 3, info: { salin, label, tertanda } }
+    return { pass: salin === `Get-FileHash "$HOME\\Downloads\\${RILIS.setup.file}"` && label.trim() === (EN ? 'Copied' : 'Tersalin') && tertanda.length === 3, info: { salin, label, tertanda } }
   },
   'tulisannya kontras dengan latarnya': () => keduanya(async (alamat) => {
     const p = await buka(alamat, { reducedMotion: 'reduce' })

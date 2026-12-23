@@ -207,7 +207,7 @@ function Level({ d, size, go }: Props) {
       </Ring>
       <span className="min-w-0">
         <span className="block text-xs text-muted">{t('Level')}</span>
-        <span className="block truncate text-base font-semibold">{g.title}</span>
+        <span className="line-clamp-2 text-base leading-snug font-semibold">{g.title}</span>
         <span className="angka block truncate text-xs text-muted">{wide(size) ? t('{a} XP lagi ke level {b}', { a: ribuan(g.levelNeed - g.levelXp), b: g.level + 1 }) : `${ribuan(g.levelXp)}/${ribuan(g.levelNeed)} XP`}</span>
       </span>
     </button>

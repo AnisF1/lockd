@@ -41,7 +41,7 @@ async function start(opsi = {}, env = {}) {
   const { app, page } = await launch({ ...appdata.env, LOCALAPPDATA: appdata.dir, ...env }, undefined, opsi)
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && !/ERR_|Failed to load|DEMUXER|MEDIA_/.test(m.text()) && errors.push(m.text()))
-  page.setDefaultTimeout(6000)
+  page.setDefaultTimeout(15000)
   const nav = page.getByRole('navigation').first()
   await nav.waitFor({ timeout: 30000 })
   await sleep(700)

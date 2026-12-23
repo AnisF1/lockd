@@ -32,6 +32,7 @@ import { join } from 'node:path'
 import { DEFAULT_ALLOW_DOMAINS } from '../shared/urlPolicy'
 import { BREAK_PILL_VIEWS, type BreakPillView } from '../shared/prefs'
 import { PROFILE } from '../shared/profile'
+import { ACCENTS } from '../shared/accents'
 import type { Customizer } from './customizer'
 import { BUILD_PROFILE, rendererProfile } from './profileBoot'
 import { ISI } from '../shared/i18n/isi'
@@ -84,11 +85,21 @@ export function packInfos(): PackInfo[] {
   })
 }
 
+/** Dua warna logo di layar pembuka, mengikuti aksen yang dipilih. Kosong = pakai bawaan index.html (indigo). */
+function warnaLogo(game: GameStore): string[] {
+  try {
+    const { vars } = ACCENTS[game.prefs().accent ?? PROFILE.theme.accent]
+    return [vars['--brand-500'], vars['--brand-700']].filter(Boolean)
+  } catch {
+    return [] // jendela tetap harus terbuka walau pilihan warnanya tidak terbaca
+  }
+}
+
 export function registerIpc(c: IpcContext): void {
   // Dibaca preload sebelum layar dimuat, supaya semua modul tampilan memakai profil yang sama.
   const boot = { profile: rendererProfile(), lang: LANG }
   ipcMain.on('profile:get', (e) => {
-    e.returnValue = boot
+    e.returnValue = { ...boot, logo: warnaLogo(c.game) }
   })
   const { svc, db } = c
 

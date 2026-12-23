@@ -1,11 +1,13 @@
-import { contextBridge, ipcRenderer } from 'electron'
+import { contextBridge, ipcRenderer, webFrame } from 'electron'
 import { DEV_INVOKE_CHANNELS, EVENT_CHANNELS, INVOKE_CHANNELS } from '../shared/ipc'
 
 // Jembatan sempit: renderer hanya bisa memanggil kanal yang terdaftar.
 const invokeSet = new Set<string>([...INVOKE_CHANNELS, ...DEV_INVOKE_CHANNELS])
 const eventSet = new Set<string>(EVENT_CHANNELS)
 
-const boot = ipcRenderer.sendSync('profile:get') as { profile: string; lang: string }
+const boot = ipcRenderer.sendSync('profile:get') as { profile: string; lang: string; logo: string[] }
+// Layar pembuka (index.html) digambar sebelum skrip app jalan, jadi warna logonya dipasang dari sini.
+if (location.hash === '#muat' && boot.logo.length === 2) webFrame.insertCSS(`:root{--muat-1:${boot.logo[0]};--muat-2:${boot.logo[1]}}`)
 
 contextBridge.exposeInMainWorld('fortress', {
   invoke(channel: string, ...args: unknown[]) {

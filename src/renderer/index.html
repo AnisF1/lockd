@@ -8,16 +8,22 @@
          di laptop pelan. Dihapus App.tsx begitu layar pertama siap. -->
     <style>
       #muat { display: none; }
-      #muat:target { display: grid; place-items: center; position: fixed; inset: 0; z-index: 99; background: #0b0b11; color: #282836; -webkit-app-region: drag; }
-      @media (prefers-color-scheme: light) { #muat:target { background: #f7f7fa; color: #dcdce6; } }
+      #muat:target { display: grid; place-items: center; position: fixed; inset: 0; z-index: 99; background: #0b0b11; -webkit-app-region: drag; }
+      @media (prefers-color-scheme: light) { #muat:target { background: #f7f7fa; } }
+      #muat stop { stop-color: var(--muat-1, oklch(58.5% 0.233 277.117)); }
+      #muat stop + stop { stop-color: var(--muat-2, oklch(45.7% 0.24 277.023)); }
     </style>
   </head>
   <body>
     <div id="root"></div>
     <div id="muat" aria-hidden="true">
-      <svg width="112" height="112" viewBox="28 42 200 200" fill="currentColor">
-        <path fill-rule="evenodd" d="M74 58h26v18h15V58h26v18h15V58h26v44l-10 10v72c-16-1-32 4-44 14-12-10-28-15-44-14v-72l-10-10zM112 186v-32a16 16 0 0 1 32 0v32c-6 2-11 5-16 9-5-4-10-7-16-9z" />
-        <path d="M44 190c30-6 62-2 84 18 22-20 54-24 84-18v22c-30-6-62-2-84 16-22-18-54-22-84-16z" />
+      <!-- Bentuknya sama dengan components/Logo.tsx; warnanya dari preload, mengikuti tema yang dipilih. -->
+      <svg width="104" height="104" viewBox="0 0 256 256">
+        <defs><linearGradient id="muat-warna" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" /><stop offset="1" /></linearGradient></defs>
+        <rect x="8" y="8" width="240" height="240" rx="60" fill="url(#muat-warna)" />
+        <circle cx="128" cy="128" r="77" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="25" />
+        <path d="M128 51A77 77 0 1 1 54.8 104.2" fill="none" stroke="#fff" stroke-width="25" stroke-linecap="round" />
+        <path d="M114 132.7A25 25 0 1 1 142 132.7L150.2 163.2Q152 170 145 170H111Q104 170 105.8 163.2z" fill="#fff" />
       </svg>
     </div>
     <script type="module" src="./src/main.tsx"></script>

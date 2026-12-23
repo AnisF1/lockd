@@ -11,10 +11,10 @@ export function cx(...c: Array<string | false | null | undefined>): string {
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
 const VARIANT: Record<Variant, string> = {
-  primary: 'bg-accent-strong text-white hover:bg-accent disabled:bg-surface-2 disabled:text-muted',
+  primary: 'bg-accent-strong text-white hover:bg-accent-hover disabled:bg-surface-2 disabled:text-muted',
   secondary: 'bg-surface-2 text-fg hover:bg-line border border-line disabled:text-muted',
   ghost: 'text-muted hover:text-fg hover:bg-surface-2 disabled:opacity-50',
-  danger: 'bg-red-600 text-white hover:bg-red-500 disabled:bg-surface-2 disabled:text-muted'
+  danger: 'bg-red-600 text-white hover:bg-red-700 disabled:bg-surface-2 disabled:text-muted'
 }
 
 export function Button({ variant = 'secondary', size = 'md', className, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'sm' | 'md' | 'lg'; ref?: Ref<HTMLButtonElement> }) {

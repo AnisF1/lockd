@@ -1,7 +1,7 @@
 {
   "name": "lockd",
   "productName": "Lockd",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Kunci fokus. Naik level.",
   "main": "out/main/index.js",
   "private": true,

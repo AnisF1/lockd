@@ -50,6 +50,8 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
+  /* Disorot = lebih gelap, supaya tulisan putihnya tetap kontras di semua warna. */
+  --color-accent-hover: color-mix(in oklab, var(--accent-strong), black 14%);
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);

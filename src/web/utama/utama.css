@@ -17,6 +17,8 @@
 html { background: var(--malam); scroll-behavior: smooth; scroll-padding-top: 24px; }
 /* Lenis menggulir sendiri; kalau browser ikut menghaluskan, keduanya saling menahan. */
 html.lenis { scroll-behavior: auto; }
+/* Di html juga: bagian yang belum muncul digeser ke samping, dan tanpa ini halamannya ikut melebar. */
+html { overflow-x: clip; }
 body { margin: 0; background: var(--malam); color: var(--tinta); font: 16px/1.6 'Inter Variable', system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
